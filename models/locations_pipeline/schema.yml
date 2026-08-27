@@ -1,0 +1,6 @@
+---
+version: 2
+models:
+- name: "locations_pipeline__locations_mart_1"
+  tags:
+  - "prophecy_temp"

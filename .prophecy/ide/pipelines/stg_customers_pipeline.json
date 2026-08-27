@@ -1,0 +1,139 @@
+{
+  "id" : "stg_customers_pipeline",
+  "metainfo" : {
+    "label" : "stg_customers_pipeline",
+    "autoLayout" : false,
+    "version" : 1,
+    "configuration" : {
+      "schema" : {
+        "type" : "record",
+        "fields" : [ ]
+      }
+    },
+    "isTranspiledPipeline" : false,
+    "processesVsModelFiles" : {
+      "p7u1RxQJQW" : "models/stg_customers_pipeline/stg_customers_pipeline__stg_customers_mart.sql",
+      "final##ZeKtlnZY" : "models/stg_customers_pipeline/stg_customers_pipeline__stg_customers_mart.sql",
+      "renamed##WPWMrbXs" : "models/stg_customers_pipeline/stg_customers_pipeline__stg_customers_mart.sql"
+    }
+  },
+  "processes" : {
+    "p7u1RxQJQW" : {
+      "id" : "p7u1RxQJQW",
+      "component" : "Dataset",
+      "metadata" : {
+        "label" : "raw_customers_seed",
+        "x" : 20,
+        "y" : 20,
+        "phase" : 0
+      },
+      "properties" : {
+        "table" : {
+          "name" : "raw_customers",
+          "sourceType" : "Seed"
+        }
+      },
+      "ports" : {
+        "inputs" : [ ],
+        "outputs" : [ {
+          "id" : "L1u5hYwDwa",
+          "slug" : "out0"
+        } ],
+        "isCustomOutputSchema" : false
+      }
+    },
+    "renamed##WPWMrbXs" : {
+      "id" : "renamed##WPWMrbXs",
+      "component" : "Reformat",
+      "metadata" : {
+        "label" : "renamed",
+        "x" : 220,
+        "y" : 20,
+        "phase" : 0
+      },
+      "properties" : {
+        "columnsSelector" : [ ],
+        "expressions" : [ {
+          "expression" : {
+            "expression" : "id"
+          },
+          "alias" : "customer_id",
+          "_row_id" : "256099085"
+        }, {
+          "expression" : {
+            "expression" : "name"
+          },
+          "alias" : "customer_name",
+          "_row_id" : "1648615666"
+        } ]
+      },
+      "ports" : {
+        "inputs" : [ {
+          "id" : "kjzNHoEt",
+          "slug" : "raw_customers_source"
+        } ],
+        "outputs" : [ {
+          "id" : "fDGkQAkI",
+          "slug" : "out"
+        } ],
+        "isCustomOutputSchema" : false
+      }
+    },
+    "final##ZeKtlnZY" : {
+      "id" : "final##ZeKtlnZY",
+      "component" : "Dataset",
+      "metadata" : {
+        "label" : "stg_customers_mart",
+        "x" : 420,
+        "y" : 20,
+        "phase" : 0
+      },
+      "properties" : {
+        "table" : {
+          "name" : "stg_customers_mart",
+          "sourceType" : "Table",
+          "sourceName" : "callum_demo",
+          "alias" : ""
+        },
+        "materialization" : { },
+        "writeOptions" : {
+          "entityConfig" : {
+            "database" : "\"callum\"",
+            "alias" : "\"stg_customers_mart\"",
+            "schema" : "\"demo\"",
+            "type" : "ModelConfig",
+            "materialized" : "table"
+          },
+          "writeMode" : "overwrite"
+        }
+      },
+      "ports" : {
+        "inputs" : [ {
+          "id" : "p9jeBJDF",
+          "slug" : "renamed"
+        } ],
+        "outputs" : [ {
+          "id" : "oaXkNMHe",
+          "slug" : "out"
+        } ],
+        "isCustomOutputSchema" : false
+      },
+      "index" : 2
+    }
+  },
+  "connections" : [ {
+    "id" : "VMD41GdA",
+    "source" : "renamed##WPWMrbXs",
+    "sourcePort" : "fDGkQAkI",
+    "target" : "final##ZeKtlnZY",
+    "targetPort" : "p9jeBJDF",
+    "isWireless" : false
+  }, {
+    "id" : "L1u5hYwDwa_to_ZqpVfbwe7c##Y5vSSXFX",
+    "source" : "p7u1RxQJQW",
+    "sourcePort" : "L1u5hYwDwa",
+    "target" : "renamed##WPWMrbXs",
+    "targetPort" : "kjzNHoEt"
+  } ],
+  "component" : "Pipeline"
+}

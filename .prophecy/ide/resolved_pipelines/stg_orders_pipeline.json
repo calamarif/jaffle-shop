@@ -1,0 +1,83 @@
+{
+  "id" : "stg_orders_pipeline",
+  "metainfo" : {
+    "label" : "stg_orders_pipeline",
+    "autoLayout" : false,
+    "version" : 1,
+    "configuration" : {
+      "schema" : {
+        "type" : "record",
+        "fields" : [ ]
+      }
+    },
+    "isTranspiledPipeline" : false,
+    "processesVsModelFiles" : {
+      "renamed##MPNYy3d5" : "models/stg_orders_pipeline/stg_orders_pipeline__stg_orders_mart.sql",
+      "24kA0SCBqu" : "models/stg_orders_pipeline/stg_orders_pipeline__stg_orders_mart.sql",
+      "final##tuL6JNnA" : "models/stg_orders_pipeline/stg_orders_pipeline__stg_orders_mart.sql"
+    }
+  },
+  "processes" : {
+    "24kA0SCBqu" : {
+      "id" : "24kA0SCBqu",
+      "component" : "Dataset",
+      "metadata" : {
+        "label" : "raw_orders_seed",
+        "x" : 20,
+        "y" : 20,
+        "phase" : 0
+      },
+      "properties" : {
+        "table" : {
+          "name" : "raw_orders",
+          "sourceType" : "Seed"
+        }
+      },
+      "ports" : {
+        "inputs" : [ ],
+        "outputs" : [ {
+          "id" : "wcFKqeBlJa",
+          "slug" : "out0"
+        } ],
+        "isCustomOutputSchema" : false
+      }
+    },
+    "final##tuL6JNnA" : {
+      "id" : "final##tuL6JNnA",
+      "component" : "Model",
+      "metadata" : {
+        "label" : "stg_orders_pipeline__stg_orders_mart",
+        "phase" : 0
+      },
+      "properties" : {
+        "modelName" : "stg_orders_pipeline__stg_orders_mart"
+      },
+      "visualMetaInfo" : {
+        "lastNodeProcessIds" : [ "final##tuL6JNnA" ],
+        "skipIfZeroRows" : false,
+        "visualProcessIds" : [ "final##tuL6JNnA", "renamed##MPNYy3d5", "24kA0SCBqu" ],
+        "type" : "table",
+        "isTemporaryTable" : false
+      },
+      "ports" : {
+        "inputs" : [ {
+          "id" : "xvZxsweJ",
+          "slug" : "in_0"
+        } ],
+        "outputs" : [ {
+          "id" : "QjRaXbbf",
+          "slug" : "out"
+        } ],
+        "isCustomOutputSchema" : false
+      }
+    }
+  },
+  "connections" : [ {
+    "id" : "wcFKqeBlJa_to_SO8fYyNceC##CZyxm8zu",
+    "source" : "24kA0SCBqu",
+    "sourcePort" : "wcFKqeBlJa",
+    "target" : "final##tuL6JNnA",
+    "targetPort" : "xvZxsweJ"
+  } ],
+  "component" : "Pipeline"
+}

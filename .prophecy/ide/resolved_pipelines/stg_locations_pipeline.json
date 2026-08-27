@@ -1,0 +1,83 @@
+{
+  "id" : "stg_locations_pipeline",
+  "metainfo" : {
+    "label" : "stg_locations_pipeline",
+    "autoLayout" : false,
+    "version" : 1,
+    "configuration" : {
+      "schema" : {
+        "type" : "record",
+        "fields" : [ ]
+      }
+    },
+    "isTranspiledPipeline" : false,
+    "processesVsModelFiles" : {
+      "Bc0UXCSNsN" : "models/stg_locations_pipeline/stg_locations_pipeline__stg_locations_mart.sql",
+      "final##hGP4MoRp" : "models/stg_locations_pipeline/stg_locations_pipeline__stg_locations_mart.sql",
+      "renamed##wYMTP9Vi" : "models/stg_locations_pipeline/stg_locations_pipeline__stg_locations_mart.sql"
+    }
+  },
+  "processes" : {
+    "Bc0UXCSNsN" : {
+      "id" : "Bc0UXCSNsN",
+      "component" : "Dataset",
+      "metadata" : {
+        "label" : "raw_stores_seed",
+        "x" : 20,
+        "y" : 20,
+        "phase" : 0
+      },
+      "properties" : {
+        "table" : {
+          "name" : "raw_stores",
+          "sourceType" : "Seed"
+        }
+      },
+      "ports" : {
+        "inputs" : [ ],
+        "outputs" : [ {
+          "id" : "21aw20BRsw",
+          "slug" : "out0"
+        } ],
+        "isCustomOutputSchema" : false
+      }
+    },
+    "final##hGP4MoRp" : {
+      "id" : "final##hGP4MoRp",
+      "component" : "Model",
+      "metadata" : {
+        "label" : "stg_locations_pipeline__stg_locations_mart",
+        "phase" : 0
+      },
+      "properties" : {
+        "modelName" : "stg_locations_pipeline__stg_locations_mart"
+      },
+      "visualMetaInfo" : {
+        "lastNodeProcessIds" : [ "final##hGP4MoRp" ],
+        "skipIfZeroRows" : false,
+        "visualProcessIds" : [ "final##hGP4MoRp", "renamed##wYMTP9Vi", "Bc0UXCSNsN" ],
+        "type" : "table",
+        "isTemporaryTable" : false
+      },
+      "ports" : {
+        "inputs" : [ {
+          "id" : "BTdUh8WS",
+          "slug" : "in_0"
+        } ],
+        "outputs" : [ {
+          "id" : "kYCDFGLa",
+          "slug" : "out"
+        } ],
+        "isCustomOutputSchema" : false
+      }
+    }
+  },
+  "connections" : [ {
+    "id" : "21aw20BRsw_to_kuEQQiwzOJ##QsHKieUW",
+    "source" : "Bc0UXCSNsN",
+    "sourcePort" : "21aw20BRsw",
+    "target" : "final##hGP4MoRp",
+    "targetPort" : "BTdUh8WS"
+  } ],
+  "component" : "Pipeline"
+}

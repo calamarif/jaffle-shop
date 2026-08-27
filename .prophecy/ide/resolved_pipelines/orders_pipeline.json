@@ -1,0 +1,72 @@
+{
+  "id" : "orders_pipeline",
+  "metainfo" : {
+    "label" : "orders_pipeline",
+    "autoLayout" : false,
+    "version" : 1,
+    "configuration" : {
+      "schema" : {
+        "type" : "record",
+        "fields" : [ ]
+      }
+    },
+    "isTranspiledPipeline" : false,
+    "processesVsModelFiles" : {
+      "final##h6ip8PWZ" : "models/orders_pipeline/orders_pipeline__orders_mart.sql",
+      "ord_customer_ord##DCcxT69b" : "models/orders_pipeline/orders_pipeline__orders_mart.sql",
+      "ord_compute_bool##l9a1jR19" : "models/orders_pipeline/orders_pipeline__orders_mart.sql",
+      "stg_products_mar##pJnbQbZb" : "models/orders_pipeline/orders_pipeline__orders_mart.sql",
+      "ord_order_items_##y9Hc8ZNB" : "models/orders_pipeline/orders_pipeline__orders_mart.sql",
+      "stg_supplies_mar##nC0o90nC" : "models/orders_pipeline/orders_pipeline__orders_mart.sql",
+      "stg_order_items_##GDOwmigA" : "models/orders_pipeline/orders_pipeline__orders_mart.sql",
+      "ord_order_suppli##OWBShDgA" : "models/orders_pipeline/orders_pipeline__orders_mart.sql",
+      "stg_orders_mart##nXOaBQnv" : "models/orders_pipeline/orders_pipeline__orders_mart.sql",
+      "ord_order_items_##JTiDNYqU" : "models/orders_pipeline/orders_pipeline__orders_mart.sql"
+    }
+  },
+  "processes" : {
+    "final##h6ip8PWZ" : {
+      "id" : "final##h6ip8PWZ",
+      "component" : "Model",
+      "metadata" : {
+        "label" : "orders_pipeline__orders_mart",
+        "phase" : 0
+      },
+      "properties" : {
+        "modelName" : "orders_pipeline__orders_mart"
+      },
+      "visualMetaInfo" : {
+        "lastNodeProcessIds" : [ "final##h6ip8PWZ" ],
+        "skipIfZeroRows" : false,
+        "visualProcessIds" : [ "final##h6ip8PWZ", "ord_customer_ord##DCcxT69b", "ord_compute_bool##l9a1jR19", "stg_orders_mart##nXOaBQnv", "ord_order_items_##JTiDNYqU", "ord_order_items_##y9Hc8ZNB", "stg_order_items_##GDOwmigA", "stg_orders_mart##nXOaBQnv", "stg_products_mar##pJnbQbZb", "ord_order_suppli##OWBShDgA", "stg_supplies_mar##nC0o90nC" ],
+        "type" : "table",
+        "isTemporaryTable" : false
+      },
+      "ports" : {
+        "inputs" : [ {
+          "id" : "nlEMrJvB",
+          "slug" : "in_0"
+        }, {
+          "id" : "coe1rhkL",
+          "slug" : "in_1"
+        }, {
+          "id" : "VjcKIEVw",
+          "slug" : "in_2"
+        }, {
+          "id" : "zvhoVWkd",
+          "slug" : "in_3"
+        }, {
+          "id" : "YklG140n",
+          "slug" : "in_4"
+        } ],
+        "outputs" : [ {
+          "id" : "qISbj6L8",
+          "slug" : "out"
+        } ],
+        "isCustomOutputSchema" : false
+      }
+    }
+  },
+  "connections" : [ ],
+  "component" : "Pipeline"
+}

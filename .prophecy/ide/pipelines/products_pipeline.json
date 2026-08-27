@@ -1,0 +1,164 @@
+{
+  "id" : "products_pipeline",
+  "metainfo" : {
+    "label" : "products_pipeline",
+    "autoLayout" : false,
+    "version" : 1,
+    "configuration" : {
+      "schema" : {
+        "type" : "record",
+        "fields" : [ ]
+      }
+    },
+    "isTranspiledPipeline" : false,
+    "processesVsModelFiles" : {
+      "final##vh4pLyRF" : "models/products_pipeline/products_pipeline__products_mart_1.sql",
+      "VOqoVM1AAE" : "models/products_pipeline/products_pipeline__products_mart_1.sql",
+      "products_mart##SIuI1NxP" : "models/products_pipeline/products_pipeline__products_mart_1.sql"
+    }
+  },
+  "processes" : {
+    "VOqoVM1AAE" : {
+      "id" : "VOqoVM1AAE",
+      "component" : "Dataset",
+      "metadata" : {
+        "label" : "stg_products_mart",
+        "phase" : 0
+      },
+      "properties" : {
+        "table" : {
+          "name" : "stg_products_mart",
+          "sourceName" : "callum_demo",
+          "sourceType" : "Table"
+        }
+      },
+      "ports" : {
+        "inputs" : [ {
+          "id" : "bajRXYBccw",
+          "slug" : "in0"
+        } ],
+        "outputs" : [ {
+          "id" : "JlJevmjJBq",
+          "slug" : "out0"
+        } ],
+        "isCustomOutputSchema" : false
+      }
+    },
+    "products_mart##SIuI1NxP" : {
+      "id" : "products_mart##SIuI1NxP",
+      "component" : "Reformat",
+      "metadata" : {
+        "label" : "products_mart",
+        "x" : 220,
+        "y" : 20,
+        "phase" : 0
+      },
+      "properties" : {
+        "columnsSelector" : [ ],
+        "expressions" : [ {
+          "expression" : {
+            "expression" : "product_id"
+          },
+          "_row_id" : "412874135"
+        }, {
+          "expression" : {
+            "expression" : "product_name"
+          },
+          "_row_id" : "1129885820"
+        }, {
+          "expression" : {
+            "expression" : "product_type"
+          },
+          "_row_id" : "1176032906"
+        }, {
+          "expression" : {
+            "expression" : "product_description"
+          },
+          "_row_id" : "1583195449"
+        }, {
+          "expression" : {
+            "expression" : "product_price"
+          },
+          "_row_id" : "196492432"
+        }, {
+          "expression" : {
+            "expression" : "is_food_item"
+          },
+          "_row_id" : "508945712"
+        }, {
+          "expression" : {
+            "expression" : "is_drink_item"
+          },
+          "_row_id" : "757381241"
+        } ]
+      },
+      "ports" : {
+        "inputs" : [ {
+          "id" : "uydBpN49",
+          "slug" : "stg_products_mart"
+        } ],
+        "outputs" : [ {
+          "id" : "AKJUNpEF",
+          "slug" : "out"
+        } ],
+        "isCustomOutputSchema" : false
+      }
+    },
+    "final##vh4pLyRF" : {
+      "id" : "final##vh4pLyRF",
+      "component" : "Dataset",
+      "metadata" : {
+        "label" : "products_mart_1",
+        "x" : 420,
+        "y" : 20,
+        "phase" : 0
+      },
+      "properties" : {
+        "table" : {
+          "name" : "products_mart",
+          "sourceType" : "Table",
+          "sourceName" : "callum_demo",
+          "alias" : ""
+        },
+        "materialization" : { },
+        "writeOptions" : {
+          "entityConfig" : {
+            "database" : "\"callum\"",
+            "alias" : "\"products_mart\"",
+            "schema" : "\"demo\"",
+            "type" : "ModelConfig",
+            "materialized" : "table"
+          },
+          "writeMode" : "overwrite"
+        }
+      },
+      "ports" : {
+        "inputs" : [ {
+          "id" : "hiqJvpYP",
+          "slug" : "products_mart"
+        } ],
+        "outputs" : [ {
+          "id" : "JwO7ZcYK",
+          "slug" : "out"
+        } ],
+        "isCustomOutputSchema" : false
+      },
+      "index" : 2
+    }
+  },
+  "connections" : [ {
+    "id" : "lHDWor3I",
+    "source" : "products_mart##SIuI1NxP",
+    "sourcePort" : "AKJUNpEF",
+    "target" : "final##vh4pLyRF",
+    "targetPort" : "hiqJvpYP",
+    "isWireless" : false
+  }, {
+    "id" : "JlJevmjJBq_to_TKEBpE5jb8##Hde1ZSmt",
+    "source" : "VOqoVM1AAE",
+    "sourcePort" : "JlJevmjJBq",
+    "target" : "products_mart##SIuI1NxP",
+    "targetPort" : "uydBpN49"
+  } ],
+  "component" : "Pipeline"
+}

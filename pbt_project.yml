@@ -1,0 +1,841 @@
+name: jaffle_shop
+description: ''
+version: 0.0.1
+author: callum@prophecy.io
+language: sql
+buildSystem: ''
+buildSystemDetails: null
+pipelines: {}
+datasets: {}
+templates: {}
+jobs: {}
+gemContainer:
+  languageVersion: ''
+  gemLibsVersion: ''
+  gems: {}
+  dependencies: null
+functions:
+  author: null
+  createdAt: '2026-03-20 00:13:52'
+  udfs: {}
+  udafs: {}
+  expressions: {}
+  airflowFunctions: {}
+  businessRules: {}
+subgraphs: {}
+sqlModels: {}
+sqlSnapshots: {}
+sqlTests: {}
+sqlMacros:
+  .prophecy/metadata/sqlmacros/bigquery__cents_to_dollars:
+    name: bigquery__cents_to_dollars
+    macroType: expression
+    description: null
+    author: callum@prophecy.io
+    files:
+    - macros/cents_to_dollars.sql
+    createdAt: '2026-03-20 00:14:07'
+  .prophecy/metadata/sqlmacros/cents_to_dollars:
+    name: cents_to_dollars
+    macroType: query
+    description: null
+    author: callum@prophecy.io
+    files:
+    - macros/cents_to_dollars.sql
+    - .prophecy/ide/macros/cents_to_dollars.json
+    createdAt: '2026-03-20 00:14:07'
+  .prophecy/metadata/sqlmacros/default__cents_to_dollars:
+    name: default__cents_to_dollars
+    macroType: expression
+    description: null
+    author: callum@prophecy.io
+    files:
+    - macros/cents_to_dollars.sql
+    createdAt: '2026-03-20 00:14:07'
+  .prophecy/metadata/sqlmacros/fabric__cents_to_dollars:
+    name: fabric__cents_to_dollars
+    macroType: expression
+    description: null
+    author: callum@prophecy.io
+    files:
+    - macros/cents_to_dollars.sql
+    createdAt: '2026-03-20 00:14:07'
+  .prophecy/metadata/sqlmacros/generate_schema_name:
+    name: generate_schema_name
+    macroType: expression
+    description: null
+    author: callum@prophecy.io
+    files:
+    - macros/generate_schema_name.sql
+    - .prophecy/ide/macros/generate_schema_name.json
+    - macros/macros.yml
+    createdAt: '2026-03-20 00:14:07'
+  .prophecy/metadata/sqlmacros/postgres__cents_to_dollars:
+    name: postgres__cents_to_dollars
+    macroType: expression
+    description: null
+    author: callum@prophecy.io
+    files:
+    - macros/cents_to_dollars.sql
+    createdAt: '2026-03-20 00:14:07'
+  .prophecy/metadata/sqlmacros/prophecy_tmp_source:
+    name: prophecy_tmp_source
+    macroType: expression
+    description: null
+    author: callum@prophecy.io
+    files:
+    - macros/prophecy_tmp_source.sql
+    - .prophecy/ide/macros/prophecy_tmp_source.json
+    createdAt: '2026-03-20 00:19:27'
+sqlSeeds:
+  .prophecy/metadata/sqlseeds/raw_customers:
+    name: raw_customers
+    schema:
+      entityType: ''
+      providerType: Databricks
+      fields:
+      - name: id
+        dataType:
+          type: String
+      - name: name
+        dataType:
+          type: String
+    description: null
+    author: callum@prophecy.io
+    files:
+    - seeds/jaffle-data/raw_customers.csv
+    createdAt: '2026-03-20 00:14:07'
+  .prophecy/metadata/sqlseeds/raw_items:
+    name: raw_items
+    schema:
+      entityType: ''
+      providerType: Databricks
+      fields:
+      - name: id
+        dataType:
+          type: String
+      - name: order_id
+        dataType:
+          type: String
+      - name: sku
+        dataType:
+          type: String
+    description: null
+    author: callum@prophecy.io
+    files:
+    - seeds/jaffle-data/raw_items.csv
+    createdAt: '2026-03-20 00:14:07'
+  .prophecy/metadata/sqlseeds/raw_orders:
+    name: raw_orders
+    schema:
+      entityType: ''
+      providerType: Databricks
+      fields:
+      - name: id
+        dataType:
+          type: String
+      - name: customer
+        dataType:
+          type: String
+      - name: ordered_at
+        dataType:
+          type: String
+      - name: store_id
+        dataType:
+          type: String
+      - name: subtotal
+        dataType:
+          type: Bigint
+      - name: tax_paid
+        dataType:
+          type: Bigint
+      - name: order_total
+        dataType:
+          type: Bigint
+    description: null
+    author: callum@prophecy.io
+    files:
+    - seeds/jaffle-data/raw_orders.csv
+    createdAt: '2026-03-20 00:14:07'
+  .prophecy/metadata/sqlseeds/raw_products:
+    name: raw_products
+    schema:
+      entityType: ''
+      providerType: Databricks
+      fields:
+      - name: sku
+        dataType:
+          type: String
+      - name: name
+        dataType:
+          type: String
+      - name: type
+        dataType:
+          type: String
+      - name: price
+        dataType:
+          type: Bigint
+      - name: description
+        dataType:
+          type: String
+    description: null
+    author: callum@prophecy.io
+    files:
+    - seeds/jaffle-data/raw_products.csv
+    createdAt: '2026-03-20 00:14:07'
+  .prophecy/metadata/sqlseeds/raw_stores:
+    name: raw_stores
+    schema:
+      entityType: ''
+      providerType: Databricks
+      fields:
+      - name: id
+        dataType:
+          type: String
+      - name: name
+        dataType:
+          type: String
+      - name: opened_at
+        dataType:
+          type: String
+      - name: tax_rate
+        dataType:
+          type: Decimal(38, 7)
+    description: null
+    author: callum@prophecy.io
+    files:
+    - seeds/jaffle-data/raw_stores.csv
+    createdAt: '2026-03-20 00:14:07'
+  .prophecy/metadata/sqlseeds/raw_supplies:
+    name: raw_supplies
+    schema:
+      entityType: ''
+      providerType: Databricks
+      fields:
+      - name: id
+        dataType:
+          type: String
+      - name: name
+        dataType:
+          type: String
+      - name: cost
+        dataType:
+          type: Bigint
+      - name: perishable
+        dataType:
+          type: Boolean
+      - name: sku
+        dataType:
+          type: String
+    description: null
+    author: callum@prophecy.io
+    files:
+    - seeds/jaffle-data/raw_supplies.csv
+    createdAt: '2026-03-20 00:14:07'
+sqlSources:
+  .prophecy/metadata/sqlsources/callum_demo:
+    name: callum_demo
+    description: null
+    author: callum@prophecy.io
+    files:
+    - prophecy-sources/sources.yml
+    createdAt: '2026-08-26 03:50:48'
+    tables:
+    - name: orders_mart
+      schema:
+        entityType: ''
+        providerType: databricks
+        fields:
+        - name: order_id
+          dataType:
+            type: String
+        - name: location_id
+          dataType:
+            type: String
+        - name: customer_id
+          dataType:
+            type: String
+        - name: subtotal_cents
+          dataType:
+            type: Integer
+        - name: tax_paid_cents
+          dataType:
+            type: Integer
+        - name: order_total_cents
+          dataType:
+            type: Integer
+        - name: subtotal
+          dataType:
+            type: Double
+        - name: tax_paid
+          dataType:
+            type: Double
+        - name: order_total
+          dataType:
+            type: Double
+        - name: ordered_at
+          dataType:
+            type: Timestamp
+        - name: order_cost
+          dataType:
+            type: Double
+        - name: order_items_subtotal
+          dataType:
+            type: Double
+        - name: count_food_items
+          dataType:
+            type: Bigint
+        - name: count_drink_items
+          dataType:
+            type: Bigint
+        - name: count_order_items
+          dataType:
+            type: Bigint
+        - name: is_food_order
+          dataType:
+            type: Boolean
+        - name: is_drink_order
+          dataType:
+            type: Boolean
+        - name: customer_order_number
+          dataType:
+            type: Bigint
+      description: null
+      author: callum@prophecy.io
+      createdAt: '2026-08-26 03:56:21'
+      tableType: table
+    - name: orders_mart_pipeline
+      schema:
+        entityType: ''
+        providerType: databricks
+        fields:
+        - name: order_id
+          dataType:
+            type: String
+        - name: location_id
+          dataType:
+            type: String
+        - name: customer_id
+          dataType:
+            type: String
+        - name: subtotal_cents
+          dataType:
+            type: Integer
+        - name: tax_paid_cents
+          dataType:
+            type: Integer
+        - name: order_total_cents
+          dataType:
+            type: Integer
+        - name: subtotal
+          dataType:
+            type: Double
+        - name: tax_paid
+          dataType:
+            type: Double
+        - name: order_total
+          dataType:
+            type: Double
+        - name: ordered_at
+          dataType:
+            type: Timestamp
+        - name: order_cost
+          dataType:
+            type: Double
+        - name: order_items_subtotal
+          dataType:
+            type: Double
+        - name: count_food_items
+          dataType:
+            type: Bigint
+        - name: count_drink_items
+          dataType:
+            type: Bigint
+        - name: count_order_items
+          dataType:
+            type: Bigint
+        - name: is_food_order
+          dataType:
+            type: Boolean
+        - name: is_drink_order
+          dataType:
+            type: Boolean
+        - name: customer_order_number
+          dataType:
+            type: Bigint
+      description: null
+      author: callum@prophecy.io
+      createdAt: '2026-08-26 03:56:21'
+      tableType: table
+    - name: supplies_mart
+      schema:
+        entityType: ''
+        providerType: databricks
+        fields:
+        - name: supply_uuid
+          dataType:
+            type: String
+        - name: supply_id
+          dataType:
+            type: String
+        - name: product_id
+          dataType:
+            type: String
+        - name: supply_name
+          dataType:
+            type: String
+        - name: supply_cost
+          dataType:
+            type: Double
+        - name: is_perishable_supply
+          dataType:
+            type: Boolean
+      description: null
+      author: callum@prophecy.io
+      createdAt: '2026-08-26 03:56:21'
+      tableType: table
+    - name: products_mart
+      schema:
+        entityType: ''
+        providerType: databricks
+        fields:
+        - name: product_id
+          dataType:
+            type: String
+        - name: product_name
+          dataType:
+            type: String
+        - name: product_type
+          dataType:
+            type: String
+        - name: product_description
+          dataType:
+            type: String
+        - name: product_price
+          dataType:
+            type: Double
+        - name: is_food_item
+          dataType:
+            type: Boolean
+        - name: is_drink_item
+          dataType:
+            type: Boolean
+      description: null
+      author: callum@prophecy.io
+      createdAt: '2026-08-26 03:56:21'
+      tableType: table
+    - name: locations_mart
+      schema:
+        entityType: ''
+        providerType: databricks
+        fields:
+        - name: location_id
+          dataType:
+            type: String
+        - name: location_name
+          dataType:
+            type: String
+        - name: tax_rate
+          dataType:
+            type: Double
+        - name: opened_date
+          dataType:
+            type: Timestamp
+      description: null
+      author: callum@prophecy.io
+      createdAt: '2026-08-26 03:56:21'
+      tableType: table
+    - name: order_items_mart
+      schema:
+        entityType: ''
+        providerType: databricks
+        fields:
+        - name: order_item_id
+          dataType:
+            type: String
+        - name: order_id
+          dataType:
+            type: String
+        - name: product_id
+          dataType:
+            type: String
+        - name: ordered_at
+          dataType:
+            type: Timestamp
+        - name: product_name
+          dataType:
+            type: String
+        - name: product_price
+          dataType:
+            type: Double
+        - name: is_food_item
+          dataType:
+            type: Boolean
+        - name: is_drink_item
+          dataType:
+            type: Boolean
+        - name: supply_cost
+          dataType:
+            type: Double
+      description: null
+      author: callum@prophecy.io
+      createdAt: '2026-08-26 03:56:21'
+      tableType: table
+    - name: customers_mart
+      schema:
+        entityType: ''
+        providerType: databricks
+        fields:
+        - name: customer_id
+          dataType:
+            type: String
+        - name: customer_name
+          dataType:
+            type: String
+        - name: count_lifetime_orders
+          dataType:
+            type: Bigint
+        - name: first_ordered_at
+          dataType:
+            type: Timestamp
+        - name: last_ordered_at
+          dataType:
+            type: Timestamp
+        - name: lifetime_spend_pretax
+          dataType:
+            type: Double
+        - name: lifetime_tax_paid
+          dataType:
+            type: Double
+        - name: lifetime_spend
+          dataType:
+            type: Double
+        - name: customer_type
+          dataType:
+            type: String
+      description: null
+      author: callum@prophecy.io
+      createdAt: '2026-08-26 03:56:21'
+      tableType: table
+    - name: stg_customers_mart
+      schema:
+        entityType: ''
+        providerType: databricks
+        fields:
+        - name: customer_id
+          dataType:
+            type: String
+        - name: customer_name
+          dataType:
+            type: String
+      description: null
+      author: callum@prophecy.io
+      createdAt: '2026-08-26 03:56:21'
+      tableType: table
+    - name: stg_orders_mart
+      schema:
+        entityType: ''
+        providerType: databricks
+        fields:
+        - name: order_id
+          dataType:
+            type: String
+        - name: location_id
+          dataType:
+            type: String
+        - name: customer_id
+          dataType:
+            type: String
+        - name: subtotal_cents
+          dataType:
+            type: Integer
+        - name: tax_paid_cents
+          dataType:
+            type: Integer
+        - name: order_total_cents
+          dataType:
+            type: Integer
+        - name: subtotal
+          dataType:
+            type: Double
+        - name: tax_paid
+          dataType:
+            type: Double
+        - name: order_total
+          dataType:
+            type: Double
+        - name: ordered_at
+          dataType:
+            type: Timestamp
+      description: null
+      author: callum@prophecy.io
+      createdAt: '2026-08-26 03:56:21'
+      tableType: table
+    - name: stg_order_items_mart
+      schema:
+        entityType: ''
+        providerType: databricks
+        fields:
+        - name: order_item_id
+          dataType:
+            type: String
+        - name: order_id
+          dataType:
+            type: String
+        - name: product_id
+          dataType:
+            type: String
+      description: null
+      author: callum@prophecy.io
+      createdAt: '2026-08-26 03:56:21'
+      tableType: table
+    - name: stg_supplies_mart
+      schema:
+        entityType: ''
+        providerType: databricks
+        fields:
+        - name: supply_uuid
+          dataType:
+            type: String
+        - name: supply_id
+          dataType:
+            type: String
+        - name: product_id
+          dataType:
+            type: String
+        - name: supply_name
+          dataType:
+            type: String
+        - name: supply_cost
+          dataType:
+            type: Double
+        - name: is_perishable_supply
+          dataType:
+            type: Boolean
+      description: null
+      author: callum@prophecy.io
+      createdAt: '2026-08-26 03:56:21'
+      tableType: table
+    - name: stg_locations_mart
+      schema:
+        entityType: ''
+        providerType: databricks
+        fields:
+        - name: location_id
+          dataType:
+            type: String
+        - name: location_name
+          dataType:
+            type: String
+        - name: tax_rate
+          dataType:
+            type: Double
+        - name: opened_date
+          dataType:
+            type: Timestamp
+      description: null
+      author: callum@prophecy.io
+      createdAt: '2026-08-26 03:56:21'
+      tableType: table
+    - name: stg_products_mart
+      schema:
+        entityType: ''
+        providerType: databricks
+        fields:
+        - name: product_id
+          dataType:
+            type: String
+        - name: product_name
+          dataType:
+            type: String
+        - name: product_type
+          dataType:
+            type: String
+        - name: product_description
+          dataType:
+            type: String
+        - name: product_price
+          dataType:
+            type: Double
+        - name: is_food_item
+          dataType:
+            type: Boolean
+        - name: is_drink_item
+          dataType:
+            type: Boolean
+      description: null
+      author: callum@prophecy.io
+      createdAt: '2026-08-26 03:50:48'
+      tableType: table
+sqlUnreferencedSources: {}
+sqlPipeline:
+  name: sqlPipeline
+  description: null
+  author: callum@prophecy.io
+  createdAt: '2026-03-20 00:13:52'
+dependencies: []
+projectDependencies:
+  '16':
+    projectUID: 16
+    projectName: prophecy_basics
+    repositoryPath: gitUri=https://github.com/prophecy-io/prophecy-basics&subPath=
+    version: 1.0.8
+    isDefault: true
+    author: null
+    createdAt: '2026-03-20 00:12:52'
+flags:
+  shouldAddDefaultDependenciesIfAbsent: true
+pipelineConfigurations: {}
+projectConfigurations: {}
+sqlOrchestratorPipelines:
+  .prophecy/metadata/sqlorchestratorpipeline/callums_test:
+    name: callums_test
+    schema: null
+    description: null
+    author: callum@prophecy.io
+    files:
+    - .prophecy/ide/pipelines/callums_test.json
+    - pipelines/callums_test.py
+    createdAt: '2026-03-20 00:23:33'
+  .prophecy/metadata/sqlorchestratorpipeline/orders_pipeline:
+    name: orders_pipeline
+    schema: null
+    description: null
+    author: callum@prophecy.io
+    files:
+    - .prophecy/ide/pipelines/orders_pipeline.json
+    - pipelines/orders_pipeline.py
+    - models/orders_pipeline/orders_pipeline__orders_mart.sql
+    - models/orders_pipeline/schema.yml
+    createdAt: '2026-03-20 00:24:54'
+  .prophecy/metadata/sqlorchestratorpipeline/order_items_pipeline:
+    name: order_items_pipeline
+    schema: null
+    description: null
+    author: callum@prophecy.io
+    files:
+    - .prophecy/ide/pipelines/order_items_pipeline.json
+    - pipelines/order_items_pipeline.py
+    - models/order_items_pipeline/order_items_pipeline__order_items_mart.sql
+    - models/order_items_pipeline/schema.yml
+    createdAt: '2026-08-25 07:00:25'
+  .prophecy/metadata/sqlorchestratorpipeline/products_pipeline:
+    name: products_pipeline
+    schema: null
+    description: null
+    author: callum@prophecy.io
+    files:
+    - .prophecy/ide/pipelines/products_pipeline.json
+    - pipelines/products_pipeline.py
+    - models/products_pipeline/products_pipeline__products_mart_1.sql
+    - models/products_pipeline/schema.yml
+    createdAt: '2026-08-25 07:00:25'
+  .prophecy/metadata/sqlorchestratorpipeline/supplies_pipeline:
+    name: supplies_pipeline
+    schema: null
+    description: null
+    author: callum@prophecy.io
+    files:
+    - .prophecy/ide/pipelines/supplies_pipeline.json
+    - pipelines/supplies_pipeline.py
+    - models/supplies_pipeline/supplies_pipeline__supplies_mart_1.sql
+    - models/supplies_pipeline/schema.yml
+    createdAt: '2026-08-25 07:00:25'
+  .prophecy/metadata/sqlorchestratorpipeline/locations_pipeline:
+    name: locations_pipeline
+    schema: null
+    description: null
+    author: callum@prophecy.io
+    files:
+    - .prophecy/ide/pipelines/locations_pipeline.json
+    - pipelines/locations_pipeline.py
+    - models/locations_pipeline/locations_pipeline__locations_mart_1.sql
+    - models/locations_pipeline/schema.yml
+    createdAt: '2026-08-25 07:00:25'
+  .prophecy/metadata/sqlorchestratorpipeline/customers_pipeline:
+    name: customers_pipeline
+    schema: null
+    description: null
+    author: callum@prophecy.io
+    files:
+    - .prophecy/ide/pipelines/customers_pipeline.json
+    - pipelines/customers_pipeline.py
+    - models/customers_pipeline/customers_pipeline__customers_mart.sql
+    - models/customers_pipeline/schema.yml
+    createdAt: '2026-08-25 07:00:25'
+  .prophecy/metadata/sqlorchestratorpipeline/stg_customers_pipeline:
+    name: stg_customers_pipeline
+    schema: null
+    description: null
+    author: callum@prophecy.io
+    files:
+    - models/stg_customers_pipeline/stg_customers_pipeline__stg_customers_mart.sql
+    - models/stg_customers_pipeline/schema.yml
+    - .prophecy/ide/pipelines/stg_customers_pipeline.json
+    - pipelines/stg_customers_pipeline.py
+    createdAt: '2026-08-25 07:37:52'
+  .prophecy/metadata/sqlorchestratorpipeline/stg_supplies_pipeline:
+    name: stg_supplies_pipeline
+    schema: null
+    description: null
+    author: callum@prophecy.io
+    files:
+    - models/stg_supplies_pipeline/schema.yml
+    - models/stg_supplies_pipeline/stg_supplies_pipeline__stg_supplies_mart.sql
+    - .prophecy/ide/pipelines/stg_supplies_pipeline.json
+    - pipelines/stg_supplies_pipeline.py
+    createdAt: '2026-08-25 07:47:55'
+  .prophecy/metadata/sqlorchestratorpipeline/stg_orders_pipeline:
+    name: stg_orders_pipeline
+    schema: null
+    description: null
+    author: callum@prophecy.io
+    files:
+    - models/stg_orders_pipeline/schema.yml
+    - models/stg_orders_pipeline/stg_orders_pipeline__stg_orders_mart.sql
+    - .prophecy/ide/pipelines/stg_orders_pipeline.json
+    - pipelines/stg_orders_pipeline.py
+    createdAt: '2026-08-25 07:47:55'
+  .prophecy/metadata/sqlorchestratorpipeline/stg_locations_pipeline:
+    name: stg_locations_pipeline
+    schema: null
+    description: null
+    author: callum@prophecy.io
+    files:
+    - models/stg_locations_pipeline/schema.yml
+    - models/stg_locations_pipeline/stg_locations_pipeline__stg_locations_mart.sql
+    - .prophecy/ide/pipelines/stg_locations_pipeline.json
+    - pipelines/stg_locations_pipeline.py
+    createdAt: '2026-08-25 07:47:55'
+  .prophecy/metadata/sqlorchestratorpipeline/stg_order_items_pipeline:
+    name: stg_order_items_pipeline
+    schema: null
+    description: null
+    author: callum@prophecy.io
+    files:
+    - models/stg_order_items_pipeline/schema.yml
+    - models/stg_order_items_pipeline/stg_order_items_pipeline__stg_order_items_mart.sql
+    - .prophecy/ide/pipelines/stg_order_items_pipeline.json
+    - pipelines/stg_order_items_pipeline.py
+    createdAt: '2026-08-25 07:47:55'
+  .prophecy/metadata/sqlorchestratorpipeline/stg_products_pipeline:
+    name: stg_products_pipeline
+    schema: null
+    description: null
+    author: callum@prophecy.io
+    files:
+    - models/stg_products_pipeline/schema.yml
+    - models/stg_products_pipeline/stg_products_pipeline__stg_products_mart.sql
+    - .prophecy/ide/pipelines/stg_products_pipeline.json
+    - pipelines/stg_products_pipeline.py
+    createdAt: '2026-08-25 07:47:55'
+sqlBusinessApps:
+  .prophecy/metadata/sqlbusinessapp/callums_test_analysis:
+    name: callums_test_analysis
+    schema: null
+    description: ''
+    author: callum@prophecy.io
+    files:
+    - apps/callums_test_analysis.json
+    createdAt: '2026-03-20 00:23:36'
+    sqlOrchestrationPipelineName: callums_test

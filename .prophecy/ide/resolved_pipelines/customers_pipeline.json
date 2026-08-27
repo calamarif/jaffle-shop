@@ -1,0 +1,58 @@
+{
+  "id" : "customers_pipeline",
+  "metainfo" : {
+    "label" : "customers_pipeline",
+    "autoLayout" : false,
+    "version" : 1,
+    "configuration" : {
+      "schema" : {
+        "type" : "record",
+        "fields" : [ ]
+      }
+    },
+    "isTranspiledPipeline" : false,
+    "processesVsModelFiles" : {
+      "tComMTVPsE" : "models/customers_pipeline/customers_pipeline__customers_mart.sql",
+      "Fgfl4U7CHU" : "models/customers_pipeline/customers_pipeline__customers_mart.sql",
+      "final##qsAMrzKK" : "models/customers_pipeline/customers_pipeline__customers_mart.sql",
+      "cust_orders_summ##u8y5NKYm" : "models/customers_pipeline/customers_pipeline__customers_mart.sql",
+      "cust_joined##Nl3BiD8d" : "models/customers_pipeline/customers_pipeline__customers_mart.sql"
+    }
+  },
+  "processes" : {
+    "final##qsAMrzKK" : {
+      "id" : "final##qsAMrzKK",
+      "component" : "Model",
+      "metadata" : {
+        "label" : "customers_pipeline__customers_mart",
+        "phase" : 0
+      },
+      "properties" : {
+        "modelName" : "customers_pipeline__customers_mart"
+      },
+      "visualMetaInfo" : {
+        "lastNodeProcessIds" : [ "final##qsAMrzKK" ],
+        "skipIfZeroRows" : false,
+        "visualProcessIds" : [ "final##qsAMrzKK", "cust_joined##Nl3BiD8d", "Fgfl4U7CHU", "cust_orders_summ##u8y5NKYm", "tComMTVPsE" ],
+        "type" : "table",
+        "isTemporaryTable" : false
+      },
+      "ports" : {
+        "inputs" : [ {
+          "id" : "zgvPl5Qg",
+          "slug" : "in_0"
+        }, {
+          "id" : "UAfp5u3o",
+          "slug" : "in_1"
+        } ],
+        "outputs" : [ {
+          "id" : "QCIeRH0Q",
+          "slug" : "out"
+        } ],
+        "isCustomOutputSchema" : false
+      }
+    }
+  },
+  "connections" : [ ],
+  "component" : "Pipeline"
+}

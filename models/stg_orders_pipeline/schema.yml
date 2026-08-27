@@ -1,0 +1,6 @@
+---
+version: 2
+models:
+- name: "stg_orders_pipeline__stg_orders_mart"
+  tags:
+  - "prophecy_temp"

@@ -15,9 +15,9 @@
     {% elif target.name == 'prod' %}
         {{ default_schema }}_{{ custom_schema_name | trim }}
 
-    {# specified custom schemas go to the default target schema for non-prod targets #}
+    {# specified custom schemas go to the custom schema name for non-prod targets #}
     {% else %}
-        {{ default_schema }}
+        {{ custom_schema_name | trim }}
     {% endif %}
 
 {% endmacro %}

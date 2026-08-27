@@ -1,0 +1,171 @@
+{
+  "id" : "stg_products_pipeline",
+  "metainfo" : {
+    "label" : "stg_products_pipeline",
+    "autoLayout" : false,
+    "version" : 1,
+    "configuration" : {
+      "schema" : {
+        "type" : "record",
+        "fields" : [ ]
+      }
+    },
+    "isTranspiledPipeline" : false,
+    "processesVsModelFiles" : {
+      "TgpCJsNliH" : "models/stg_products_pipeline/stg_products_pipeline__stg_products_mart.sql",
+      "final##aw2AHmtR" : "models/stg_products_pipeline/stg_products_pipeline__stg_products_mart.sql",
+      "renamed##h88cQgQI" : "models/stg_products_pipeline/stg_products_pipeline__stg_products_mart.sql"
+    }
+  },
+  "processes" : {
+    "TgpCJsNliH" : {
+      "id" : "TgpCJsNliH",
+      "component" : "Dataset",
+      "metadata" : {
+        "label" : "raw_products_seed",
+        "x" : 20,
+        "y" : 20,
+        "phase" : 0
+      },
+      "properties" : {
+        "table" : {
+          "name" : "raw_products",
+          "sourceType" : "Seed"
+        }
+      },
+      "ports" : {
+        "inputs" : [ ],
+        "outputs" : [ {
+          "id" : "TL6zs5YyGK",
+          "slug" : "out0"
+        } ],
+        "isCustomOutputSchema" : false
+      }
+    },
+    "renamed##h88cQgQI" : {
+      "id" : "renamed##h88cQgQI",
+      "component" : "Reformat",
+      "metadata" : {
+        "label" : "renamed",
+        "x" : 220,
+        "y" : 20,
+        "phase" : 0
+      },
+      "properties" : {
+        "columnsSelector" : [ ],
+        "expressions" : [ {
+          "expression" : {
+            "expression" : "sku"
+          },
+          "alias" : "product_id",
+          "_row_id" : "763775120"
+        }, {
+          "expression" : {
+            "expression" : "name"
+          },
+          "alias" : "product_name",
+          "_row_id" : "558139947"
+        }, {
+          "expression" : {
+            "expression" : "type"
+          },
+          "alias" : "product_type",
+          "_row_id" : "297634179"
+        }, {
+          "expression" : {
+            "expression" : "description"
+          },
+          "alias" : "product_description",
+          "_row_id" : "1816188723"
+        }, {
+          "expression" : {
+            "expression" : "{{ cents_to_dollars('price') }}"
+          },
+          "alias" : "product_price",
+          "_row_id" : "2107057246"
+        }, {
+          "expression" : {
+            "expression" : "coalesce(\n  type = 'jaffle', \n  false)"
+          },
+          "alias" : "is_food_item",
+          "_row_id" : "1087357161"
+        }, {
+          "expression" : {
+            "expression" : "coalesce(\n  type = 'beverage', \n  false)"
+          },
+          "alias" : "is_drink_item",
+          "_row_id" : "1626035011"
+        } ]
+      },
+      "ports" : {
+        "inputs" : [ {
+          "id" : "BPQz4aSu",
+          "slug" : "raw_products_seed"
+        } ],
+        "outputs" : [ {
+          "id" : "M1ORyygi",
+          "slug" : "out"
+        } ],
+        "isCustomOutputSchema" : false
+      }
+    },
+    "final##aw2AHmtR" : {
+      "id" : "final##aw2AHmtR",
+      "component" : "Dataset",
+      "metadata" : {
+        "label" : "stg_products_mart",
+        "x" : 420,
+        "y" : 20,
+        "phase" : 0,
+        "comment" : "Loads product data from the staging table for further processing and analysis.",
+        "autoUpdateComment" : true
+      },
+      "properties" : {
+        "table" : {
+          "name" : "stg_products_mart",
+          "sourceType" : "Table",
+          "sourceName" : "callum_demo",
+          "alias" : ""
+        },
+        "materialization" : { },
+        "writeOptions" : {
+          "entityConfig" : {
+            "database" : "\"westpac\"",
+            "alias" : "\"stg_products_mart\"",
+            "schema" : "\"callum\"",
+            "type" : "ModelConfig",
+            "materialized" : "table"
+          },
+          "writeMode" : "overwrite"
+        }
+      },
+      "ports" : {
+        "inputs" : [ {
+          "id" : "fg8aEtKV",
+          "slug" : "renamed"
+        } ],
+        "outputs" : [ {
+          "id" : "Jy6YZaO4",
+          "slug" : "out"
+        } ],
+        "isCustomOutputSchema" : false
+      },
+      "index" : 2
+    }
+  },
+  "connections" : [ {
+    "id" : "rXDFCRJs",
+    "source" : "renamed##h88cQgQI",
+    "sourcePort" : "M1ORyygi",
+    "target" : "final##aw2AHmtR",
+    "targetPort" : "fg8aEtKV",
+    "isWireless" : false
+  }, {
+    "id" : "TL6zs5YyGK_to_tFZjcQoT39##klOU8wS6",
+    "source" : "TgpCJsNliH",
+    "sourcePort" : "TL6zs5YyGK",
+    "target" : "renamed##h88cQgQI",
+    "targetPort" : "BPQz4aSu"
+  } ],
+  "component" : "Pipeline"
+}

@@ -1,0 +1,351 @@
+{
+  "id" : "order_items_pipeline__order_items_mart",
+  "metainfo" : {
+    "label" : "order_items_pipeline__order_items_mart",
+    "autoLayout" : true,
+    "staleState" : "none",
+    "sourceSuggestions" : {
+      "sources" : [ ]
+    },
+    "graphConfig" : {
+      "entityConfig" : {
+        "alias" : "\"order_items_mart\"",
+        "materialized" : "table",
+        "database" : "\"callum\"",
+        "schema" : "\"demo\"",
+        "type" : "ModelConfig"
+      }
+    },
+    "version" : 3
+  },
+  "processes" : {
+    "stg_supplies_mar##dkrL7fq6" : {
+      "id" : "stg_supplies_mar##dkrL7fq6",
+      "component" : "Source",
+      "metadata" : {
+        "label" : "stg_supplies_mart",
+        "x" : 20,
+        "y" : 620,
+        "phase" : 0
+      },
+      "properties" : {
+        "table" : {
+          "name" : "stg_supplies_mart",
+          "sourceType" : "Table",
+          "sourceName" : "callum_demo"
+        }
+      },
+      "ports" : {
+        "inputs" : [ ],
+        "outputs" : [ {
+          "id" : "arY29bnb",
+          "slug" : "out"
+        } ],
+        "isCustomOutputSchema" : false,
+        "autoUpdateOnRun" : false
+      }
+    },
+    "stg_order_items_##uWO4cjb2" : {
+      "id" : "stg_order_items_##uWO4cjb2",
+      "component" : "Source",
+      "metadata" : {
+        "label" : "stg_order_items_mart",
+        "x" : 280,
+        "y" : 300,
+        "phase" : 0
+      },
+      "properties" : {
+        "table" : {
+          "name" : "stg_order_items_mart",
+          "sourceType" : "Table",
+          "sourceName" : "callum_demo"
+        }
+      },
+      "ports" : {
+        "inputs" : [ ],
+        "outputs" : [ {
+          "id" : "RZHWjTM5",
+          "slug" : "out"
+        } ],
+        "isCustomOutputSchema" : false,
+        "autoUpdateOnRun" : false
+      }
+    },
+    "stg_products_mar##M1XUPtjZ" : {
+      "id" : "stg_products_mar##M1XUPtjZ",
+      "component" : "Source",
+      "metadata" : {
+        "label" : "stg_products_mart",
+        "x" : 280,
+        "y" : 460,
+        "phase" : 0
+      },
+      "properties" : {
+        "table" : {
+          "name" : "stg_products_mart",
+          "sourceType" : "Table",
+          "sourceName" : "callum_demo"
+        }
+      },
+      "ports" : {
+        "inputs" : [ ],
+        "outputs" : [ {
+          "id" : "H40wxglK",
+          "slug" : "out"
+        } ],
+        "isCustomOutputSchema" : false,
+        "autoUpdateOnRun" : false
+      }
+    },
+    "oi_joined##DPp1jDxU" : {
+      "id" : "oi_joined##DPp1jDxU",
+      "component" : "Join",
+      "metadata" : {
+        "label" : "oi_joined",
+        "x" : 480,
+        "y" : 300,
+        "phase" : 0
+      },
+      "properties" : {
+        "conditions" : [ {
+          "alias" : "stg_orders_mart",
+          "expression" : {
+            "expression" : "stg_order_items_mart.order_id = stg_orders_mart.order_id"
+          },
+          "joinType" : "LEFT"
+        }, {
+          "alias" : "stg_products_mart",
+          "expression" : {
+            "expression" : "stg_order_items_mart.product_id = stg_products_mart.product_id"
+          },
+          "joinType" : "LEFT"
+        }, {
+          "alias" : "oi_order_supplies_summary",
+          "expression" : {
+            "expression" : "stg_order_items_mart.product_id = oi_order_supplies_summary.product_id"
+          },
+          "joinType" : "LEFT"
+        } ],
+        "expressions" : [ {
+          "expression" : {
+            "expression" : "stg_order_items_mart.order_item_id"
+          },
+          "_row_id" : "1916846578"
+        }, {
+          "expression" : {
+            "expression" : "stg_order_items_mart.order_id"
+          },
+          "_row_id" : "1715556557"
+        }, {
+          "expression" : {
+            "expression" : "stg_order_items_mart.product_id"
+          },
+          "_row_id" : "749065686"
+        }, {
+          "expression" : {
+            "expression" : "stg_orders_mart.ordered_at"
+          },
+          "_row_id" : "905820365"
+        }, {
+          "expression" : {
+            "expression" : "stg_products_mart.product_name"
+          },
+          "_row_id" : "2123957087"
+        }, {
+          "expression" : {
+            "expression" : "stg_products_mart.product_price"
+          },
+          "_row_id" : "876387827"
+        }, {
+          "expression" : {
+            "expression" : "stg_products_mart.is_food_item"
+          },
+          "_row_id" : "1682800806"
+        }, {
+          "expression" : {
+            "expression" : "stg_products_mart.is_drink_item"
+          },
+          "_row_id" : "1679268230"
+        }, {
+          "expression" : {
+            "expression" : "oi_order_supplies_summary.supply_cost"
+          },
+          "_row_id" : "1210137464"
+        } ],
+        "activeTab" : "conditions",
+        "columnsSelector" : [ ],
+        "headAlias" : "stg_order_items_mart"
+      },
+      "ports" : {
+        "inputs" : [ {
+          "id" : "CqkJG5HN",
+          "slug" : "stg_order_items_mart"
+        }, {
+          "id" : "IEO6d5eK",
+          "slug" : "stg_orders_mart"
+        }, {
+          "id" : "qpgcdijV",
+          "slug" : "stg_products_mart"
+        }, {
+          "id" : "EOuUz81r",
+          "slug" : "oi_order_supplies_summary"
+        } ],
+        "outputs" : [ {
+          "id" : "sxc8hGEj",
+          "slug" : "out"
+        } ],
+        "isCustomOutputSchema" : false,
+        "autoUpdateOnRun" : false
+      }
+    },
+    "stg_orders_mart##yZ5NEdKg" : {
+      "id" : "stg_orders_mart##yZ5NEdKg",
+      "component" : "Source",
+      "metadata" : {
+        "label" : "stg_orders_mart",
+        "x" : 280,
+        "y" : 80,
+        "phase" : 0
+      },
+      "properties" : {
+        "table" : {
+          "name" : "stg_orders_mart",
+          "sourceType" : "Table",
+          "sourceName" : "callum_demo"
+        }
+      },
+      "ports" : {
+        "inputs" : [ ],
+        "outputs" : [ {
+          "id" : "WBxmUEMd",
+          "slug" : "out"
+        } ],
+        "isCustomOutputSchema" : false,
+        "autoUpdateOnRun" : false
+      }
+    },
+    "final##c3CMeyMM" : {
+      "id" : "final##c3CMeyMM",
+      "component" : "TargetModel",
+      "metadata" : {
+        "label" : "order_items_mart",
+        "phase" : 0
+      },
+      "properties" : {
+        "customQueryDisabled" : true,
+        "customQuery" : false,
+        "incrementalEditorDisabled" : true,
+        "query" : "\nSELECT *\n\nFROM oi_joined\n\n",
+        "isModel" : true,
+        "incrementalKey" : false,
+        "incremental" : {
+          "expression" : "true"
+        }
+      },
+      "ports" : {
+        "inputs" : [ {
+          "id" : "PMvM5gNO",
+          "slug" : "oi_joined"
+        } ],
+        "outputs" : [ {
+          "id" : "efcYMIcH",
+          "slug" : "out"
+        } ],
+        "isCustomOutputSchema" : false,
+        "autoUpdateOnRun" : false
+      }
+    },
+    "oi_order_supplie##iZlmvO0S" : {
+      "id" : "oi_order_supplie##iZlmvO0S",
+      "component" : "Aggregate",
+      "metadata" : {
+        "label" : "oi_order_supplies_summary",
+        "x" : 220,
+        "y" : 620,
+        "phase" : 0
+      },
+      "properties" : {
+        "aggregate" : [ {
+          "expression" : {
+            "expression" : "product_id"
+          },
+          "_row_id" : "770411228"
+        }, {
+          "expression" : {
+            "expression" : "SUM(supply_cost)"
+          },
+          "alias" : "supply_cost",
+          "_row_id" : "668049118"
+        } ],
+        "allowSelection" : true,
+        "condition" : {
+          "expression" : ""
+        },
+        "activeTab" : "aggregate",
+        "columnsSelector" : [ ],
+        "groupBy" : [ {
+          "expression" : {
+            "expression" : "product_id"
+          },
+          "_row_id" : "561574358"
+        } ]
+      },
+      "ports" : {
+        "inputs" : [ {
+          "id" : "FlnUPG2N",
+          "slug" : "stg_supplies_mart"
+        } ],
+        "outputs" : [ {
+          "id" : "qVoO4ZeD",
+          "slug" : "out"
+        } ],
+        "isCustomOutputSchema" : false,
+        "autoUpdateOnRun" : false
+      }
+    }
+  },
+  "connections" : [ {
+    "id" : "mtgEqSoY",
+    "source" : "oi_joined##DPp1jDxU",
+    "sourcePort" : "sxc8hGEj",
+    "target" : "final##c3CMeyMM",
+    "targetPort" : "PMvM5gNO",
+    "isWireless" : false
+  }, {
+    "id" : "KoJH0aBL",
+    "source" : "stg_order_items_##uWO4cjb2",
+    "sourcePort" : "RZHWjTM5",
+    "target" : "oi_joined##DPp1jDxU",
+    "targetPort" : "CqkJG5HN",
+    "isWireless" : false
+  }, {
+    "id" : "tgQdekZL",
+    "source" : "stg_orders_mart##yZ5NEdKg",
+    "sourcePort" : "WBxmUEMd",
+    "target" : "oi_joined##DPp1jDxU",
+    "targetPort" : "IEO6d5eK",
+    "isWireless" : false
+  }, {
+    "id" : "hOu3PFlg",
+    "source" : "stg_products_mar##M1XUPtjZ",
+    "sourcePort" : "H40wxglK",
+    "target" : "oi_joined##DPp1jDxU",
+    "targetPort" : "qpgcdijV",
+    "isWireless" : false
+  }, {
+    "id" : "u0v9tcpn",
+    "source" : "oi_order_supplie##iZlmvO0S",
+    "sourcePort" : "qVoO4ZeD",
+    "target" : "oi_joined##DPp1jDxU",
+    "targetPort" : "EOuUz81r",
+    "isWireless" : false
+  }, {
+    "id" : "rSVcTN15",
+    "source" : "stg_supplies_mar##dkrL7fq6",
+    "sourcePort" : "arY29bnb",
+    "target" : "oi_order_supplie##iZlmvO0S",
+    "targetPort" : "FlnUPG2N",
+    "isWireless" : false
+  } ],
+  "component" : "Model"
+}

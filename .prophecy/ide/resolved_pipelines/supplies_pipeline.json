@@ -1,0 +1,53 @@
+{
+  "id" : "supplies_pipeline",
+  "metainfo" : {
+    "label" : "supplies_pipeline",
+    "autoLayout" : false,
+    "version" : 1,
+    "configuration" : {
+      "schema" : {
+        "type" : "record",
+        "fields" : [ ]
+      }
+    },
+    "isTranspiledPipeline" : false,
+    "processesVsModelFiles" : {
+      "final##gMxqlx63" : "models/supplies_pipeline/supplies_pipeline__supplies_mart_1.sql",
+      "stg_supplies_mar##KVnLVW0b" : "models/supplies_pipeline/supplies_pipeline__supplies_mart_1.sql",
+      "supplies_mart##bwEgkvjQ" : "models/supplies_pipeline/supplies_pipeline__supplies_mart_1.sql"
+    }
+  },
+  "processes" : {
+    "final##gMxqlx63" : {
+      "id" : "final##gMxqlx63",
+      "component" : "Model",
+      "metadata" : {
+        "label" : "supplies_pipeline__supplies_mart_1",
+        "phase" : 0
+      },
+      "properties" : {
+        "modelName" : "supplies_pipeline__supplies_mart_1"
+      },
+      "visualMetaInfo" : {
+        "lastNodeProcessIds" : [ "final##gMxqlx63" ],
+        "skipIfZeroRows" : false,
+        "visualProcessIds" : [ "final##gMxqlx63", "supplies_mart##bwEgkvjQ", "stg_supplies_mar##KVnLVW0b" ],
+        "type" : "table",
+        "isTemporaryTable" : false
+      },
+      "ports" : {
+        "inputs" : [ {
+          "id" : "FhlwDhHJ",
+          "slug" : "in_0"
+        } ],
+        "outputs" : [ {
+          "id" : "hHXwnS5A",
+          "slug" : "out"
+        } ],
+        "isCustomOutputSchema" : false
+      }
+    }
+  },
+  "connections" : [ ],
+  "component" : "Pipeline"
+}

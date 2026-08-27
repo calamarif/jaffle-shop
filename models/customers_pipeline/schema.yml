@@ -1,0 +1,6 @@
+---
+version: 2
+models:
+- name: "customers_pipeline__customers_mart"
+  tags:
+  - "prophecy_temp"

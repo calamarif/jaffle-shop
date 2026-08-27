@@ -1,0 +1,144 @@
+{
+  "id" : "stg_locations_pipeline__stg_locations_mart",
+  "metainfo" : {
+    "label" : "stg_locations_pipeline__stg_locations_mart",
+    "autoLayout" : true,
+    "staleState" : "none",
+    "sourceSuggestions" : {
+      "sources" : [ ]
+    },
+    "graphConfig" : {
+      "entityConfig" : {
+        "alias" : "\"stg_locations_mart\"",
+        "materialized" : "table",
+        "database" : "\"callum\"",
+        "schema" : "\"demo\"",
+        "type" : "ModelConfig"
+      }
+    },
+    "version" : 3
+  },
+  "processes" : {
+    "final##hGP4MoRp" : {
+      "id" : "final##hGP4MoRp",
+      "component" : "TargetModel",
+      "metadata" : {
+        "label" : "stg_locations_mart",
+        "phase" : 0
+      },
+      "properties" : {
+        "customQueryDisabled" : true,
+        "customQuery" : false,
+        "incrementalEditorDisabled" : true,
+        "query" : "\nSELECT *\n\nFROM renamed\n\n",
+        "isModel" : true,
+        "incrementalKey" : false,
+        "incremental" : {
+          "expression" : "true"
+        }
+      },
+      "ports" : {
+        "inputs" : [ {
+          "id" : "T8yCVbqV",
+          "slug" : "renamed"
+        } ],
+        "outputs" : [ {
+          "id" : "c8YErCxV",
+          "slug" : "out"
+        } ],
+        "isCustomOutputSchema" : false,
+        "autoUpdateOnRun" : false
+      }
+    },
+    "renamed##wYMTP9Vi" : {
+      "id" : "renamed##wYMTP9Vi",
+      "component" : "Reformat",
+      "metadata" : {
+        "label" : "renamed",
+        "x" : 220,
+        "y" : 20,
+        "phase" : 0
+      },
+      "properties" : {
+        "columnsSelector" : [ ],
+        "expressions" : [ {
+          "expression" : {
+            "expression" : "id"
+          },
+          "alias" : "location_id",
+          "_row_id" : "73720914"
+        }, {
+          "expression" : {
+            "expression" : "name"
+          },
+          "alias" : "location_name",
+          "_row_id" : "303228475"
+        }, {
+          "expression" : {
+            "expression" : "tax_rate"
+          },
+          "_row_id" : "1740250800"
+        }, {
+          "expression" : {
+            "expression" : "{{ dbt.date_trunc('day', 'opened_at') }}"
+          },
+          "alias" : "opened_date",
+          "_row_id" : "1526447642"
+        } ]
+      },
+      "ports" : {
+        "inputs" : [ {
+          "id" : "BTdUh8WS",
+          "slug" : "raw_stores_seed"
+        } ],
+        "outputs" : [ {
+          "id" : "kYCDFGLa",
+          "slug" : "out"
+        } ],
+        "isCustomOutputSchema" : false,
+        "autoUpdateOnRun" : false
+      }
+    },
+    "Bc0UXCSNsN" : {
+      "id" : "Bc0UXCSNsN",
+      "component" : "Source",
+      "metadata" : {
+        "label" : "raw_stores_seed",
+        "x" : 20,
+        "y" : 20,
+        "phase" : 0
+      },
+      "properties" : {
+        "table" : {
+          "name" : "raw_stores",
+          "sourceType" : "Seed"
+        }
+      },
+      "ports" : {
+        "inputs" : [ ],
+        "outputs" : [ {
+          "id" : "21aw20BRsw",
+          "slug" : "out0"
+        } ],
+        "isCustomOutputSchema" : false,
+        "autoUpdateOnRun" : false
+      }
+    }
+  },
+  "connections" : [ {
+    "id" : "DWpuno4u",
+    "source" : "renamed##wYMTP9Vi",
+    "sourcePort" : "kYCDFGLa",
+    "target" : "final##hGP4MoRp",
+    "targetPort" : "T8yCVbqV",
+    "isWireless" : false
+  }, {
+    "id" : "21aw20BRsw_to_kuEQQiwzOJ##QsHKieUW",
+    "source" : "Bc0UXCSNsN",
+    "sourcePort" : "21aw20BRsw",
+    "target" : "renamed##wYMTP9Vi",
+    "targetPort" : "BTdUh8WS",
+    "isWireless" : false
+  } ],
+  "component" : "Model"
+}

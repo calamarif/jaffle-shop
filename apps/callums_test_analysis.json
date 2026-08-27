@@ -1,0 +1,9 @@
+{
+  "id" : "callums_test_analysis",
+  "metainfo" : {
+    "description" : "",
+    "pipelineId" : "callums_test",
+    "parameterSet" : ""
+  },
+  "instances" : { }
+}

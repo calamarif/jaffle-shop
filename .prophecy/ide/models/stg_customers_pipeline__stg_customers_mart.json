@@ -1,0 +1,133 @@
+{
+  "id" : "stg_customers_pipeline__stg_customers_mart",
+  "metainfo" : {
+    "label" : "stg_customers_pipeline__stg_customers_mart",
+    "autoLayout" : true,
+    "staleState" : "none",
+    "sourceSuggestions" : {
+      "sources" : [ ]
+    },
+    "graphConfig" : {
+      "entityConfig" : {
+        "alias" : "\"stg_customers_mart\"",
+        "materialized" : "table",
+        "database" : "\"callum\"",
+        "schema" : "\"demo\"",
+        "type" : "ModelConfig"
+      }
+    },
+    "version" : 3
+  },
+  "processes" : {
+    "final##ZeKtlnZY" : {
+      "id" : "final##ZeKtlnZY",
+      "component" : "TargetModel",
+      "metadata" : {
+        "label" : "stg_customers_mart",
+        "phase" : 0
+      },
+      "properties" : {
+        "customQueryDisabled" : true,
+        "customQuery" : false,
+        "incrementalEditorDisabled" : true,
+        "query" : "\nSELECT *\n\nFROM renamed\n\n",
+        "isModel" : true,
+        "incrementalKey" : false,
+        "incremental" : {
+          "expression" : "true"
+        }
+      },
+      "ports" : {
+        "inputs" : [ {
+          "id" : "p9jeBJDF",
+          "slug" : "renamed"
+        } ],
+        "outputs" : [ {
+          "id" : "oaXkNMHe",
+          "slug" : "out"
+        } ],
+        "isCustomOutputSchema" : false,
+        "autoUpdateOnRun" : false
+      }
+    },
+    "renamed##WPWMrbXs" : {
+      "id" : "renamed##WPWMrbXs",
+      "component" : "Reformat",
+      "metadata" : {
+        "label" : "renamed",
+        "x" : 220,
+        "y" : 20,
+        "phase" : 0
+      },
+      "properties" : {
+        "columnsSelector" : [ ],
+        "expressions" : [ {
+          "expression" : {
+            "expression" : "id"
+          },
+          "alias" : "customer_id",
+          "_row_id" : "256099085"
+        }, {
+          "expression" : {
+            "expression" : "name"
+          },
+          "alias" : "customer_name",
+          "_row_id" : "1648615666"
+        } ]
+      },
+      "ports" : {
+        "inputs" : [ {
+          "id" : "kjzNHoEt",
+          "slug" : "raw_customers_source"
+        } ],
+        "outputs" : [ {
+          "id" : "fDGkQAkI",
+          "slug" : "out"
+        } ],
+        "isCustomOutputSchema" : false,
+        "autoUpdateOnRun" : false
+      }
+    },
+    "p7u1RxQJQW" : {
+      "id" : "p7u1RxQJQW",
+      "component" : "Source",
+      "metadata" : {
+        "label" : "raw_customers_seed",
+        "x" : 20,
+        "y" : 20,
+        "phase" : 0
+      },
+      "properties" : {
+        "table" : {
+          "name" : "raw_customers",
+          "sourceType" : "Seed"
+        }
+      },
+      "ports" : {
+        "inputs" : [ ],
+        "outputs" : [ {
+          "id" : "L1u5hYwDwa",
+          "slug" : "out0"
+        } ],
+        "isCustomOutputSchema" : false,
+        "autoUpdateOnRun" : false
+      }
+    }
+  },
+  "connections" : [ {
+    "id" : "VMD41GdA",
+    "source" : "renamed##WPWMrbXs",
+    "sourcePort" : "fDGkQAkI",
+    "target" : "final##ZeKtlnZY",
+    "targetPort" : "p9jeBJDF",
+    "isWireless" : false
+  }, {
+    "id" : "L1u5hYwDwa_to_ZqpVfbwe7c##Y5vSSXFX",
+    "source" : "p7u1RxQJQW",
+    "sourcePort" : "L1u5hYwDwa",
+    "target" : "renamed##WPWMrbXs",
+    "targetPort" : "kjzNHoEt",
+    "isWireless" : false
+  } ],
+  "component" : "Model"
+}

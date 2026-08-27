@@ -1,0 +1,53 @@
+{
+  "id" : "products_pipeline",
+  "metainfo" : {
+    "label" : "products_pipeline",
+    "autoLayout" : false,
+    "version" : 1,
+    "configuration" : {
+      "schema" : {
+        "type" : "record",
+        "fields" : [ ]
+      }
+    },
+    "isTranspiledPipeline" : false,
+    "processesVsModelFiles" : {
+      "final##vh4pLyRF" : "models/products_pipeline/products_pipeline__products_mart_1.sql",
+      "VOqoVM1AAE" : "models/products_pipeline/products_pipeline__products_mart_1.sql",
+      "products_mart##SIuI1NxP" : "models/products_pipeline/products_pipeline__products_mart_1.sql"
+    }
+  },
+  "processes" : {
+    "final##vh4pLyRF" : {
+      "id" : "final##vh4pLyRF",
+      "component" : "Model",
+      "metadata" : {
+        "label" : "products_pipeline__products_mart_1",
+        "phase" : 0
+      },
+      "properties" : {
+        "modelName" : "products_pipeline__products_mart_1"
+      },
+      "visualMetaInfo" : {
+        "lastNodeProcessIds" : [ "final##vh4pLyRF" ],
+        "skipIfZeroRows" : false,
+        "visualProcessIds" : [ "final##vh4pLyRF", "products_mart##SIuI1NxP", "VOqoVM1AAE" ],
+        "type" : "table",
+        "isTemporaryTable" : false
+      },
+      "ports" : {
+        "inputs" : [ {
+          "id" : "uydBpN49",
+          "slug" : "in_0"
+        } ],
+        "outputs" : [ {
+          "id" : "AKJUNpEF",
+          "slug" : "out"
+        } ],
+        "isCustomOutputSchema" : false
+      }
+    }
+  },
+  "connections" : [ ],
+  "component" : "Pipeline"
+}

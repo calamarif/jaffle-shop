@@ -1,0 +1,8 @@
+version: 1
+files:
+- path: "attachment/prophecy-semantic-model-skill.zip"
+  codec: "none"
+  rawSize: 27529
+  contentType: "application/zip"
+  encoding: "raw"
+  sha256: "a2102f40d1ffa35777d69c8625676484c7452dc9b8f32f446df6b7440b41efc1"

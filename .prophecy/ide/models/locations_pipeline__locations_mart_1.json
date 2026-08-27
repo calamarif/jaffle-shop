@@ -1,0 +1,140 @@
+{
+  "id" : "locations_pipeline__locations_mart_1",
+  "metainfo" : {
+    "label" : "locations_pipeline__locations_mart_1",
+    "autoLayout" : true,
+    "staleState" : "none",
+    "sourceSuggestions" : {
+      "sources" : [ ]
+    },
+    "graphConfig" : {
+      "entityConfig" : {
+        "alias" : "\"locations_mart\"",
+        "materialized" : "table",
+        "database" : "\"callum\"",
+        "schema" : "\"demo\"",
+        "type" : "ModelConfig"
+      }
+    },
+    "version" : 3
+  },
+  "processes" : {
+    "final##Ml1NjL9O" : {
+      "id" : "final##Ml1NjL9O",
+      "component" : "TargetModel",
+      "metadata" : {
+        "label" : "locations_mart_1",
+        "phase" : 0
+      },
+      "properties" : {
+        "customQueryDisabled" : true,
+        "customQuery" : false,
+        "incrementalEditorDisabled" : true,
+        "query" : "\nSELECT *\n\nFROM locations_mart\n\n",
+        "isModel" : true,
+        "incrementalKey" : false,
+        "incremental" : {
+          "expression" : "true"
+        }
+      },
+      "ports" : {
+        "inputs" : [ {
+          "id" : "mRDiYKtX",
+          "slug" : "locations_mart"
+        } ],
+        "outputs" : [ {
+          "id" : "INYeH7px",
+          "slug" : "out"
+        } ],
+        "isCustomOutputSchema" : false,
+        "autoUpdateOnRun" : false
+      }
+    },
+    "locations_mart##C5ZaTmkk" : {
+      "id" : "locations_mart##C5ZaTmkk",
+      "component" : "Reformat",
+      "metadata" : {
+        "label" : "locations_mart",
+        "x" : 220,
+        "y" : 20,
+        "phase" : 0
+      },
+      "properties" : {
+        "columnsSelector" : [ ],
+        "expressions" : [ {
+          "expression" : {
+            "expression" : "location_id"
+          },
+          "_row_id" : "723163501"
+        }, {
+          "expression" : {
+            "expression" : "location_name"
+          },
+          "_row_id" : "1449973209"
+        }, {
+          "expression" : {
+            "expression" : "tax_rate"
+          },
+          "_row_id" : "1026852924"
+        }, {
+          "expression" : {
+            "expression" : "opened_date"
+          },
+          "_row_id" : "601889452"
+        } ]
+      },
+      "ports" : {
+        "inputs" : [ {
+          "id" : "FCUg9pjQ",
+          "slug" : "stg_locations_mart"
+        } ],
+        "outputs" : [ {
+          "id" : "XBR7Z9Q4",
+          "slug" : "out"
+        } ],
+        "isCustomOutputSchema" : false,
+        "autoUpdateOnRun" : false
+      }
+    },
+    "stg_locations_ma##MGfGtG4J" : {
+      "id" : "stg_locations_ma##MGfGtG4J",
+      "component" : "Source",
+      "metadata" : {
+        "label" : "stg_locations_mart",
+        "phase" : 0
+      },
+      "properties" : {
+        "table" : {
+          "name" : "stg_locations_mart",
+          "sourceType" : "Table",
+          "sourceName" : "callum_demo"
+        }
+      },
+      "ports" : {
+        "inputs" : [ ],
+        "outputs" : [ {
+          "id" : "MwHH4RZK",
+          "slug" : "out"
+        } ],
+        "isCustomOutputSchema" : false,
+        "autoUpdateOnRun" : false
+      }
+    }
+  },
+  "connections" : [ {
+    "id" : "kXudWLPC",
+    "source" : "locations_mart##C5ZaTmkk",
+    "sourcePort" : "XBR7Z9Q4",
+    "target" : "final##Ml1NjL9O",
+    "targetPort" : "mRDiYKtX",
+    "isWireless" : false
+  }, {
+    "id" : "g6xDkiXH",
+    "source" : "stg_locations_ma##MGfGtG4J",
+    "sourcePort" : "MwHH4RZK",
+    "target" : "locations_mart##C5ZaTmkk",
+    "targetPort" : "FCUg9pjQ",
+    "isWireless" : false
+  } ],
+  "component" : "Model"
+}

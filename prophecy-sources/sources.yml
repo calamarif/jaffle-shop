@@ -1,0 +1,402 @@
+---
+version: 2
+sources:
+- name: "callum_demo"
+  database: "callum"
+  schema: "demo"
+  tables:
+  - name: "orders_mart"
+    columns:
+    - name: "order_id"
+      dataType:
+        type: "String"
+    - name: "location_id"
+      dataType:
+        type: "String"
+    - name: "customer_id"
+      dataType:
+        type: "String"
+    - name: "subtotal_cents"
+      dataType:
+        type: "Integer"
+    - name: "tax_paid_cents"
+      dataType:
+        type: "Integer"
+    - name: "order_total_cents"
+      dataType:
+        type: "Integer"
+    - name: "subtotal"
+      dataType:
+        type: "Double"
+    - name: "tax_paid"
+      dataType:
+        type: "Double"
+    - name: "order_total"
+      dataType:
+        type: "Double"
+    - name: "ordered_at"
+      dataType:
+        type: "Timestamp"
+    - name: "order_cost"
+      dataType:
+        type: "Double"
+    - name: "order_items_subtotal"
+      dataType:
+        type: "Double"
+    - name: "count_food_items"
+      dataType:
+        type: "Bigint"
+    - name: "count_drink_items"
+      dataType:
+        type: "Bigint"
+    - name: "count_order_items"
+      dataType:
+        type: "Bigint"
+    - name: "is_food_order"
+      dataType:
+        type: "Boolean"
+    - name: "is_drink_order"
+      dataType:
+        type: "Boolean"
+    - name: "customer_order_number"
+      dataType:
+        type: "Bigint"
+    type: "table"
+  - name: "orders_mart_pipeline"
+    config:
+      tags:
+      - "pipeline:orders_pipeline"
+      - "pipeline:customers_pipeline"
+    columns:
+    - name: "order_id"
+      dataType:
+        type: "String"
+    - name: "location_id"
+      dataType:
+        type: "String"
+    - name: "customer_id"
+      dataType:
+        type: "String"
+    - name: "subtotal_cents"
+      dataType:
+        type: "Integer"
+    - name: "tax_paid_cents"
+      dataType:
+        type: "Integer"
+    - name: "order_total_cents"
+      dataType:
+        type: "Integer"
+    - name: "subtotal"
+      dataType:
+        type: "Double"
+    - name: "tax_paid"
+      dataType:
+        type: "Double"
+    - name: "order_total"
+      dataType:
+        type: "Double"
+    - name: "ordered_at"
+      dataType:
+        type: "Timestamp"
+    - name: "order_cost"
+      dataType:
+        type: "Double"
+    - name: "order_items_subtotal"
+      dataType:
+        type: "Double"
+    - name: "count_food_items"
+      dataType:
+        type: "Bigint"
+    - name: "count_drink_items"
+      dataType:
+        type: "Bigint"
+    - name: "count_order_items"
+      dataType:
+        type: "Bigint"
+    - name: "is_food_order"
+      dataType:
+        type: "Boolean"
+    - name: "is_drink_order"
+      dataType:
+        type: "Boolean"
+    - name: "customer_order_number"
+      dataType:
+        type: "Bigint"
+    type: "table"
+  - name: "supplies_mart"
+    config:
+      tags:
+      - "pipeline:supplies_pipeline"
+    columns:
+    - name: "supply_uuid"
+      dataType:
+        type: "String"
+    - name: "supply_id"
+      dataType:
+        type: "String"
+    - name: "product_id"
+      dataType:
+        type: "String"
+    - name: "supply_name"
+      dataType:
+        type: "String"
+    - name: "supply_cost"
+      dataType:
+        type: "Double"
+    - name: "is_perishable_supply"
+      dataType:
+        type: "Boolean"
+    type: "table"
+  - name: "products_mart"
+    config:
+      tags:
+      - "pipeline:products_pipeline"
+    columns:
+    - name: "product_id"
+      dataType:
+        type: "String"
+    - name: "product_name"
+      dataType:
+        type: "String"
+    - name: "product_type"
+      dataType:
+        type: "String"
+    - name: "product_description"
+      dataType:
+        type: "String"
+    - name: "product_price"
+      dataType:
+        type: "Double"
+    - name: "is_food_item"
+      dataType:
+        type: "Boolean"
+    - name: "is_drink_item"
+      dataType:
+        type: "Boolean"
+    type: "table"
+  - name: "locations_mart"
+    config:
+      tags:
+      - "pipeline:locations_pipeline"
+    columns:
+    - name: "location_id"
+      dataType:
+        type: "String"
+    - name: "location_name"
+      dataType:
+        type: "String"
+    - name: "tax_rate"
+      dataType:
+        type: "Double"
+    - name: "opened_date"
+      dataType:
+        type: "Timestamp"
+    type: "table"
+  - name: "order_items_mart"
+    config:
+      tags:
+      - "pipeline:order_items_pipeline"
+    columns:
+    - name: "order_item_id"
+      dataType:
+        type: "String"
+    - name: "order_id"
+      dataType:
+        type: "String"
+    - name: "product_id"
+      dataType:
+        type: "String"
+    - name: "ordered_at"
+      dataType:
+        type: "Timestamp"
+    - name: "product_name"
+      dataType:
+        type: "String"
+    - name: "product_price"
+      dataType:
+        type: "Double"
+    - name: "is_food_item"
+      dataType:
+        type: "Boolean"
+    - name: "is_drink_item"
+      dataType:
+        type: "Boolean"
+    - name: "supply_cost"
+      dataType:
+        type: "Double"
+    type: "table"
+  - name: "customers_mart"
+    config:
+      tags:
+      - "pipeline:customers_pipeline"
+    columns:
+    - name: "customer_id"
+      dataType:
+        type: "String"
+    - name: "customer_name"
+      dataType:
+        type: "String"
+    - name: "count_lifetime_orders"
+      dataType:
+        type: "Bigint"
+    - name: "first_ordered_at"
+      dataType:
+        type: "Timestamp"
+    - name: "last_ordered_at"
+      dataType:
+        type: "Timestamp"
+    - name: "lifetime_spend_pretax"
+      dataType:
+        type: "Double"
+    - name: "lifetime_tax_paid"
+      dataType:
+        type: "Double"
+    - name: "lifetime_spend"
+      dataType:
+        type: "Double"
+    - name: "customer_type"
+      dataType:
+        type: "String"
+    type: "table"
+  - name: "stg_customers_mart"
+    config:
+      tags:
+      - "pipeline:stg_customers_pipeline"
+      - "pipeline:customers_pipeline"
+    columns:
+    - name: "customer_id"
+      dataType:
+        type: "String"
+    - name: "customer_name"
+      dataType:
+        type: "String"
+    type: "table"
+  - name: "stg_orders_mart"
+    config:
+      tags:
+      - "pipeline:stg_orders_pipeline"
+      - "pipeline:order_items_pipeline"
+      - "pipeline:orders_pipeline"
+    columns:
+    - name: "order_id"
+      dataType:
+        type: "String"
+    - name: "location_id"
+      dataType:
+        type: "String"
+    - name: "customer_id"
+      dataType:
+        type: "String"
+    - name: "subtotal_cents"
+      dataType:
+        type: "Integer"
+    - name: "tax_paid_cents"
+      dataType:
+        type: "Integer"
+    - name: "order_total_cents"
+      dataType:
+        type: "Integer"
+    - name: "subtotal"
+      dataType:
+        type: "Double"
+    - name: "tax_paid"
+      dataType:
+        type: "Double"
+    - name: "order_total"
+      dataType:
+        type: "Double"
+    - name: "ordered_at"
+      dataType:
+        type: "Timestamp"
+    type: "table"
+  - name: "stg_order_items_mart"
+    config:
+      tags:
+      - "pipeline:stg_order_items_pipeline"
+      - "pipeline:order_items_pipeline"
+      - "pipeline:orders_pipeline"
+    columns:
+    - name: "order_item_id"
+      dataType:
+        type: "String"
+    - name: "order_id"
+      dataType:
+        type: "String"
+    - name: "product_id"
+      dataType:
+        type: "String"
+    type: "table"
+  - name: "stg_supplies_mart"
+    config:
+      tags:
+      - "pipeline:stg_supplies_pipeline"
+      - "pipeline:order_items_pipeline"
+      - "pipeline:orders_pipeline"
+      - "pipeline:supplies_pipeline"
+    columns:
+    - name: "supply_uuid"
+      dataType:
+        type: "String"
+    - name: "supply_id"
+      dataType:
+        type: "String"
+    - name: "product_id"
+      dataType:
+        type: "String"
+    - name: "supply_name"
+      dataType:
+        type: "String"
+    - name: "supply_cost"
+      dataType:
+        type: "Double"
+    - name: "is_perishable_supply"
+      dataType:
+        type: "Boolean"
+    type: "table"
+  - name: "stg_locations_mart"
+    config:
+      tags:
+      - "pipeline:stg_locations_pipeline"
+    columns:
+    - name: "location_id"
+      dataType:
+        type: "String"
+    - name: "location_name"
+      dataType:
+        type: "String"
+    - name: "tax_rate"
+      dataType:
+        type: "Double"
+    - name: "opened_date"
+      dataType:
+        type: "Timestamp"
+    type: "table"
+  - name: "stg_products_mart"
+    config:
+      tags:
+      - "pipeline:stg_products_pipeline"
+      - "pipeline:order_items_pipeline"
+      - "pipeline:orders_pipeline"
+    columns:
+    - name: "product_id"
+      dataType:
+        type: "String"
+    - name: "product_name"
+      dataType:
+        type: "String"
+    - name: "product_type"
+      dataType:
+        type: "String"
+    - name: "product_description"
+      dataType:
+        type: "String"
+    - name: "product_price"
+      dataType:
+        type: "Double"
+    - name: "is_food_item"
+      dataType:
+        type: "Boolean"
+    - name: "is_drink_item"
+      dataType:
+        type: "Boolean"
+    type: "table"

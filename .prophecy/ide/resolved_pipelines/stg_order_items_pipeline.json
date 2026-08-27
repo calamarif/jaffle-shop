@@ -1,0 +1,83 @@
+{
+  "id" : "stg_order_items_pipeline",
+  "metainfo" : {
+    "label" : "stg_order_items_pipeline",
+    "autoLayout" : false,
+    "version" : 1,
+    "configuration" : {
+      "schema" : {
+        "type" : "record",
+        "fields" : [ ]
+      }
+    },
+    "isTranspiledPipeline" : false,
+    "processesVsModelFiles" : {
+      "renamed##bM7H1Mdn" : "models/stg_order_items_pipeline/stg_order_items_pipeline__stg_order_items_mart.sql",
+      "final##XEt9AaQb" : "models/stg_order_items_pipeline/stg_order_items_pipeline__stg_order_items_mart.sql",
+      "4mD0NmdIhn" : "models/stg_order_items_pipeline/stg_order_items_pipeline__stg_order_items_mart.sql"
+    }
+  },
+  "processes" : {
+    "4mD0NmdIhn" : {
+      "id" : "4mD0NmdIhn",
+      "component" : "Dataset",
+      "metadata" : {
+        "label" : "raw_items_seed",
+        "x" : 20,
+        "y" : 20,
+        "phase" : 0
+      },
+      "properties" : {
+        "table" : {
+          "name" : "raw_items",
+          "sourceType" : "Seed"
+        }
+      },
+      "ports" : {
+        "inputs" : [ ],
+        "outputs" : [ {
+          "id" : "GAXXHfDFMN",
+          "slug" : "out0"
+        } ],
+        "isCustomOutputSchema" : false
+      }
+    },
+    "final##XEt9AaQb" : {
+      "id" : "final##XEt9AaQb",
+      "component" : "Model",
+      "metadata" : {
+        "label" : "stg_order_items_pipeline__stg_order_items_mart",
+        "phase" : 0
+      },
+      "properties" : {
+        "modelName" : "stg_order_items_pipeline__stg_order_items_mart"
+      },
+      "visualMetaInfo" : {
+        "lastNodeProcessIds" : [ "final##XEt9AaQb" ],
+        "skipIfZeroRows" : false,
+        "visualProcessIds" : [ "final##XEt9AaQb", "renamed##bM7H1Mdn", "4mD0NmdIhn" ],
+        "type" : "table",
+        "isTemporaryTable" : false
+      },
+      "ports" : {
+        "inputs" : [ {
+          "id" : "lWrqd4mh",
+          "slug" : "in_0"
+        } ],
+        "outputs" : [ {
+          "id" : "Qx73Doyw",
+          "slug" : "out"
+        } ],
+        "isCustomOutputSchema" : false
+      }
+    }
+  },
+  "connections" : [ {
+    "id" : "GAXXHfDFMN_to_Gbp2oOuUlB##bzFLNZ4g",
+    "source" : "4mD0NmdIhn",
+    "sourcePort" : "GAXXHfDFMN",
+    "target" : "final##XEt9AaQb",
+    "targetPort" : "lWrqd4mh"
+  } ],
+  "component" : "Pipeline"
+}

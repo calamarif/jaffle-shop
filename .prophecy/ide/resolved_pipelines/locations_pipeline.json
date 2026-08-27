@@ -1,0 +1,53 @@
+{
+  "id" : "locations_pipeline",
+  "metainfo" : {
+    "label" : "locations_pipeline",
+    "autoLayout" : false,
+    "version" : 1,
+    "configuration" : {
+      "schema" : {
+        "type" : "record",
+        "fields" : [ ]
+      }
+    },
+    "isTranspiledPipeline" : false,
+    "processesVsModelFiles" : {
+      "stg_locations_ma##MGfGtG4J" : "models/locations_pipeline/locations_pipeline__locations_mart_1.sql",
+      "final##Ml1NjL9O" : "models/locations_pipeline/locations_pipeline__locations_mart_1.sql",
+      "locations_mart##C5ZaTmkk" : "models/locations_pipeline/locations_pipeline__locations_mart_1.sql"
+    }
+  },
+  "processes" : {
+    "final##Ml1NjL9O" : {
+      "id" : "final##Ml1NjL9O",
+      "component" : "Model",
+      "metadata" : {
+        "label" : "locations_pipeline__locations_mart_1",
+        "phase" : 0
+      },
+      "properties" : {
+        "modelName" : "locations_pipeline__locations_mart_1"
+      },
+      "visualMetaInfo" : {
+        "lastNodeProcessIds" : [ "final##Ml1NjL9O" ],
+        "skipIfZeroRows" : false,
+        "visualProcessIds" : [ "final##Ml1NjL9O", "locations_mart##C5ZaTmkk", "stg_locations_ma##MGfGtG4J" ],
+        "type" : "table",
+        "isTemporaryTable" : false
+      },
+      "ports" : {
+        "inputs" : [ {
+          "id" : "FCUg9pjQ",
+          "slug" : "in_0"
+        } ],
+        "outputs" : [ {
+          "id" : "XBR7Z9Q4",
+          "slug" : "out"
+        } ],
+        "isCustomOutputSchema" : false
+      }
+    }
+  },
+  "connections" : [ ],
+  "component" : "Pipeline"
+}

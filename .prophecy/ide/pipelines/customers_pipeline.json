@@ -1,0 +1,311 @@
+{
+  "id" : "customers_pipeline",
+  "metainfo" : {
+    "label" : "customers_pipeline",
+    "autoLayout" : false,
+    "version" : 1,
+    "configuration" : {
+      "schema" : {
+        "type" : "record",
+        "fields" : [ ]
+      }
+    },
+    "isTranspiledPipeline" : false,
+    "processesVsModelFiles" : {
+      "tComMTVPsE" : "models/customers_pipeline/customers_pipeline__customers_mart.sql",
+      "Fgfl4U7CHU" : "models/customers_pipeline/customers_pipeline__customers_mart.sql",
+      "final##qsAMrzKK" : "models/customers_pipeline/customers_pipeline__customers_mart.sql",
+      "cust_orders_summ##u8y5NKYm" : "models/customers_pipeline/customers_pipeline__customers_mart.sql",
+      "cust_joined##Nl3BiD8d" : "models/customers_pipeline/customers_pipeline__customers_mart.sql"
+    }
+  },
+  "processes" : {
+    "tComMTVPsE" : {
+      "id" : "tComMTVPsE",
+      "component" : "Dataset",
+      "metadata" : {
+        "label" : "orders_source",
+        "x" : 20,
+        "y" : 220,
+        "phase" : 0
+      },
+      "properties" : {
+        "table" : {
+          "name" : "orders_mart_pipeline",
+          "sourceType" : "Table",
+          "sourceName" : "callum_demo"
+        }
+      },
+      "ports" : {
+        "inputs" : [ ],
+        "outputs" : [ {
+          "id" : "GifMaoCj",
+          "slug" : "out"
+        } ],
+        "isCustomOutputSchema" : false
+      }
+    },
+    "Fgfl4U7CHU" : {
+      "id" : "Fgfl4U7CHU",
+      "component" : "Dataset",
+      "metadata" : {
+        "label" : "stg_customers_source",
+        "x" : 220,
+        "y" : 80,
+        "phase" : 0
+      },
+      "properties" : {
+        "table" : {
+          "name" : "stg_customers_mart",
+          "sourceType" : "Table",
+          "sourceName" : "callum_demo"
+        }
+      },
+      "ports" : {
+        "inputs" : [ ],
+        "outputs" : [ {
+          "id" : "vtd5EOaP",
+          "slug" : "out"
+        } ],
+        "isCustomOutputSchema" : false
+      }
+    },
+    "final##qsAMrzKK" : {
+      "id" : "final##qsAMrzKK",
+      "component" : "Dataset",
+      "metadata" : {
+        "label" : "customers_mart",
+        "x" : 620,
+        "y" : 120,
+        "phase" : 0
+      },
+      "properties" : {
+        "table" : {
+          "name" : "customers_mart",
+          "sourceType" : "Table",
+          "sourceName" : "callum_demo",
+          "alias" : ""
+        },
+        "materialization" : { },
+        "writeOptions" : {
+          "entityConfig" : {
+            "database" : "\"callum\"",
+            "alias" : "\"customers_mart\"",
+            "schema" : "\"demo\"",
+            "type" : "ModelConfig",
+            "materialized" : "table"
+          },
+          "writeMode" : "overwrite"
+        }
+      },
+      "ports" : {
+        "inputs" : [ {
+          "id" : "jTB9F5W7",
+          "slug" : "cust_joined"
+        } ],
+        "outputs" : [ {
+          "id" : "M8eeMVYd",
+          "slug" : "out"
+        } ],
+        "isCustomOutputSchema" : false
+      },
+      "index" : 4
+    },
+    "cust_orders_summ##u8y5NKYm" : {
+      "id" : "cust_orders_summ##u8y5NKYm",
+      "component" : "Aggregate",
+      "metadata" : {
+        "label" : "cust_orders_summary",
+        "x" : 220,
+        "y" : 220,
+        "phase" : 0
+      },
+      "properties" : {
+        "aggregate" : [ {
+          "expression" : {
+            "expression" : "customer_id"
+          },
+          "_row_id" : "1647744349"
+        }, {
+          "expression" : {
+            "expression" : "COUNT(DISTINCT order_id)"
+          },
+          "alias" : "count_lifetime_orders",
+          "_row_id" : "1230644519"
+        }, {
+          "expression" : {
+            "expression" : "COUNT(DISTINCT order_id) > 1"
+          },
+          "alias" : "is_repeat_buyer",
+          "_row_id" : "55783965"
+        }, {
+          "expression" : {
+            "expression" : "MIN(ordered_at)"
+          },
+          "alias" : "first_ordered_at",
+          "_row_id" : "782298408"
+        }, {
+          "expression" : {
+            "expression" : "MAX(ordered_at)"
+          },
+          "alias" : "last_ordered_at",
+          "_row_id" : "191490162"
+        }, {
+          "expression" : {
+            "expression" : "SUM(subtotal)"
+          },
+          "alias" : "lifetime_spend_pretax",
+          "_row_id" : "1171957239"
+        }, {
+          "expression" : {
+            "expression" : "SUM(tax_paid)"
+          },
+          "alias" : "lifetime_tax_paid",
+          "_row_id" : "711534073"
+        }, {
+          "expression" : {
+            "expression" : "SUM(order_total)"
+          },
+          "alias" : "lifetime_spend",
+          "_row_id" : "1267916501"
+        } ],
+        "allowSelection" : true,
+        "condition" : {
+          "expression" : ""
+        },
+        "activeTab" : "aggregate",
+        "columnsSelector" : [ ],
+        "groupBy" : [ {
+          "expression" : {
+            "expression" : "customer_id"
+          },
+          "_row_id" : "2083171083"
+        } ]
+      },
+      "ports" : {
+        "inputs" : [ {
+          "id" : "zgvPl5Qg",
+          "slug" : "orders_source"
+        } ],
+        "outputs" : [ {
+          "id" : "ZQNnHrmB",
+          "slug" : "out"
+        } ],
+        "isCustomOutputSchema" : false
+      }
+    },
+    "cust_joined##Nl3BiD8d" : {
+      "id" : "cust_joined##Nl3BiD8d",
+      "component" : "Join",
+      "metadata" : {
+        "label" : "cust_joined",
+        "x" : 420,
+        "y" : 120,
+        "phase" : 0
+      },
+      "properties" : {
+        "conditions" : [ {
+          "alias" : "cust_orders_summary",
+          "expression" : {
+            "expression" : "stg_customers_source.customer_id = cust_orders_summary.customer_id"
+          },
+          "joinType" : "LEFT"
+        } ],
+        "expressions" : [ {
+          "expression" : {
+            "expression" : "stg_customers_source.customer_id"
+          },
+          "_row_id" : "780187672"
+        }, {
+          "expression" : {
+            "expression" : "stg_customers_source.customer_name"
+          },
+          "_row_id" : "1570980055"
+        }, {
+          "expression" : {
+            "expression" : "cust_orders_summary.count_lifetime_orders"
+          },
+          "_row_id" : "77233259"
+        }, {
+          "expression" : {
+            "expression" : "cust_orders_summary.first_ordered_at"
+          },
+          "_row_id" : "1094467729"
+        }, {
+          "expression" : {
+            "expression" : "cust_orders_summary.last_ordered_at"
+          },
+          "_row_id" : "81181906"
+        }, {
+          "expression" : {
+            "expression" : "cust_orders_summary.lifetime_spend_pretax"
+          },
+          "_row_id" : "1830587471"
+        }, {
+          "expression" : {
+            "expression" : "cust_orders_summary.lifetime_tax_paid"
+          },
+          "_row_id" : "294575492"
+        }, {
+          "expression" : {
+            "expression" : "cust_orders_summary.lifetime_spend"
+          },
+          "_row_id" : "436639455"
+        }, {
+          "expression" : {
+            "expression" : "CASE\n  WHEN cust_orders_summary.is_repeat_buyer\n    THEN 'returning'\n  ELSE 'new'\nEND"
+          },
+          "alias" : "customer_type",
+          "_row_id" : "1264057821"
+        } ],
+        "activeTab" : "conditions",
+        "columnsSelector" : [ ],
+        "headAlias" : "stg_customers_source"
+      },
+      "ports" : {
+        "inputs" : [ {
+          "id" : "UAfp5u3o",
+          "slug" : "stg_customers_source"
+        }, {
+          "id" : "iTMTi8Jp",
+          "slug" : "cust_orders_summary"
+        } ],
+        "outputs" : [ {
+          "id" : "QCIeRH0Q",
+          "slug" : "out"
+        } ],
+        "isCustomOutputSchema" : false
+      }
+    }
+  },
+  "connections" : [ {
+    "id" : "bfzKfDnc",
+    "source" : "tComMTVPsE",
+    "sourcePort" : "GifMaoCj",
+    "target" : "cust_orders_summ##u8y5NKYm",
+    "targetPort" : "zgvPl5Qg",
+    "isWireless" : false
+  }, {
+    "id" : "NdsKOMy0",
+    "source" : "Fgfl4U7CHU",
+    "sourcePort" : "vtd5EOaP",
+    "target" : "cust_joined##Nl3BiD8d",
+    "targetPort" : "UAfp5u3o",
+    "isWireless" : false
+  }, {
+    "id" : "cziGYVyk",
+    "source" : "cust_orders_summ##u8y5NKYm",
+    "sourcePort" : "ZQNnHrmB",
+    "target" : "cust_joined##Nl3BiD8d",
+    "targetPort" : "iTMTi8Jp",
+    "isWireless" : false
+  }, {
+    "id" : "pv7AocWq",
+    "source" : "cust_joined##Nl3BiD8d",
+    "sourcePort" : "QCIeRH0Q",
+    "target" : "final##qsAMrzKK",
+    "targetPort" : "jTB9F5W7",
+    "isWireless" : false
+  } ],
+  "component" : "Pipeline"
+}

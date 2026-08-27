@@ -1,0 +1,3916 @@
+{
+  "name" : "jaffle_shop",
+  "fileSystem" : {
+    "type" : "Folder",
+    "name" : "",
+    "children" : { },
+    "path" : "",
+    "editable" : true
+  },
+  "providerType" : "databricks",
+  "prophecyIDEFolder" : {
+    "name" : "",
+    "children" : { },
+    "path" : "",
+    "editable" : true
+  },
+  "externalSources" : {
+    "type" : "Project",
+    "name" : "",
+    "children" : [ {
+      "type" : "Catalog",
+      "name" : "abhinav_demos",
+      "children" : [ ]
+    }, {
+      "type" : "Catalog",
+      "name" : "anderson",
+      "children" : [ ]
+    }, {
+      "type" : "Catalog",
+      "name" : "bobwelshmer",
+      "children" : [ ]
+    }, {
+      "type" : "Catalog",
+      "name" : "community_demo",
+      "children" : [ ]
+    }, {
+      "type" : "Catalog",
+      "name" : "dais_2025",
+      "children" : [ ]
+    }, {
+      "type" : "Catalog",
+      "name" : "damian",
+      "children" : [ ]
+    }, {
+      "type" : "Catalog",
+      "name" : "danyelle",
+      "children" : [ ]
+    }, {
+      "type" : "Catalog",
+      "name" : "dbx_sp_workspace_catalog",
+      "children" : [ ]
+    }, {
+      "type" : "Catalog",
+      "name" : "hive_metastore",
+      "children" : [ ]
+    }, {
+      "type" : "Catalog",
+      "name" : "itai",
+      "children" : [ ]
+    }, {
+      "type" : "Catalog",
+      "name" : "jpmc_cib_trial",
+      "children" : [ ]
+    }, {
+      "type" : "Catalog",
+      "name" : "kenpei",
+      "children" : [ ]
+    }, {
+      "type" : "Catalog",
+      "name" : "main",
+      "children" : [ ]
+    }, {
+      "type" : "Catalog",
+      "name" : "mockecy",
+      "children" : [ ]
+    }, {
+      "type" : "Catalog",
+      "name" : "nyc_taxi",
+      "children" : [ ]
+    }, {
+      "type" : "Catalog",
+      "name" : "pipelinehubdemo",
+      "children" : [ ]
+    }, {
+      "type" : "Catalog",
+      "name" : "qa_catalog",
+      "children" : [ ]
+    }, {
+      "type" : "Catalog",
+      "name" : "samples",
+      "children" : [ ]
+    }, {
+      "type" : "Catalog",
+      "name" : "sap",
+      "children" : [ ]
+    }, {
+      "type" : "Catalog",
+      "name" : "scsk",
+      "children" : [ ]
+    }, {
+      "type" : "Catalog",
+      "name" : "se_demo",
+      "children" : [ ]
+    }, {
+      "type" : "Catalog",
+      "name" : "shell",
+      "children" : [ ]
+    }, {
+      "type" : "Catalog",
+      "name" : "sko_2026",
+      "children" : [ ]
+    }, {
+      "type" : "Catalog",
+      "name" : "std_testing",
+      "children" : [ ]
+    }, {
+      "type" : "Catalog",
+      "name" : "system",
+      "children" : [ ]
+    }, {
+      "type" : "Catalog",
+      "name" : "tanmay",
+      "children" : [ ]
+    }, {
+      "type" : "Catalog",
+      "name" : "westpac",
+      "children" : [ {
+        "type" : "Schema",
+        "name" : "bronze",
+        "children" : [ ]
+      }, {
+        "type" : "Schema",
+        "name" : "callum",
+        "tables" : {
+          "telco_ml_features" : {
+            "entityType" : "TABLE",
+            "providerType" : "Databricks",
+            "fields" : [ {
+              "name" : "customer_id",
+              "dataType" : {
+                "type" : "String"
+              }
+            }, {
+              "name" : "age",
+              "dataType" : {
+                "type" : "Bigint"
+              }
+            }, {
+              "name" : "num_dependents",
+              "dataType" : {
+                "type" : "Bigint"
+              }
+            }, {
+              "name" : "latitude",
+              "dataType" : {
+                "type" : "Double"
+              }
+            }, {
+              "name" : "longitude",
+              "dataType" : {
+                "type" : "Double"
+              }
+            }, {
+              "name" : "population",
+              "dataType" : {
+                "type" : "Bigint"
+              }
+            }, {
+              "name" : "num_referrals",
+              "dataType" : {
+                "type" : "Bigint"
+              }
+            }, {
+              "name" : "tenure_months",
+              "dataType" : {
+                "type" : "Bigint"
+              }
+            }, {
+              "name" : "avg_monthly_ld_charges",
+              "dataType" : {
+                "type" : "Double"
+              }
+            }, {
+              "name" : "avg_monthly_gb_download",
+              "dataType" : {
+                "type" : "Bigint"
+              }
+            }, {
+              "name" : "monthly_charge",
+              "dataType" : {
+                "type" : "Double"
+              }
+            }, {
+              "name" : "total_charges",
+              "dataType" : {
+                "type" : "Double"
+              }
+            }, {
+              "name" : "total_refunds",
+              "dataType" : {
+                "type" : "Double"
+              }
+            }, {
+              "name" : "total_extra_data_charges",
+              "dataType" : {
+                "type" : "Bigint"
+              }
+            }, {
+              "name" : "total_ld_charges",
+              "dataType" : {
+                "type" : "Double"
+              }
+            }, {
+              "name" : "total_revenue",
+              "dataType" : {
+                "type" : "Double"
+              }
+            }, {
+              "name" : "streaming_services_count",
+              "dataType" : {
+                "type" : "Integer"
+              }
+            }, {
+              "name" : "security_services_count",
+              "dataType" : {
+                "type" : "Integer"
+              }
+            }, {
+              "name" : "total_services_count",
+              "dataType" : {
+                "type" : "Integer"
+              }
+            }, {
+              "name" : "avg_monthly_revenue",
+              "dataType" : {
+                "type" : "Double"
+              }
+            }, {
+              "name" : "refund_ratio",
+              "dataType" : {
+                "type" : "Double"
+              }
+            }, {
+              "name" : "ld_charge_ratio",
+              "dataType" : {
+                "type" : "Double"
+              }
+            }, {
+              "name" : "has_dependents",
+              "dataType" : {
+                "type" : "Integer"
+              }
+            }, {
+              "name" : "has_referrals",
+              "dataType" : {
+                "type" : "Integer"
+              }
+            }, {
+              "name" : "churned",
+              "dataType" : {
+                "type" : "Integer"
+              }
+            }, {
+              "name" : "gender_male",
+              "dataType" : {
+                "type" : "Integer"
+              }
+            }, {
+              "name" : "gender_female",
+              "dataType" : {
+                "type" : "Integer"
+              }
+            }, {
+              "name" : "married_yes",
+              "dataType" : {
+                "type" : "Integer"
+              }
+            }, {
+              "name" : "age_young",
+              "dataType" : {
+                "type" : "Integer"
+              }
+            }, {
+              "name" : "age_young_adult",
+              "dataType" : {
+                "type" : "Integer"
+              }
+            }, {
+              "name" : "age_middle_aged",
+              "dataType" : {
+                "type" : "Integer"
+              }
+            }, {
+              "name" : "age_senior",
+              "dataType" : {
+                "type" : "Integer"
+              }
+            }, {
+              "name" : "age_elderly",
+              "dataType" : {
+                "type" : "Integer"
+              }
+            }, {
+              "name" : "tenure_new",
+              "dataType" : {
+                "type" : "Integer"
+              }
+            }, {
+              "name" : "tenure_established",
+              "dataType" : {
+                "type" : "Integer"
+              }
+            }, {
+              "name" : "tenure_loyal",
+              "dataType" : {
+                "type" : "Integer"
+              }
+            }, {
+              "name" : "tenure_long_term",
+              "dataType" : {
+                "type" : "Integer"
+              }
+            }, {
+              "name" : "pop_rural",
+              "dataType" : {
+                "type" : "Integer"
+              }
+            }, {
+              "name" : "pop_suburban",
+              "dataType" : {
+                "type" : "Integer"
+              }
+            }, {
+              "name" : "pop_urban",
+              "dataType" : {
+                "type" : "Integer"
+              }
+            }, {
+              "name" : "pop_metropolitan",
+              "dataType" : {
+                "type" : "Integer"
+              }
+            }, {
+              "name" : "has_phone_service",
+              "dataType" : {
+                "type" : "Integer"
+              }
+            }, {
+              "name" : "has_multiple_lines",
+              "dataType" : {
+                "type" : "Integer"
+              }
+            }, {
+              "name" : "has_internet_service",
+              "dataType" : {
+                "type" : "Integer"
+              }
+            }, {
+              "name" : "has_online_security",
+              "dataType" : {
+                "type" : "Integer"
+              }
+            }, {
+              "name" : "has_online_backup",
+              "dataType" : {
+                "type" : "Integer"
+              }
+            }, {
+              "name" : "has_device_protection",
+              "dataType" : {
+                "type" : "Integer"
+              }
+            }, {
+              "name" : "has_premium_tech_support",
+              "dataType" : {
+                "type" : "Integer"
+              }
+            }, {
+              "name" : "has_streaming_tv",
+              "dataType" : {
+                "type" : "Integer"
+              }
+            }, {
+              "name" : "has_streaming_movies",
+              "dataType" : {
+                "type" : "Integer"
+              }
+            }, {
+              "name" : "has_streaming_music",
+              "dataType" : {
+                "type" : "Integer"
+              }
+            }, {
+              "name" : "has_unlimited_data",
+              "dataType" : {
+                "type" : "Integer"
+              }
+            }, {
+              "name" : "has_paperless_billing",
+              "dataType" : {
+                "type" : "Integer"
+              }
+            }, {
+              "name" : "internet_dsl",
+              "dataType" : {
+                "type" : "Integer"
+              }
+            }, {
+              "name" : "internet_fiber",
+              "dataType" : {
+                "type" : "Integer"
+              }
+            }, {
+              "name" : "internet_cable",
+              "dataType" : {
+                "type" : "Integer"
+              }
+            }, {
+              "name" : "internet_none",
+              "dataType" : {
+                "type" : "Integer"
+              }
+            }, {
+              "name" : "contract_monthly",
+              "dataType" : {
+                "type" : "Integer"
+              }
+            }, {
+              "name" : "contract_one_year",
+              "dataType" : {
+                "type" : "Integer"
+              }
+            }, {
+              "name" : "contract_two_year",
+              "dataType" : {
+                "type" : "Integer"
+              }
+            }, {
+              "name" : "payment_bank",
+              "dataType" : {
+                "type" : "Integer"
+              }
+            }, {
+              "name" : "payment_credit_card",
+              "dataType" : {
+                "type" : "Integer"
+              }
+            }, {
+              "name" : "payment_mailed_check",
+              "dataType" : {
+                "type" : "Integer"
+              }
+            }, {
+              "name" : "offer_a",
+              "dataType" : {
+                "type" : "Integer"
+              }
+            }, {
+              "name" : "offer_b",
+              "dataType" : {
+                "type" : "Integer"
+              }
+            }, {
+              "name" : "offer_c",
+              "dataType" : {
+                "type" : "Integer"
+              }
+            }, {
+              "name" : "offer_d",
+              "dataType" : {
+                "type" : "Integer"
+              }
+            }, {
+              "name" : "offer_e",
+              "dataType" : {
+                "type" : "Integer"
+              }
+            }, {
+              "name" : "offer_none",
+              "dataType" : {
+                "type" : "Integer"
+              }
+            } ]
+          },
+          "telco_churn_ml_features" : {
+            "entityType" : "TABLE",
+            "providerType" : "Databricks",
+            "fields" : [ {
+              "name" : "customer_id",
+              "dataType" : {
+                "type" : "String"
+              }
+            }, {
+              "name" : "age",
+              "dataType" : {
+                "type" : "Bigint"
+              }
+            }, {
+              "name" : "number_of_dependents",
+              "dataType" : {
+                "type" : "Bigint"
+              }
+            }, {
+              "name" : "number_of_referrals",
+              "dataType" : {
+                "type" : "Bigint"
+              }
+            }, {
+              "name" : "tenure_in_months",
+              "dataType" : {
+                "type" : "Bigint"
+              }
+            }, {
+              "name" : "avg_monthly_long_distance_charges",
+              "dataType" : {
+                "type" : "Double"
+              }
+            }, {
+              "name" : "avg_monthly_gb_download",
+              "dataType" : {
+                "type" : "Bigint"
+              }
+            }, {
+              "name" : "monthly_charge",
+              "dataType" : {
+                "type" : "Double"
+              }
+            }, {
+              "name" : "total_charges",
+              "dataType" : {
+                "type" : "Double"
+              }
+            }, {
+              "name" : "total_refunds",
+              "dataType" : {
+                "type" : "Double"
+              }
+            }, {
+              "name" : "total_extra_data_charges",
+              "dataType" : {
+                "type" : "Bigint"
+              }
+            }, {
+              "name" : "total_long_distance_charges",
+              "dataType" : {
+                "type" : "Double"
+              }
+            }, {
+              "name" : "total_revenue",
+              "dataType" : {
+                "type" : "Double"
+              }
+            }, {
+              "name" : "zipcode_population",
+              "dataType" : {
+                "type" : "Bigint"
+              }
+            }, {
+              "name" : "revenue_per_month",
+              "dataType" : {
+                "type" : "Double"
+              }
+            }, {
+              "name" : "net_revenue",
+              "dataType" : {
+                "type" : "Double"
+              }
+            }, {
+              "name" : "streaming_service_count",
+              "dataType" : {
+                "type" : "Integer"
+              }
+            }, {
+              "name" : "security_service_count",
+              "dataType" : {
+                "type" : "Integer"
+              }
+            }, {
+              "name" : "total_service_count",
+              "dataType" : {
+                "type" : "Integer"
+              }
+            }, {
+              "name" : "has_dependents",
+              "dataType" : {
+                "type" : "Integer"
+              }
+            }, {
+              "name" : "has_referrals",
+              "dataType" : {
+                "type" : "Integer"
+              }
+            }, {
+              "name" : "is_high_value",
+              "dataType" : {
+                "type" : "Integer"
+              }
+            }, {
+              "name" : "charge_per_gb",
+              "dataType" : {
+                "type" : "Double"
+              }
+            }, {
+              "name" : "latitude",
+              "dataType" : {
+                "type" : "Double"
+              }
+            }, {
+              "name" : "longitude",
+              "dataType" : {
+                "type" : "Double"
+              }
+            }, {
+              "name" : "zip_code",
+              "dataType" : {
+                "type" : "Bigint"
+              }
+            }, {
+              "name" : "city",
+              "dataType" : {
+                "type" : "String"
+              }
+            }, {
+              "name" : "is_churned",
+              "dataType" : {
+                "type" : "Integer"
+              }
+            }, {
+              "name" : "customer_status",
+              "dataType" : {
+                "type" : "String"
+              }
+            }, {
+              "name" : "churn_category",
+              "dataType" : {
+                "type" : "String"
+              }
+            }, {
+              "name" : "churn_reason",
+              "dataType" : {
+                "type" : "String"
+              }
+            }, {
+              "name" : "gender_male",
+              "dataType" : {
+                "type" : "Integer"
+              }
+            }, {
+              "name" : "gender_female",
+              "dataType" : {
+                "type" : "Integer"
+              }
+            }, {
+              "name" : "is_married",
+              "dataType" : {
+                "type" : "Integer"
+              }
+            }, {
+              "name" : "age_group_young",
+              "dataType" : {
+                "type" : "Integer"
+              }
+            }, {
+              "name" : "age_group_young_adult",
+              "dataType" : {
+                "type" : "Integer"
+              }
+            }, {
+              "name" : "age_group_middle_age",
+              "dataType" : {
+                "type" : "Integer"
+              }
+            }, {
+              "name" : "age_group_senior",
+              "dataType" : {
+                "type" : "Integer"
+              }
+            }, {
+              "name" : "age_group_elderly",
+              "dataType" : {
+                "type" : "Integer"
+              }
+            }, {
+              "name" : "tenure_new",
+              "dataType" : {
+                "type" : "Integer"
+              }
+            }, {
+              "name" : "tenure_short",
+              "dataType" : {
+                "type" : "Integer"
+              }
+            }, {
+              "name" : "tenure_medium",
+              "dataType" : {
+                "type" : "Integer"
+              }
+            }, {
+              "name" : "tenure_long",
+              "dataType" : {
+                "type" : "Integer"
+              }
+            }, {
+              "name" : "tenure_loyal",
+              "dataType" : {
+                "type" : "Integer"
+              }
+            }, {
+              "name" : "contract_month_to_month",
+              "dataType" : {
+                "type" : "Integer"
+              }
+            }, {
+              "name" : "contract_one_year",
+              "dataType" : {
+                "type" : "Integer"
+              }
+            }, {
+              "name" : "contract_two_year",
+              "dataType" : {
+                "type" : "Integer"
+              }
+            }, {
+              "name" : "payment_bank_withdrawal",
+              "dataType" : {
+                "type" : "Integer"
+              }
+            }, {
+              "name" : "payment_credit_card",
+              "dataType" : {
+                "type" : "Integer"
+              }
+            }, {
+              "name" : "payment_mailed_check",
+              "dataType" : {
+                "type" : "Integer"
+              }
+            }, {
+              "name" : "internet_none",
+              "dataType" : {
+                "type" : "Integer"
+              }
+            }, {
+              "name" : "internet_dsl",
+              "dataType" : {
+                "type" : "Integer"
+              }
+            }, {
+              "name" : "internet_fiber_optic",
+              "dataType" : {
+                "type" : "Integer"
+              }
+            }, {
+              "name" : "internet_cable",
+              "dataType" : {
+                "type" : "Integer"
+              }
+            }, {
+              "name" : "offer_none",
+              "dataType" : {
+                "type" : "Integer"
+              }
+            }, {
+              "name" : "offer_a",
+              "dataType" : {
+                "type" : "Integer"
+              }
+            }, {
+              "name" : "offer_b",
+              "dataType" : {
+                "type" : "Integer"
+              }
+            }, {
+              "name" : "offer_c",
+              "dataType" : {
+                "type" : "Integer"
+              }
+            }, {
+              "name" : "offer_d",
+              "dataType" : {
+                "type" : "Integer"
+              }
+            }, {
+              "name" : "offer_e",
+              "dataType" : {
+                "type" : "Integer"
+              }
+            }, {
+              "name" : "has_phone_service",
+              "dataType" : {
+                "type" : "Integer"
+              }
+            }, {
+              "name" : "has_multiple_lines",
+              "dataType" : {
+                "type" : "Integer"
+              }
+            }, {
+              "name" : "has_internet_service",
+              "dataType" : {
+                "type" : "Integer"
+              }
+            }, {
+              "name" : "has_online_security",
+              "dataType" : {
+                "type" : "Integer"
+              }
+            }, {
+              "name" : "has_online_backup",
+              "dataType" : {
+                "type" : "Integer"
+              }
+            }, {
+              "name" : "has_device_protection",
+              "dataType" : {
+                "type" : "Integer"
+              }
+            }, {
+              "name" : "has_premium_support",
+              "dataType" : {
+                "type" : "Integer"
+              }
+            }, {
+              "name" : "has_streaming_tv",
+              "dataType" : {
+                "type" : "Integer"
+              }
+            }, {
+              "name" : "has_streaming_movies",
+              "dataType" : {
+                "type" : "Integer"
+              }
+            }, {
+              "name" : "has_streaming_music",
+              "dataType" : {
+                "type" : "Integer"
+              }
+            }, {
+              "name" : "has_unlimited_data",
+              "dataType" : {
+                "type" : "Integer"
+              }
+            }, {
+              "name" : "has_paperless_billing",
+              "dataType" : {
+                "type" : "Integer"
+              }
+            } ]
+          },
+          "titanic_train" : {
+            "entityType" : "TABLE",
+            "providerType" : "Databricks",
+            "fields" : [ {
+              "name" : "PassengerId",
+              "dataType" : {
+                "type" : "Bigint"
+              }
+            }, {
+              "name" : "Survived",
+              "dataType" : {
+                "type" : "Bigint"
+              }
+            }, {
+              "name" : "Pclass",
+              "dataType" : {
+                "type" : "Bigint"
+              }
+            }, {
+              "name" : "Name",
+              "dataType" : {
+                "type" : "String"
+              }
+            }, {
+              "name" : "Sex",
+              "dataType" : {
+                "type" : "String"
+              }
+            }, {
+              "name" : "Age",
+              "dataType" : {
+                "type" : "Double"
+              }
+            }, {
+              "name" : "SibSp",
+              "dataType" : {
+                "type" : "Bigint"
+              }
+            }, {
+              "name" : "Parch",
+              "dataType" : {
+                "type" : "Bigint"
+              }
+            }, {
+              "name" : "Ticket",
+              "dataType" : {
+                "type" : "String"
+              }
+            }, {
+              "name" : "Fare",
+              "dataType" : {
+                "type" : "Double"
+              }
+            }, {
+              "name" : "Cabin",
+              "dataType" : {
+                "type" : "String"
+              }
+            }, {
+              "name" : "Embarked",
+              "dataType" : {
+                "type" : "String"
+              }
+            } ]
+          },
+          "training_features" : {
+            "entityType" : "TABLE",
+            "providerType" : "Databricks",
+            "fields" : [ {
+              "name" : "ClaimNumber",
+              "dataType" : {
+                "type" : "String"
+              }
+            }, {
+              "name" : "UltimateIncurredClaimCost",
+              "dataType" : {
+                "type" : "Double"
+              }
+            }, {
+              "name" : "DateTimeOfAccident",
+              "dataType" : {
+                "type" : "Timestamp"
+              }
+            }, {
+              "name" : "DateReported",
+              "dataType" : {
+                "type" : "Timestamp"
+              }
+            }, {
+              "name" : "Age",
+              "dataType" : {
+                "type" : "Bigint"
+              }
+            }, {
+              "name" : "Gender",
+              "dataType" : {
+                "type" : "String"
+              }
+            }, {
+              "name" : "MaritalStatus",
+              "dataType" : {
+                "type" : "String"
+              }
+            }, {
+              "name" : "DependentChildren",
+              "dataType" : {
+                "type" : "Bigint"
+              }
+            }, {
+              "name" : "DependentsOther",
+              "dataType" : {
+                "type" : "Bigint"
+              }
+            }, {
+              "name" : "WeeklyWages",
+              "dataType" : {
+                "type" : "Double"
+              }
+            }, {
+              "name" : "PartTimeFullTime",
+              "dataType" : {
+                "type" : "String"
+              }
+            }, {
+              "name" : "HoursWorkedPerWeek",
+              "dataType" : {
+                "type" : "Double"
+              }
+            }, {
+              "name" : "DaysWorkedPerWeek",
+              "dataType" : {
+                "type" : "Bigint"
+              }
+            }, {
+              "name" : "InitialIncurredCalimsCost",
+              "dataType" : {
+                "type" : "Bigint"
+              }
+            }, {
+              "name" : "ClaimDescription",
+              "dataType" : {
+                "type" : "String"
+              }
+            }, {
+              "name" : "inferred_industry",
+              "dataType" : {
+                "type" : "String"
+              }
+            }, {
+              "name" : "total_anzsic_codes",
+              "dataType" : {
+                "type" : "Bigint"
+              }
+            }, {
+              "name" : "anzsic_keyword_match_count",
+              "dataType" : {
+                "type" : "Integer"
+              }
+            }, {
+              "name" : "industry_classification_confidence",
+              "dataType" : {
+                "type" : "String"
+              }
+            }, {
+              "name" : "industry_fatality_count",
+              "dataType" : {
+                "type" : "Double"
+              }
+            }, {
+              "name" : "industry_fatality_rate",
+              "dataType" : {
+                "type" : "Double"
+              }
+            }, {
+              "name" : "industry_risk_percentile",
+              "dataType" : {
+                "type" : "Double"
+              }
+            }, {
+              "name" : "industry_risk_category",
+              "dataType" : {
+                "type" : "String"
+              }
+            }, {
+              "name" : "is_high_risk_industry",
+              "dataType" : {
+                "type" : "Integer"
+              }
+            }, {
+              "name" : "is_physically_demanding_industry",
+              "dataType" : {
+                "type" : "Integer"
+              }
+            }, {
+              "name" : "national_avg_median_compensation",
+              "dataType" : {
+                "type" : "Double"
+              }
+            }, {
+              "name" : "national_avg_time_lost_weeks",
+              "dataType" : {
+                "type" : "Double"
+              }
+            }, {
+              "name" : "national_avg_incidence_rate",
+              "dataType" : {
+                "type" : "Double"
+              }
+            }, {
+              "name" : "initial_cost_vs_national_median",
+              "dataType" : {
+                "type" : "Double"
+              }
+            }, {
+              "name" : "annual_wage_vs_national_comp",
+              "dataType" : {
+                "type" : "Double"
+              }
+            }, {
+              "name" : "days_to_report",
+              "dataType" : {
+                "type" : "Integer"
+              }
+            }, {
+              "name" : "accident_day_of_week",
+              "dataType" : {
+                "type" : "Integer"
+              }
+            }, {
+              "name" : "accident_month",
+              "dataType" : {
+                "type" : "Integer"
+              }
+            }, {
+              "name" : "accident_year",
+              "dataType" : {
+                "type" : "Integer"
+              }
+            }, {
+              "name" : "accident_hour",
+              "dataType" : {
+                "type" : "Integer"
+              }
+            }, {
+              "name" : "accident_day_of_year",
+              "dataType" : {
+                "type" : "Integer"
+              }
+            }, {
+              "name" : "accident_quarter",
+              "dataType" : {
+                "type" : "Integer"
+              }
+            }, {
+              "name" : "accident_week_of_year",
+              "dataType" : {
+                "type" : "Integer"
+              }
+            }, {
+              "name" : "is_weekend_accident",
+              "dataType" : {
+                "type" : "Integer"
+              }
+            }, {
+              "name" : "time_of_day_category",
+              "dataType" : {
+                "type" : "String"
+              }
+            }, {
+              "name" : "reporting_delay_category",
+              "dataType" : {
+                "type" : "String"
+              }
+            }, {
+              "name" : "same_day_report",
+              "dataType" : {
+                "type" : "Integer"
+              }
+            }, {
+              "name" : "is_monday_accident",
+              "dataType" : {
+                "type" : "Integer"
+              }
+            }, {
+              "name" : "is_friday_accident",
+              "dataType" : {
+                "type" : "Integer"
+              }
+            }, {
+              "name" : "claim_desc_length",
+              "dataType" : {
+                "type" : "Integer"
+              }
+            }, {
+              "name" : "claim_word_count",
+              "dataType" : {
+                "type" : "Integer"
+              }
+            }, {
+              "name" : "injury_strain",
+              "dataType" : {
+                "type" : "Integer"
+              }
+            }, {
+              "name" : "injury_sprain",
+              "dataType" : {
+                "type" : "Integer"
+              }
+            }, {
+              "name" : "injury_fracture",
+              "dataType" : {
+                "type" : "Integer"
+              }
+            }, {
+              "name" : "injury_laceration",
+              "dataType" : {
+                "type" : "Integer"
+              }
+            }, {
+              "name" : "injury_contusion",
+              "dataType" : {
+                "type" : "Integer"
+              }
+            }, {
+              "name" : "injury_burn",
+              "dataType" : {
+                "type" : "Integer"
+              }
+            }, {
+              "name" : "injury_crush",
+              "dataType" : {
+                "type" : "Integer"
+              }
+            }, {
+              "name" : "injury_dislocation",
+              "dataType" : {
+                "type" : "Integer"
+              }
+            }, {
+              "name" : "injury_amputation",
+              "dataType" : {
+                "type" : "Integer"
+              }
+            }, {
+              "name" : "body_back",
+              "dataType" : {
+                "type" : "Integer"
+              }
+            }, {
+              "name" : "body_shoulder",
+              "dataType" : {
+                "type" : "Integer"
+              }
+            }, {
+              "name" : "body_knee",
+              "dataType" : {
+                "type" : "Integer"
+              }
+            }, {
+              "name" : "body_hand",
+              "dataType" : {
+                "type" : "Integer"
+              }
+            }, {
+              "name" : "body_foot",
+              "dataType" : {
+                "type" : "Integer"
+              }
+            }, {
+              "name" : "body_head",
+              "dataType" : {
+                "type" : "Integer"
+              }
+            }, {
+              "name" : "body_neck",
+              "dataType" : {
+                "type" : "Integer"
+              }
+            }, {
+              "name" : "body_arm",
+              "dataType" : {
+                "type" : "Integer"
+              }
+            }, {
+              "name" : "body_leg",
+              "dataType" : {
+                "type" : "Integer"
+              }
+            }, {
+              "name" : "body_eye",
+              "dataType" : {
+                "type" : "Integer"
+              }
+            }, {
+              "name" : "cause_fall",
+              "dataType" : {
+                "type" : "Integer"
+              }
+            }, {
+              "name" : "cause_lifting",
+              "dataType" : {
+                "type" : "Integer"
+              }
+            }, {
+              "name" : "cause_struck",
+              "dataType" : {
+                "type" : "Integer"
+              }
+            }, {
+              "name" : "cause_caught",
+              "dataType" : {
+                "type" : "Integer"
+              }
+            }, {
+              "name" : "cause_vehicle",
+              "dataType" : {
+                "type" : "Integer"
+              }
+            }, {
+              "name" : "cause_repetitive",
+              "dataType" : {
+                "type" : "Integer"
+              }
+            }, {
+              "name" : "age_group",
+              "dataType" : {
+                "type" : "String"
+              }
+            }, {
+              "name" : "is_under_30",
+              "dataType" : {
+                "type" : "Integer"
+              }
+            }, {
+              "name" : "is_over_50",
+              "dataType" : {
+                "type" : "Integer"
+              }
+            }, {
+              "name" : "age_squared",
+              "dataType" : {
+                "type" : "Bigint"
+              }
+            }, {
+              "name" : "is_male",
+              "dataType" : {
+                "type" : "Integer"
+              }
+            }, {
+              "name" : "is_married",
+              "dataType" : {
+                "type" : "Integer"
+              }
+            }, {
+              "name" : "is_single",
+              "dataType" : {
+                "type" : "Integer"
+              }
+            }, {
+              "name" : "total_dependents",
+              "dataType" : {
+                "type" : "Bigint"
+              }
+            }, {
+              "name" : "has_dependents",
+              "dataType" : {
+                "type" : "Integer"
+              }
+            }, {
+              "name" : "has_children",
+              "dataType" : {
+                "type" : "Integer"
+              }
+            }, {
+              "name" : "is_full_time",
+              "dataType" : {
+                "type" : "Integer"
+              }
+            }, {
+              "name" : "is_overtime_worker",
+              "dataType" : {
+                "type" : "Integer"
+              }
+            }, {
+              "name" : "is_minimal_hours",
+              "dataType" : {
+                "type" : "Integer"
+              }
+            }, {
+              "name" : "works_6plus_days",
+              "dataType" : {
+                "type" : "Integer"
+              }
+            }, {
+              "name" : "hourly_wage",
+              "dataType" : {
+                "type" : "Double"
+              }
+            }, {
+              "name" : "daily_wage",
+              "dataType" : {
+                "type" : "Double"
+              }
+            }, {
+              "name" : "annual_wage_estimate",
+              "dataType" : {
+                "type" : "Double"
+              }
+            }, {
+              "name" : "wage_category",
+              "dataType" : {
+                "type" : "String"
+              }
+            }, {
+              "name" : "log_weekly_wages",
+              "dataType" : {
+                "type" : "Double"
+              }
+            }, {
+              "name" : "log_initial_claim_cost",
+              "dataType" : {
+                "type" : "Double"
+              }
+            }, {
+              "name" : "wage_per_dependent",
+              "dataType" : {
+                "type" : "Double"
+              }
+            }, {
+              "name" : "initial_cost_category",
+              "dataType" : {
+                "type" : "String"
+              }
+            }, {
+              "name" : "initial_cost_to_weekly_wage",
+              "dataType" : {
+                "type" : "Double"
+              }
+            }, {
+              "name" : "initial_cost_to_annual_wage",
+              "dataType" : {
+                "type" : "Double"
+              }
+            }, {
+              "name" : "age_wage_interaction",
+              "dataType" : {
+                "type" : "Double"
+              }
+            }, {
+              "name" : "age_hourly_wage_interaction",
+              "dataType" : {
+                "type" : "Double"
+              }
+            }, {
+              "name" : "age_initial_cost_interaction",
+              "dataType" : {
+                "type" : "Bigint"
+              }
+            }, {
+              "name" : "dependents_wage_interaction",
+              "dataType" : {
+                "type" : "Double"
+              }
+            }, {
+              "name" : "hours_wage_interaction",
+              "dataType" : {
+                "type" : "Double"
+              }
+            }, {
+              "name" : "delay_cost_interaction",
+              "dataType" : {
+                "type" : "Bigint"
+              }
+            }, {
+              "name" : "back_strain_combo",
+              "dataType" : {
+                "type" : "Integer"
+              }
+            }, {
+              "name" : "back_fracture_combo",
+              "dataType" : {
+                "type" : "Integer"
+              }
+            }, {
+              "name" : "head_fracture_combo",
+              "dataType" : {
+                "type" : "Integer"
+              }
+            }, {
+              "name" : "severe_injury_flag",
+              "dataType" : {
+                "type" : "Integer"
+              }
+            }, {
+              "name" : "industry_risk_cost_interaction",
+              "dataType" : {
+                "type" : "Double"
+              }
+            }, {
+              "name" : "industry_risk_age_interaction",
+              "dataType" : {
+                "type" : "Double"
+              }
+            }, {
+              "name" : "high_risk_industry_fall",
+              "dataType" : {
+                "type" : "Integer"
+              }
+            }, {
+              "name" : "high_risk_industry_fracture",
+              "dataType" : {
+                "type" : "Integer"
+              }
+            }, {
+              "name" : "physical_industry_back_injury",
+              "dataType" : {
+                "type" : "Integer"
+              }
+            }, {
+              "name" : "composite_risk_score",
+              "dataType" : {
+                "type" : "Integer"
+              }
+            }, {
+              "name" : "injury_keyword_count",
+              "dataType" : {
+                "type" : "Integer"
+              }
+            }, {
+              "name" : "body_part_count",
+              "dataType" : {
+                "type" : "Integer"
+              }
+            } ]
+          },
+          "churn_features_ml" : {
+            "entityType" : "TABLE",
+            "providerType" : "Databricks",
+            "fields" : [ {
+              "name" : "customer_id",
+              "dataType" : {
+                "type" : "String"
+              }
+            }, {
+              "name" : "age",
+              "dataType" : {
+                "type" : "Integer"
+              }
+            }, {
+              "name" : "tenure_months",
+              "dataType" : {
+                "type" : "Integer"
+              }
+            }, {
+              "name" : "num_dependents",
+              "dataType" : {
+                "type" : "Integer"
+              }
+            }, {
+              "name" : "num_referrals",
+              "dataType" : {
+                "type" : "Integer"
+              }
+            }, {
+              "name" : "avg_monthly_ld_charges",
+              "dataType" : {
+                "type" : "Double"
+              }
+            }, {
+              "name" : "avg_monthly_gb_download",
+              "dataType" : {
+                "type" : "Integer"
+              }
+            }, {
+              "name" : "monthly_charge",
+              "dataType" : {
+                "type" : "Double"
+              }
+            }, {
+              "name" : "total_charges",
+              "dataType" : {
+                "type" : "Double"
+              }
+            }, {
+              "name" : "total_refunds",
+              "dataType" : {
+                "type" : "Double"
+              }
+            }, {
+              "name" : "total_extra_data_charges",
+              "dataType" : {
+                "type" : "Integer"
+              }
+            }, {
+              "name" : "total_ld_charges",
+              "dataType" : {
+                "type" : "Double"
+              }
+            }, {
+              "name" : "total_revenue",
+              "dataType" : {
+                "type" : "Double"
+              }
+            }, {
+              "name" : "zipcode_population",
+              "dataType" : {
+                "type" : "Integer"
+              }
+            }, {
+              "name" : "latitude",
+              "dataType" : {
+                "type" : "Double"
+              }
+            }, {
+              "name" : "longitude",
+              "dataType" : {
+                "type" : "Double"
+              }
+            }, {
+              "name" : "is_male",
+              "dataType" : {
+                "type" : "Integer"
+              }
+            }, {
+              "name" : "is_married",
+              "dataType" : {
+                "type" : "Integer"
+              }
+            }, {
+              "name" : "has_phone_service",
+              "dataType" : {
+                "type" : "Integer"
+              }
+            }, {
+              "name" : "has_multiple_lines",
+              "dataType" : {
+                "type" : "Integer"
+              }
+            }, {
+              "name" : "has_internet_service",
+              "dataType" : {
+                "type" : "Integer"
+              }
+            }, {
+              "name" : "has_online_security",
+              "dataType" : {
+                "type" : "Integer"
+              }
+            }, {
+              "name" : "has_online_backup",
+              "dataType" : {
+                "type" : "Integer"
+              }
+            }, {
+              "name" : "has_device_protection",
+              "dataType" : {
+                "type" : "Integer"
+              }
+            }, {
+              "name" : "has_premium_tech_support",
+              "dataType" : {
+                "type" : "Integer"
+              }
+            }, {
+              "name" : "has_streaming_tv",
+              "dataType" : {
+                "type" : "Integer"
+              }
+            }, {
+              "name" : "has_streaming_movies",
+              "dataType" : {
+                "type" : "Integer"
+              }
+            }, {
+              "name" : "has_streaming_music",
+              "dataType" : {
+                "type" : "Integer"
+              }
+            }, {
+              "name" : "has_unlimited_data",
+              "dataType" : {
+                "type" : "Integer"
+              }
+            }, {
+              "name" : "has_paperless_billing",
+              "dataType" : {
+                "type" : "Integer"
+              }
+            }, {
+              "name" : "offer_a",
+              "dataType" : {
+                "type" : "Integer"
+              }
+            }, {
+              "name" : "offer_b",
+              "dataType" : {
+                "type" : "Integer"
+              }
+            }, {
+              "name" : "offer_c",
+              "dataType" : {
+                "type" : "Integer"
+              }
+            }, {
+              "name" : "offer_d",
+              "dataType" : {
+                "type" : "Integer"
+              }
+            }, {
+              "name" : "offer_e",
+              "dataType" : {
+                "type" : "Integer"
+              }
+            }, {
+              "name" : "offer_none",
+              "dataType" : {
+                "type" : "Integer"
+              }
+            }, {
+              "name" : "internet_dsl",
+              "dataType" : {
+                "type" : "Integer"
+              }
+            }, {
+              "name" : "internet_fiber_optic",
+              "dataType" : {
+                "type" : "Integer"
+              }
+            }, {
+              "name" : "internet_cable",
+              "dataType" : {
+                "type" : "Integer"
+              }
+            }, {
+              "name" : "internet_none",
+              "dataType" : {
+                "type" : "Integer"
+              }
+            }, {
+              "name" : "contract_month_to_month",
+              "dataType" : {
+                "type" : "Integer"
+              }
+            }, {
+              "name" : "contract_one_year",
+              "dataType" : {
+                "type" : "Integer"
+              }
+            }, {
+              "name" : "contract_two_year",
+              "dataType" : {
+                "type" : "Integer"
+              }
+            }, {
+              "name" : "payment_bank_withdrawal",
+              "dataType" : {
+                "type" : "Integer"
+              }
+            }, {
+              "name" : "payment_credit_card",
+              "dataType" : {
+                "type" : "Integer"
+              }
+            }, {
+              "name" : "payment_mailed_check",
+              "dataType" : {
+                "type" : "Integer"
+              }
+            }, {
+              "name" : "churn_label",
+              "dataType" : {
+                "type" : "Integer"
+              }
+            }, {
+              "name" : "total_services_count",
+              "dataType" : {
+                "type" : "Integer"
+              }
+            }, {
+              "name" : "avg_revenue_per_month",
+              "dataType" : {
+                "type" : "Double"
+              }
+            }, {
+              "name" : "charge_to_monthly_ratio",
+              "dataType" : {
+                "type" : "Double"
+              }
+            }, {
+              "name" : "net_revenue",
+              "dataType" : {
+                "type" : "Double"
+              }
+            }, {
+              "name" : "referrals_per_month",
+              "dataType" : {
+                "type" : "Double"
+              }
+            }, {
+              "name" : "age_group_young",
+              "dataType" : {
+                "type" : "Integer"
+              }
+            }, {
+              "name" : "age_group_middle",
+              "dataType" : {
+                "type" : "Integer"
+              }
+            }, {
+              "name" : "age_group_senior",
+              "dataType" : {
+                "type" : "Integer"
+              }
+            }, {
+              "name" : "age_group_elderly",
+              "dataType" : {
+                "type" : "Integer"
+              }
+            }, {
+              "name" : "tenure_new_customer",
+              "dataType" : {
+                "type" : "Integer"
+              }
+            }, {
+              "name" : "tenure_established",
+              "dataType" : {
+                "type" : "Integer"
+              }
+            }, {
+              "name" : "tenure_loyal",
+              "dataType" : {
+                "type" : "Integer"
+              }
+            }, {
+              "name" : "is_high_value_customer",
+              "dataType" : {
+                "type" : "Integer"
+              }
+            }, {
+              "name" : "is_urban_area",
+              "dataType" : {
+                "type" : "Integer"
+              }
+            } ]
+          },
+          "telecom_customer_churn" : {
+            "entityType" : "TABLE",
+            "providerType" : "Databricks",
+            "fields" : [ {
+              "name" : "Customer ID",
+              "dataType" : {
+                "type" : "String"
+              }
+            }, {
+              "name" : "Gender",
+              "dataType" : {
+                "type" : "String"
+              }
+            }, {
+              "name" : "Age",
+              "dataType" : {
+                "type" : "Bigint"
+              }
+            }, {
+              "name" : "Married",
+              "dataType" : {
+                "type" : "String"
+              }
+            }, {
+              "name" : "Number of Dependents",
+              "dataType" : {
+                "type" : "Bigint"
+              }
+            }, {
+              "name" : "City",
+              "dataType" : {
+                "type" : "String"
+              }
+            }, {
+              "name" : "Zip Code",
+              "dataType" : {
+                "type" : "Bigint"
+              }
+            }, {
+              "name" : "Latitude",
+              "dataType" : {
+                "type" : "Double"
+              }
+            }, {
+              "name" : "Longitude",
+              "dataType" : {
+                "type" : "Double"
+              }
+            }, {
+              "name" : "Number of Referrals",
+              "dataType" : {
+                "type" : "Bigint"
+              }
+            }, {
+              "name" : "Tenure in Months",
+              "dataType" : {
+                "type" : "Bigint"
+              }
+            }, {
+              "name" : "Offer",
+              "dataType" : {
+                "type" : "String"
+              }
+            }, {
+              "name" : "Phone Service",
+              "dataType" : {
+                "type" : "String"
+              }
+            }, {
+              "name" : "Avg Monthly Long Distance Charges",
+              "dataType" : {
+                "type" : "Double"
+              }
+            }, {
+              "name" : "Multiple Lines",
+              "dataType" : {
+                "type" : "String"
+              }
+            }, {
+              "name" : "Internet Service",
+              "dataType" : {
+                "type" : "String"
+              }
+            }, {
+              "name" : "Internet Type",
+              "dataType" : {
+                "type" : "String"
+              }
+            }, {
+              "name" : "Avg Monthly GB Download",
+              "dataType" : {
+                "type" : "Bigint"
+              }
+            }, {
+              "name" : "Online Security",
+              "dataType" : {
+                "type" : "String"
+              }
+            }, {
+              "name" : "Online Backup",
+              "dataType" : {
+                "type" : "String"
+              }
+            }, {
+              "name" : "Device Protection Plan",
+              "dataType" : {
+                "type" : "String"
+              }
+            }, {
+              "name" : "Premium Tech Support",
+              "dataType" : {
+                "type" : "String"
+              }
+            }, {
+              "name" : "Streaming TV",
+              "dataType" : {
+                "type" : "String"
+              }
+            }, {
+              "name" : "Streaming Movies",
+              "dataType" : {
+                "type" : "String"
+              }
+            }, {
+              "name" : "Streaming Music",
+              "dataType" : {
+                "type" : "String"
+              }
+            }, {
+              "name" : "Unlimited Data",
+              "dataType" : {
+                "type" : "String"
+              }
+            }, {
+              "name" : "Contract",
+              "dataType" : {
+                "type" : "String"
+              }
+            }, {
+              "name" : "Paperless Billing",
+              "dataType" : {
+                "type" : "String"
+              }
+            }, {
+              "name" : "Payment Method",
+              "dataType" : {
+                "type" : "String"
+              }
+            }, {
+              "name" : "Monthly Charge",
+              "dataType" : {
+                "type" : "Double"
+              }
+            }, {
+              "name" : "Total Charges",
+              "dataType" : {
+                "type" : "Double"
+              }
+            }, {
+              "name" : "Total Refunds",
+              "dataType" : {
+                "type" : "Double"
+              }
+            }, {
+              "name" : "Total Extra Data Charges",
+              "dataType" : {
+                "type" : "Bigint"
+              }
+            }, {
+              "name" : "Total Long Distance Charges",
+              "dataType" : {
+                "type" : "Double"
+              }
+            }, {
+              "name" : "Total Revenue",
+              "dataType" : {
+                "type" : "Double"
+              }
+            }, {
+              "name" : "Customer Status",
+              "dataType" : {
+                "type" : "String"
+              }
+            }, {
+              "name" : "Churn Category",
+              "dataType" : {
+                "type" : "String"
+              }
+            }, {
+              "name" : "Churn Reason",
+              "dataType" : {
+                "type" : "String"
+              }
+            } ]
+          },
+          "actuarial_kaggle_submission" : {
+            "entityType" : "TABLE",
+            "providerType" : "Databricks",
+            "fields" : [ {
+              "name" : "ClaimNumber",
+              "dataType" : {
+                "type" : "String"
+              }
+            }, {
+              "name" : "UltimateIncurredClaimCost",
+              "dataType" : {
+                "type" : "Double"
+              }
+            } ]
+          },
+          "actuarial_cv_fold_scores" : {
+            "entityType" : "TABLE",
+            "providerType" : "Databricks",
+            "fields" : [ {
+              "name" : "model_name",
+              "dataType" : {
+                "type" : "String"
+              }
+            }, {
+              "name" : "fold_number",
+              "dataType" : {
+                "type" : "Integer"
+              }
+            }, {
+              "name" : "fold_rmse",
+              "dataType" : {
+                "type" : "Double"
+              }
+            }, {
+              "name" : "fold_train_size",
+              "dataType" : {
+                "type" : "Integer"
+              }
+            }, {
+              "name" : "fold_val_size",
+              "dataType" : {
+                "type" : "Integer"
+              }
+            } ]
+          },
+          "company_reference_data" : {
+            "entityType" : "TABLE",
+            "providerType" : "Databricks",
+            "fields" : [ {
+              "name" : "Firm",
+              "dataType" : {
+                "type" : "String"
+              }
+            }, {
+              "name" : "TotalEmp",
+              "dataType" : {
+                "type" : "Bigint"
+              }
+            }, {
+              "name" : "SICCode",
+              "dataType" : {
+                "type" : "Bigint"
+              }
+            }, {
+              "name" : "MaxSegment",
+              "dataType" : {
+                "type" : "String"
+              }
+            }, {
+              "name" : "NumEmployeeStrata",
+              "dataType" : {
+                "type" : "String"
+              }
+            }, {
+              "name" : "Industry",
+              "dataType" : {
+                "type" : "String"
+              }
+            }, {
+              "name" : "DUNS Number",
+              "dataType" : {
+                "type" : "Bigint"
+              }
+            }, {
+              "name" : "Global Ultimate DUNS",
+              "dataType" : {
+                "type" : "Bigint"
+              }
+            }, {
+              "name" : "Domestic Ultimate DUNS",
+              "dataType" : {
+                "type" : "Bigint"
+              }
+            }, {
+              "name" : "SiteEmployee#",
+              "dataType" : {
+                "type" : "Bigint"
+              }
+            }, {
+              "name" : "GlobalEmployee#",
+              "dataType" : {
+                "type" : "Bigint"
+              }
+            }, {
+              "name" : "OrigMaxSegment",
+              "dataType" : {
+                "type" : "String"
+              }
+            } ]
+          },
+          "loan_repayment_type" : {
+            "entityType" : "TABLE",
+            "providerType" : "Databricks",
+            "fields" : [ {
+              "name" : "Acct_Key",
+              "dataType" : {
+                "type" : "Bigint"
+              }
+            }, {
+              "name" : "Armt_Key",
+              "dataType" : {
+                "type" : "Bigint"
+              }
+            }, {
+              "name" : "Src_Sys_Code",
+              "dataType" : {
+                "type" : "String"
+              }
+            }, {
+              "name" : "OD_Type",
+              "dataType" : {
+                "type" : "String"
+              }
+            }, {
+              "name" : "zsgd_from_date",
+              "dataType" : {
+                "type" : "Date"
+              }
+            }, {
+              "name" : "zsgd_to_date",
+              "dataType" : {
+                "type" : "Date"
+              }
+            }, {
+              "name" : "zsgd_al_acct_key",
+              "dataType" : {
+                "type" : "Bigint"
+              }
+            }, {
+              "name" : "Repay_Type_Code",
+              "dataType" : {
+                "type" : "String"
+              }
+            }, {
+              "name" : "zsgd_al_from_date",
+              "dataType" : {
+                "type" : "Date"
+              }
+            }, {
+              "name" : "zsgd_al_to_date",
+              "dataType" : {
+                "type" : "Date"
+              }
+            } ]
+          },
+          "predict_claims_in_1_eowqxg" : {
+            "entityType" : "TABLE",
+            "providerType" : "Databricks",
+            "fields" : [ {
+              "name" : "ClaimNumber",
+              "dataType" : {
+                "type" : "String"
+              }
+            }, {
+              "name" : "DateTimeOfAccident",
+              "dataType" : {
+                "type" : "Timestamp"
+              }
+            }, {
+              "name" : "DateReported",
+              "dataType" : {
+                "type" : "Timestamp"
+              }
+            }, {
+              "name" : "Age",
+              "dataType" : {
+                "type" : "Bigint"
+              }
+            }, {
+              "name" : "Gender",
+              "dataType" : {
+                "type" : "String"
+              }
+            }, {
+              "name" : "MaritalStatus",
+              "dataType" : {
+                "type" : "String"
+              }
+            }, {
+              "name" : "DependentChildren",
+              "dataType" : {
+                "type" : "Bigint"
+              }
+            }, {
+              "name" : "DependentsOther",
+              "dataType" : {
+                "type" : "Bigint"
+              }
+            }, {
+              "name" : "WeeklyWages",
+              "dataType" : {
+                "type" : "Double"
+              }
+            }, {
+              "name" : "PartTimeFullTime",
+              "dataType" : {
+                "type" : "String"
+              }
+            }, {
+              "name" : "HoursWorkedPerWeek",
+              "dataType" : {
+                "type" : "Double"
+              }
+            }, {
+              "name" : "DaysWorkedPerWeek",
+              "dataType" : {
+                "type" : "Bigint"
+              }
+            }, {
+              "name" : "InitialIncurredCalimsCost",
+              "dataType" : {
+                "type" : "Bigint"
+              }
+            }, {
+              "name" : "ClaimDescription",
+              "dataType" : {
+                "type" : "String"
+              }
+            }, {
+              "name" : "inferred_industry",
+              "dataType" : {
+                "type" : "String"
+              }
+            }, {
+              "name" : "total_anzsic_codes",
+              "dataType" : {
+                "type" : "Bigint"
+              }
+            }, {
+              "name" : "anzsic_keyword_match_count",
+              "dataType" : {
+                "type" : "Integer"
+              }
+            }, {
+              "name" : "industry_classification_confidence",
+              "dataType" : {
+                "type" : "String"
+              }
+            }, {
+              "name" : "industry_fatality_count",
+              "dataType" : {
+                "type" : "Double"
+              }
+            }, {
+              "name" : "industry_fatality_rate",
+              "dataType" : {
+                "type" : "Double"
+              }
+            }, {
+              "name" : "industry_risk_percentile",
+              "dataType" : {
+                "type" : "Double"
+              }
+            }, {
+              "name" : "industry_risk_category",
+              "dataType" : {
+                "type" : "String"
+              }
+            }, {
+              "name" : "is_high_risk_industry",
+              "dataType" : {
+                "type" : "Integer"
+              }
+            }, {
+              "name" : "is_physically_demanding_industry",
+              "dataType" : {
+                "type" : "Integer"
+              }
+            }, {
+              "name" : "national_avg_median_compensation",
+              "dataType" : {
+                "type" : "Double"
+              }
+            }, {
+              "name" : "national_avg_time_lost_weeks",
+              "dataType" : {
+                "type" : "Double"
+              }
+            }, {
+              "name" : "national_avg_incidence_rate",
+              "dataType" : {
+                "type" : "Double"
+              }
+            }, {
+              "name" : "initial_cost_vs_national_median",
+              "dataType" : {
+                "type" : "Double"
+              }
+            }, {
+              "name" : "annual_wage_vs_national_comp",
+              "dataType" : {
+                "type" : "Double"
+              }
+            }, {
+              "name" : "avg_cost_by_industry",
+              "dataType" : {
+                "type" : "Double"
+              }
+            }, {
+              "name" : "days_to_report",
+              "dataType" : {
+                "type" : "Integer"
+              }
+            }, {
+              "name" : "accident_day_of_week",
+              "dataType" : {
+                "type" : "Integer"
+              }
+            }, {
+              "name" : "accident_month",
+              "dataType" : {
+                "type" : "Integer"
+              }
+            }, {
+              "name" : "accident_year",
+              "dataType" : {
+                "type" : "Integer"
+              }
+            }, {
+              "name" : "accident_hour",
+              "dataType" : {
+                "type" : "Integer"
+              }
+            }, {
+              "name" : "accident_day_of_year",
+              "dataType" : {
+                "type" : "Integer"
+              }
+            }, {
+              "name" : "accident_quarter",
+              "dataType" : {
+                "type" : "Integer"
+              }
+            }, {
+              "name" : "accident_week_of_year",
+              "dataType" : {
+                "type" : "Integer"
+              }
+            }, {
+              "name" : "is_weekend_accident",
+              "dataType" : {
+                "type" : "Integer"
+              }
+            }, {
+              "name" : "time_of_day_category",
+              "dataType" : {
+                "type" : "String"
+              }
+            }, {
+              "name" : "reporting_delay_category",
+              "dataType" : {
+                "type" : "String"
+              }
+            }, {
+              "name" : "same_day_report",
+              "dataType" : {
+                "type" : "Integer"
+              }
+            }, {
+              "name" : "is_monday_accident",
+              "dataType" : {
+                "type" : "Integer"
+              }
+            }, {
+              "name" : "is_friday_accident",
+              "dataType" : {
+                "type" : "Integer"
+              }
+            }, {
+              "name" : "claim_desc_length",
+              "dataType" : {
+                "type" : "Integer"
+              }
+            }, {
+              "name" : "claim_word_count",
+              "dataType" : {
+                "type" : "Integer"
+              }
+            }, {
+              "name" : "injury_strain",
+              "dataType" : {
+                "type" : "Integer"
+              }
+            }, {
+              "name" : "injury_sprain",
+              "dataType" : {
+                "type" : "Integer"
+              }
+            }, {
+              "name" : "injury_fracture",
+              "dataType" : {
+                "type" : "Integer"
+              }
+            }, {
+              "name" : "injury_laceration",
+              "dataType" : {
+                "type" : "Integer"
+              }
+            }, {
+              "name" : "injury_contusion",
+              "dataType" : {
+                "type" : "Integer"
+              }
+            }, {
+              "name" : "injury_burn",
+              "dataType" : {
+                "type" : "Integer"
+              }
+            }, {
+              "name" : "injury_crush",
+              "dataType" : {
+                "type" : "Integer"
+              }
+            }, {
+              "name" : "injury_dislocation",
+              "dataType" : {
+                "type" : "Integer"
+              }
+            }, {
+              "name" : "injury_amputation",
+              "dataType" : {
+                "type" : "Integer"
+              }
+            }, {
+              "name" : "body_back",
+              "dataType" : {
+                "type" : "Integer"
+              }
+            }, {
+              "name" : "body_shoulder",
+              "dataType" : {
+                "type" : "Integer"
+              }
+            }, {
+              "name" : "body_knee",
+              "dataType" : {
+                "type" : "Integer"
+              }
+            }, {
+              "name" : "body_hand",
+              "dataType" : {
+                "type" : "Integer"
+              }
+            }, {
+              "name" : "body_foot",
+              "dataType" : {
+                "type" : "Integer"
+              }
+            }, {
+              "name" : "body_head",
+              "dataType" : {
+                "type" : "Integer"
+              }
+            }, {
+              "name" : "body_neck",
+              "dataType" : {
+                "type" : "Integer"
+              }
+            }, {
+              "name" : "body_arm",
+              "dataType" : {
+                "type" : "Integer"
+              }
+            }, {
+              "name" : "body_leg",
+              "dataType" : {
+                "type" : "Integer"
+              }
+            }, {
+              "name" : "body_eye",
+              "dataType" : {
+                "type" : "Integer"
+              }
+            }, {
+              "name" : "cause_fall",
+              "dataType" : {
+                "type" : "Integer"
+              }
+            }, {
+              "name" : "cause_lifting",
+              "dataType" : {
+                "type" : "Integer"
+              }
+            }, {
+              "name" : "cause_struck",
+              "dataType" : {
+                "type" : "Integer"
+              }
+            }, {
+              "name" : "cause_caught",
+              "dataType" : {
+                "type" : "Integer"
+              }
+            }, {
+              "name" : "cause_vehicle",
+              "dataType" : {
+                "type" : "Integer"
+              }
+            }, {
+              "name" : "cause_repetitive",
+              "dataType" : {
+                "type" : "Integer"
+              }
+            }, {
+              "name" : "age_group",
+              "dataType" : {
+                "type" : "String"
+              }
+            }, {
+              "name" : "is_under_30",
+              "dataType" : {
+                "type" : "Integer"
+              }
+            }, {
+              "name" : "is_over_50",
+              "dataType" : {
+                "type" : "Integer"
+              }
+            }, {
+              "name" : "age_squared",
+              "dataType" : {
+                "type" : "Bigint"
+              }
+            }, {
+              "name" : "is_male",
+              "dataType" : {
+                "type" : "Integer"
+              }
+            }, {
+              "name" : "is_married",
+              "dataType" : {
+                "type" : "Integer"
+              }
+            }, {
+              "name" : "is_single",
+              "dataType" : {
+                "type" : "Integer"
+              }
+            }, {
+              "name" : "total_dependents",
+              "dataType" : {
+                "type" : "Bigint"
+              }
+            }, {
+              "name" : "has_dependents",
+              "dataType" : {
+                "type" : "Integer"
+              }
+            }, {
+              "name" : "has_children",
+              "dataType" : {
+                "type" : "Integer"
+              }
+            }, {
+              "name" : "is_full_time",
+              "dataType" : {
+                "type" : "Integer"
+              }
+            }, {
+              "name" : "is_overtime_worker",
+              "dataType" : {
+                "type" : "Integer"
+              }
+            }, {
+              "name" : "is_minimal_hours",
+              "dataType" : {
+                "type" : "Integer"
+              }
+            }, {
+              "name" : "works_6plus_days",
+              "dataType" : {
+                "type" : "Integer"
+              }
+            }, {
+              "name" : "hourly_wage",
+              "dataType" : {
+                "type" : "Double"
+              }
+            }, {
+              "name" : "daily_wage",
+              "dataType" : {
+                "type" : "Double"
+              }
+            }, {
+              "name" : "annual_wage_estimate",
+              "dataType" : {
+                "type" : "Double"
+              }
+            }, {
+              "name" : "wage_category",
+              "dataType" : {
+                "type" : "String"
+              }
+            }, {
+              "name" : "log_weekly_wages",
+              "dataType" : {
+                "type" : "Double"
+              }
+            }, {
+              "name" : "log_initial_claim_cost",
+              "dataType" : {
+                "type" : "Double"
+              }
+            }, {
+              "name" : "wage_per_dependent",
+              "dataType" : {
+                "type" : "Double"
+              }
+            }, {
+              "name" : "initial_cost_category",
+              "dataType" : {
+                "type" : "String"
+              }
+            }, {
+              "name" : "initial_cost_to_weekly_wage",
+              "dataType" : {
+                "type" : "Double"
+              }
+            }, {
+              "name" : "initial_cost_to_annual_wage",
+              "dataType" : {
+                "type" : "Double"
+              }
+            }, {
+              "name" : "age_wage_interaction",
+              "dataType" : {
+                "type" : "Double"
+              }
+            }, {
+              "name" : "age_hourly_wage_interaction",
+              "dataType" : {
+                "type" : "Double"
+              }
+            }, {
+              "name" : "age_initial_cost_interaction",
+              "dataType" : {
+                "type" : "Bigint"
+              }
+            }, {
+              "name" : "dependents_wage_interaction",
+              "dataType" : {
+                "type" : "Double"
+              }
+            }, {
+              "name" : "hours_wage_interaction",
+              "dataType" : {
+                "type" : "Double"
+              }
+            }, {
+              "name" : "delay_cost_interaction",
+              "dataType" : {
+                "type" : "Bigint"
+              }
+            }, {
+              "name" : "back_strain_combo",
+              "dataType" : {
+                "type" : "Integer"
+              }
+            }, {
+              "name" : "back_fracture_combo",
+              "dataType" : {
+                "type" : "Integer"
+              }
+            }, {
+              "name" : "head_fracture_combo",
+              "dataType" : {
+                "type" : "Integer"
+              }
+            }, {
+              "name" : "severe_injury_flag",
+              "dataType" : {
+                "type" : "Integer"
+              }
+            }, {
+              "name" : "industry_risk_cost_interaction",
+              "dataType" : {
+                "type" : "Double"
+              }
+            }, {
+              "name" : "industry_risk_age_interaction",
+              "dataType" : {
+                "type" : "Double"
+              }
+            }, {
+              "name" : "high_risk_industry_fall",
+              "dataType" : {
+                "type" : "Integer"
+              }
+            }, {
+              "name" : "high_risk_industry_fracture",
+              "dataType" : {
+                "type" : "Integer"
+              }
+            }, {
+              "name" : "physical_industry_back_injury",
+              "dataType" : {
+                "type" : "Integer"
+              }
+            }, {
+              "name" : "wage_percentile",
+              "dataType" : {
+                "type" : "Double"
+              }
+            }, {
+              "name" : "initial_cost_percentile",
+              "dataType" : {
+                "type" : "Double"
+              }
+            }, {
+              "name" : "age_percentile",
+              "dataType" : {
+                "type" : "Double"
+              }
+            }, {
+              "name" : "reporting_delay_percentile",
+              "dataType" : {
+                "type" : "Double"
+              }
+            }, {
+              "name" : "wage_zscore",
+              "dataType" : {
+                "type" : "Double"
+              }
+            }, {
+              "name" : "initial_cost_zscore",
+              "dataType" : {
+                "type" : "Double"
+              }
+            }, {
+              "name" : "age_zscore",
+              "dataType" : {
+                "type" : "Double"
+              }
+            }, {
+              "name" : "avg_cost_by_age_group",
+              "dataType" : {
+                "type" : "Double"
+              }
+            }, {
+              "name" : "avg_cost_by_gender",
+              "dataType" : {
+                "type" : "Double"
+              }
+            }, {
+              "name" : "avg_cost_by_employment_type",
+              "dataType" : {
+                "type" : "Double"
+              }
+            }, {
+              "name" : "composite_risk_score",
+              "dataType" : {
+                "type" : "Integer"
+              }
+            }, {
+              "name" : "injury_keyword_count",
+              "dataType" : {
+                "type" : "Integer"
+              }
+            }, {
+              "name" : "body_part_count",
+              "dataType" : {
+                "type" : "Integer"
+              }
+            } ]
+          },
+          "titanic_test" : {
+            "entityType" : "TABLE",
+            "providerType" : "Databricks",
+            "fields" : [ {
+              "name" : "PassengerId",
+              "dataType" : {
+                "type" : "Bigint"
+              }
+            }, {
+              "name" : "Pclass",
+              "dataType" : {
+                "type" : "Bigint"
+              }
+            }, {
+              "name" : "Name",
+              "dataType" : {
+                "type" : "String"
+              }
+            }, {
+              "name" : "Sex",
+              "dataType" : {
+                "type" : "String"
+              }
+            }, {
+              "name" : "Age",
+              "dataType" : {
+                "type" : "Double"
+              }
+            }, {
+              "name" : "SibSp",
+              "dataType" : {
+                "type" : "Bigint"
+              }
+            }, {
+              "name" : "Parch",
+              "dataType" : {
+                "type" : "Bigint"
+              }
+            }, {
+              "name" : "Ticket",
+              "dataType" : {
+                "type" : "String"
+              }
+            }, {
+              "name" : "Fare",
+              "dataType" : {
+                "type" : "Double"
+              }
+            }, {
+              "name" : "Cabin",
+              "dataType" : {
+                "type" : "String"
+              }
+            }, {
+              "name" : "Embarked",
+              "dataType" : {
+                "type" : "String"
+              }
+            }, {
+              "name" : "Survived",
+              "dataType" : {
+                "type" : "Bigint"
+              }
+            } ]
+          },
+          "telecom_zipcode_population" : {
+            "entityType" : "TABLE",
+            "providerType" : "Databricks",
+            "fields" : [ {
+              "name" : "Zip Code",
+              "dataType" : {
+                "type" : "Bigint"
+              }
+            }, {
+              "name" : "Population",
+              "dataType" : {
+                "type" : "Bigint"
+              }
+            } ]
+          },
+          "actuarial_test_dataset" : {
+            "entityType" : "TABLE",
+            "providerType" : "Databricks",
+            "fields" : [ {
+              "name" : "ClaimNumber",
+              "dataType" : {
+                "type" : "String"
+              }
+            }, {
+              "name" : "DateTimeOfAccident",
+              "dataType" : {
+                "type" : "Timestamp"
+              }
+            }, {
+              "name" : "DateReported",
+              "dataType" : {
+                "type" : "Timestamp"
+              }
+            }, {
+              "name" : "Age",
+              "dataType" : {
+                "type" : "Bigint"
+              }
+            }, {
+              "name" : "Gender",
+              "dataType" : {
+                "type" : "String"
+              }
+            }, {
+              "name" : "MaritalStatus",
+              "dataType" : {
+                "type" : "String"
+              }
+            }, {
+              "name" : "DependentChildren",
+              "dataType" : {
+                "type" : "Bigint"
+              }
+            }, {
+              "name" : "DependentsOther",
+              "dataType" : {
+                "type" : "Bigint"
+              }
+            }, {
+              "name" : "WeeklyWages",
+              "dataType" : {
+                "type" : "Double"
+              }
+            }, {
+              "name" : "PartTimeFullTime",
+              "dataType" : {
+                "type" : "String"
+              }
+            }, {
+              "name" : "HoursWorkedPerWeek",
+              "dataType" : {
+                "type" : "Double"
+              }
+            }, {
+              "name" : "DaysWorkedPerWeek",
+              "dataType" : {
+                "type" : "Bigint"
+              }
+            }, {
+              "name" : "ClaimDescription",
+              "dataType" : {
+                "type" : "String"
+              }
+            }, {
+              "name" : "InitialIncurredCalimsCost",
+              "dataType" : {
+                "type" : "Bigint"
+              }
+            } ]
+          },
+          "actuarial_anzsic_codes" : {
+            "entityType" : "TABLE",
+            "providerType" : "Databricks",
+            "fields" : [ {
+              "name" : "Value",
+              "dataType" : {
+                "type" : "String"
+              }
+            }, {
+              "name" : "Description",
+              "dataType" : {
+                "type" : "String"
+              }
+            } ]
+          },
+          "account_bookings_2024_25" : {
+            "entityType" : "TABLE",
+            "providerType" : "Databricks",
+            "fields" : [ {
+              "name" : "Account",
+              "dataType" : {
+                "type" : "String"
+              }
+            }, {
+              "name" : "Address",
+              "dataType" : {
+                "type" : "String"
+              }
+            }, {
+              "name" : "Address Line 2",
+              "dataType" : {
+                "type" : "String"
+              }
+            }, {
+              "name" : "City",
+              "dataType" : {
+                "type" : "String"
+              }
+            }, {
+              "name" : "State",
+              "dataType" : {
+                "type" : "String"
+              }
+            }, {
+              "name" : "ZipCode",
+              "dataType" : {
+                "type" : "String"
+              }
+            }, {
+              "name" : "Country",
+              "dataType" : {
+                "type" : "String"
+              }
+            }, {
+              "name" : "MainPhoneNumber",
+              "dataType" : {
+                "type" : "Double"
+              }
+            }, {
+              "name" : "Bookings in 2024",
+              "dataType" : {
+                "type" : "Double"
+              }
+            }, {
+              "name" : "Bookings in 2025",
+              "dataType" : {
+                "type" : "Double"
+              }
+            } ]
+          },
+          "actuarial_safework_australia" : {
+            "entityType" : "TABLE",
+            "providerType" : "Databricks",
+            "fields" : [ {
+              "name" : "Industry of employer",
+              "dataType" : {
+                "type" : "String"
+              }
+            }, {
+              "name" : "  Fatalities (count)",
+              "dataType" : {
+                "type" : "String"
+              }
+            }, {
+              "name" : "  Fatalities (rate)",
+              "dataType" : {
+                "type" : "String"
+              }
+            } ]
+          },
+          "telecom_data_dictionary" : {
+            "entityType" : "TABLE",
+            "providerType" : "Databricks",
+            "fields" : [ {
+              "name" : "Table",
+              "dataType" : {
+                "type" : "String"
+              }
+            }, {
+              "name" : "Field",
+              "dataType" : {
+                "type" : "String"
+              }
+            }, {
+              "name" : "Description",
+              "dataType" : {
+                "type" : "String"
+              }
+            } ]
+          },
+          "actuarial_workers_compensation" : {
+            "entityType" : "TABLE",
+            "providerType" : "Databricks",
+            "fields" : [ {
+              "name" : "Remoteness Area",
+              "dataType" : {
+                "type" : "String"
+              }
+            }, {
+              "name" : " Serious claims - count",
+              "dataType" : {
+                "type" : "String"
+              }
+            }, {
+              "name" : "  Median time lost - weeks",
+              "dataType" : {
+                "type" : "String"
+              }
+            }, {
+              "name" : "  Median compensation",
+              "dataType" : {
+                "type" : "String"
+              }
+            }, {
+              "name" : " Serious claims - incidence rate",
+              "dataType" : {
+                "type" : "String"
+              }
+            }, {
+              "name" : " Time lost burden - weeks",
+              "dataType" : {
+                "type" : "String"
+              }
+            } ]
+          },
+          "actuarial_training_dataset" : {
+            "entityType" : "TABLE",
+            "providerType" : "Databricks",
+            "fields" : [ {
+              "name" : "ClaimNumber",
+              "dataType" : {
+                "type" : "String"
+              }
+            }, {
+              "name" : "DateTimeOfAccident",
+              "dataType" : {
+                "type" : "Timestamp"
+              }
+            }, {
+              "name" : "DateReported",
+              "dataType" : {
+                "type" : "Timestamp"
+              }
+            }, {
+              "name" : "Age",
+              "dataType" : {
+                "type" : "Bigint"
+              }
+            }, {
+              "name" : "Gender",
+              "dataType" : {
+                "type" : "String"
+              }
+            }, {
+              "name" : "MaritalStatus",
+              "dataType" : {
+                "type" : "String"
+              }
+            }, {
+              "name" : "DependentChildren",
+              "dataType" : {
+                "type" : "Bigint"
+              }
+            }, {
+              "name" : "DependentsOther",
+              "dataType" : {
+                "type" : "Bigint"
+              }
+            }, {
+              "name" : "WeeklyWages",
+              "dataType" : {
+                "type" : "Double"
+              }
+            }, {
+              "name" : "PartTimeFullTime",
+              "dataType" : {
+                "type" : "String"
+              }
+            }, {
+              "name" : "HoursWorkedPerWeek",
+              "dataType" : {
+                "type" : "Double"
+              }
+            }, {
+              "name" : "DaysWorkedPerWeek",
+              "dataType" : {
+                "type" : "Bigint"
+              }
+            }, {
+              "name" : "ClaimDescription",
+              "dataType" : {
+                "type" : "String"
+              }
+            }, {
+              "name" : "InitialIncurredCalimsCost",
+              "dataType" : {
+                "type" : "Bigint"
+              }
+            }, {
+              "name" : "UltimateIncurredClaimCost",
+              "dataType" : {
+                "type" : "Double"
+              }
+            } ]
+          },
+          "predict_claims_in_0_awqflt" : {
+            "entityType" : "TABLE",
+            "providerType" : "Databricks",
+            "fields" : [ {
+              "name" : "ClaimNumber",
+              "dataType" : {
+                "type" : "String"
+              }
+            }, {
+              "name" : "UltimateIncurredClaimCost",
+              "dataType" : {
+                "type" : "Double"
+              }
+            }, {
+              "name" : "DateTimeOfAccident",
+              "dataType" : {
+                "type" : "Timestamp"
+              }
+            }, {
+              "name" : "DateReported",
+              "dataType" : {
+                "type" : "Timestamp"
+              }
+            }, {
+              "name" : "Age",
+              "dataType" : {
+                "type" : "Bigint"
+              }
+            }, {
+              "name" : "Gender",
+              "dataType" : {
+                "type" : "String"
+              }
+            }, {
+              "name" : "MaritalStatus",
+              "dataType" : {
+                "type" : "String"
+              }
+            }, {
+              "name" : "DependentChildren",
+              "dataType" : {
+                "type" : "Bigint"
+              }
+            }, {
+              "name" : "DependentsOther",
+              "dataType" : {
+                "type" : "Bigint"
+              }
+            }, {
+              "name" : "WeeklyWages",
+              "dataType" : {
+                "type" : "Double"
+              }
+            }, {
+              "name" : "PartTimeFullTime",
+              "dataType" : {
+                "type" : "String"
+              }
+            }, {
+              "name" : "HoursWorkedPerWeek",
+              "dataType" : {
+                "type" : "Double"
+              }
+            }, {
+              "name" : "DaysWorkedPerWeek",
+              "dataType" : {
+                "type" : "Bigint"
+              }
+            }, {
+              "name" : "InitialIncurredCalimsCost",
+              "dataType" : {
+                "type" : "Bigint"
+              }
+            }, {
+              "name" : "ClaimDescription",
+              "dataType" : {
+                "type" : "String"
+              }
+            }, {
+              "name" : "inferred_industry",
+              "dataType" : {
+                "type" : "String"
+              }
+            }, {
+              "name" : "total_anzsic_codes",
+              "dataType" : {
+                "type" : "Bigint"
+              }
+            }, {
+              "name" : "anzsic_keyword_match_count",
+              "dataType" : {
+                "type" : "Integer"
+              }
+            }, {
+              "name" : "industry_classification_confidence",
+              "dataType" : {
+                "type" : "String"
+              }
+            }, {
+              "name" : "industry_fatality_count",
+              "dataType" : {
+                "type" : "Double"
+              }
+            }, {
+              "name" : "industry_fatality_rate",
+              "dataType" : {
+                "type" : "Double"
+              }
+            }, {
+              "name" : "industry_risk_percentile",
+              "dataType" : {
+                "type" : "Double"
+              }
+            }, {
+              "name" : "industry_risk_category",
+              "dataType" : {
+                "type" : "String"
+              }
+            }, {
+              "name" : "is_high_risk_industry",
+              "dataType" : {
+                "type" : "Integer"
+              }
+            }, {
+              "name" : "is_physically_demanding_industry",
+              "dataType" : {
+                "type" : "Integer"
+              }
+            }, {
+              "name" : "national_avg_median_compensation",
+              "dataType" : {
+                "type" : "Double"
+              }
+            }, {
+              "name" : "national_avg_time_lost_weeks",
+              "dataType" : {
+                "type" : "Double"
+              }
+            }, {
+              "name" : "national_avg_incidence_rate",
+              "dataType" : {
+                "type" : "Double"
+              }
+            }, {
+              "name" : "initial_cost_vs_national_median",
+              "dataType" : {
+                "type" : "Double"
+              }
+            }, {
+              "name" : "annual_wage_vs_national_comp",
+              "dataType" : {
+                "type" : "Double"
+              }
+            }, {
+              "name" : "avg_cost_by_industry",
+              "dataType" : {
+                "type" : "Double"
+              }
+            }, {
+              "name" : "avg_ultimate_cost_by_industry",
+              "dataType" : {
+                "type" : "Double"
+              }
+            }, {
+              "name" : "claims_count_by_industry",
+              "dataType" : {
+                "type" : "Bigint"
+              }
+            }, {
+              "name" : "days_to_report",
+              "dataType" : {
+                "type" : "Integer"
+              }
+            }, {
+              "name" : "accident_day_of_week",
+              "dataType" : {
+                "type" : "Integer"
+              }
+            }, {
+              "name" : "accident_month",
+              "dataType" : {
+                "type" : "Integer"
+              }
+            }, {
+              "name" : "accident_year",
+              "dataType" : {
+                "type" : "Integer"
+              }
+            }, {
+              "name" : "accident_hour",
+              "dataType" : {
+                "type" : "Integer"
+              }
+            }, {
+              "name" : "accident_day_of_year",
+              "dataType" : {
+                "type" : "Integer"
+              }
+            }, {
+              "name" : "accident_quarter",
+              "dataType" : {
+                "type" : "Integer"
+              }
+            }, {
+              "name" : "accident_week_of_year",
+              "dataType" : {
+                "type" : "Integer"
+              }
+            }, {
+              "name" : "is_weekend_accident",
+              "dataType" : {
+                "type" : "Integer"
+              }
+            }, {
+              "name" : "time_of_day_category",
+              "dataType" : {
+                "type" : "String"
+              }
+            }, {
+              "name" : "reporting_delay_category",
+              "dataType" : {
+                "type" : "String"
+              }
+            }, {
+              "name" : "same_day_report",
+              "dataType" : {
+                "type" : "Integer"
+              }
+            }, {
+              "name" : "is_monday_accident",
+              "dataType" : {
+                "type" : "Integer"
+              }
+            }, {
+              "name" : "is_friday_accident",
+              "dataType" : {
+                "type" : "Integer"
+              }
+            }, {
+              "name" : "claim_desc_length",
+              "dataType" : {
+                "type" : "Integer"
+              }
+            }, {
+              "name" : "claim_word_count",
+              "dataType" : {
+                "type" : "Integer"
+              }
+            }, {
+              "name" : "injury_strain",
+              "dataType" : {
+                "type" : "Integer"
+              }
+            }, {
+              "name" : "injury_sprain",
+              "dataType" : {
+                "type" : "Integer"
+              }
+            }, {
+              "name" : "injury_fracture",
+              "dataType" : {
+                "type" : "Integer"
+              }
+            }, {
+              "name" : "injury_laceration",
+              "dataType" : {
+                "type" : "Integer"
+              }
+            }, {
+              "name" : "injury_contusion",
+              "dataType" : {
+                "type" : "Integer"
+              }
+            }, {
+              "name" : "injury_burn",
+              "dataType" : {
+                "type" : "Integer"
+              }
+            }, {
+              "name" : "injury_crush",
+              "dataType" : {
+                "type" : "Integer"
+              }
+            }, {
+              "name" : "injury_dislocation",
+              "dataType" : {
+                "type" : "Integer"
+              }
+            }, {
+              "name" : "injury_amputation",
+              "dataType" : {
+                "type" : "Integer"
+              }
+            }, {
+              "name" : "body_back",
+              "dataType" : {
+                "type" : "Integer"
+              }
+            }, {
+              "name" : "body_shoulder",
+              "dataType" : {
+                "type" : "Integer"
+              }
+            }, {
+              "name" : "body_knee",
+              "dataType" : {
+                "type" : "Integer"
+              }
+            }, {
+              "name" : "body_hand",
+              "dataType" : {
+                "type" : "Integer"
+              }
+            }, {
+              "name" : "body_foot",
+              "dataType" : {
+                "type" : "Integer"
+              }
+            }, {
+              "name" : "body_head",
+              "dataType" : {
+                "type" : "Integer"
+              }
+            }, {
+              "name" : "body_neck",
+              "dataType" : {
+                "type" : "Integer"
+              }
+            }, {
+              "name" : "body_arm",
+              "dataType" : {
+                "type" : "Integer"
+              }
+            }, {
+              "name" : "body_leg",
+              "dataType" : {
+                "type" : "Integer"
+              }
+            }, {
+              "name" : "body_eye",
+              "dataType" : {
+                "type" : "Integer"
+              }
+            }, {
+              "name" : "cause_fall",
+              "dataType" : {
+                "type" : "Integer"
+              }
+            }, {
+              "name" : "cause_lifting",
+              "dataType" : {
+                "type" : "Integer"
+              }
+            }, {
+              "name" : "cause_struck",
+              "dataType" : {
+                "type" : "Integer"
+              }
+            }, {
+              "name" : "cause_caught",
+              "dataType" : {
+                "type" : "Integer"
+              }
+            }, {
+              "name" : "cause_vehicle",
+              "dataType" : {
+                "type" : "Integer"
+              }
+            }, {
+              "name" : "cause_repetitive",
+              "dataType" : {
+                "type" : "Integer"
+              }
+            }, {
+              "name" : "age_group",
+              "dataType" : {
+                "type" : "String"
+              }
+            }, {
+              "name" : "is_under_30",
+              "dataType" : {
+                "type" : "Integer"
+              }
+            }, {
+              "name" : "is_over_50",
+              "dataType" : {
+                "type" : "Integer"
+              }
+            }, {
+              "name" : "age_squared",
+              "dataType" : {
+                "type" : "Bigint"
+              }
+            }, {
+              "name" : "is_male",
+              "dataType" : {
+                "type" : "Integer"
+              }
+            }, {
+              "name" : "is_married",
+              "dataType" : {
+                "type" : "Integer"
+              }
+            }, {
+              "name" : "is_single",
+              "dataType" : {
+                "type" : "Integer"
+              }
+            }, {
+              "name" : "total_dependents",
+              "dataType" : {
+                "type" : "Bigint"
+              }
+            }, {
+              "name" : "has_dependents",
+              "dataType" : {
+                "type" : "Integer"
+              }
+            }, {
+              "name" : "has_children",
+              "dataType" : {
+                "type" : "Integer"
+              }
+            }, {
+              "name" : "is_full_time",
+              "dataType" : {
+                "type" : "Integer"
+              }
+            }, {
+              "name" : "is_overtime_worker",
+              "dataType" : {
+                "type" : "Integer"
+              }
+            }, {
+              "name" : "is_minimal_hours",
+              "dataType" : {
+                "type" : "Integer"
+              }
+            }, {
+              "name" : "works_6plus_days",
+              "dataType" : {
+                "type" : "Integer"
+              }
+            }, {
+              "name" : "hourly_wage",
+              "dataType" : {
+                "type" : "Double"
+              }
+            }, {
+              "name" : "daily_wage",
+              "dataType" : {
+                "type" : "Double"
+              }
+            }, {
+              "name" : "annual_wage_estimate",
+              "dataType" : {
+                "type" : "Double"
+              }
+            }, {
+              "name" : "wage_category",
+              "dataType" : {
+                "type" : "String"
+              }
+            }, {
+              "name" : "log_weekly_wages",
+              "dataType" : {
+                "type" : "Double"
+              }
+            }, {
+              "name" : "log_initial_claim_cost",
+              "dataType" : {
+                "type" : "Double"
+              }
+            }, {
+              "name" : "wage_per_dependent",
+              "dataType" : {
+                "type" : "Double"
+              }
+            }, {
+              "name" : "initial_cost_category",
+              "dataType" : {
+                "type" : "String"
+              }
+            }, {
+              "name" : "initial_cost_to_weekly_wage",
+              "dataType" : {
+                "type" : "Double"
+              }
+            }, {
+              "name" : "initial_cost_to_annual_wage",
+              "dataType" : {
+                "type" : "Double"
+              }
+            }, {
+              "name" : "age_wage_interaction",
+              "dataType" : {
+                "type" : "Double"
+              }
+            }, {
+              "name" : "age_hourly_wage_interaction",
+              "dataType" : {
+                "type" : "Double"
+              }
+            }, {
+              "name" : "age_initial_cost_interaction",
+              "dataType" : {
+                "type" : "Bigint"
+              }
+            }, {
+              "name" : "dependents_wage_interaction",
+              "dataType" : {
+                "type" : "Double"
+              }
+            }, {
+              "name" : "hours_wage_interaction",
+              "dataType" : {
+                "type" : "Double"
+              }
+            }, {
+              "name" : "delay_cost_interaction",
+              "dataType" : {
+                "type" : "Bigint"
+              }
+            }, {
+              "name" : "back_strain_combo",
+              "dataType" : {
+                "type" : "Integer"
+              }
+            }, {
+              "name" : "back_fracture_combo",
+              "dataType" : {
+                "type" : "Integer"
+              }
+            }, {
+              "name" : "head_fracture_combo",
+              "dataType" : {
+                "type" : "Integer"
+              }
+            }, {
+              "name" : "severe_injury_flag",
+              "dataType" : {
+                "type" : "Integer"
+              }
+            }, {
+              "name" : "industry_risk_cost_interaction",
+              "dataType" : {
+                "type" : "Double"
+              }
+            }, {
+              "name" : "industry_risk_age_interaction",
+              "dataType" : {
+                "type" : "Double"
+              }
+            }, {
+              "name" : "high_risk_industry_fall",
+              "dataType" : {
+                "type" : "Integer"
+              }
+            }, {
+              "name" : "high_risk_industry_fracture",
+              "dataType" : {
+                "type" : "Integer"
+              }
+            }, {
+              "name" : "physical_industry_back_injury",
+              "dataType" : {
+                "type" : "Integer"
+              }
+            }, {
+              "name" : "wage_percentile",
+              "dataType" : {
+                "type" : "Double"
+              }
+            }, {
+              "name" : "initial_cost_percentile",
+              "dataType" : {
+                "type" : "Double"
+              }
+            }, {
+              "name" : "age_percentile",
+              "dataType" : {
+                "type" : "Double"
+              }
+            }, {
+              "name" : "reporting_delay_percentile",
+              "dataType" : {
+                "type" : "Double"
+              }
+            }, {
+              "name" : "wage_zscore",
+              "dataType" : {
+                "type" : "Double"
+              }
+            }, {
+              "name" : "initial_cost_zscore",
+              "dataType" : {
+                "type" : "Double"
+              }
+            }, {
+              "name" : "age_zscore",
+              "dataType" : {
+                "type" : "Double"
+              }
+            }, {
+              "name" : "avg_cost_by_age_group",
+              "dataType" : {
+                "type" : "Double"
+              }
+            }, {
+              "name" : "avg_cost_by_gender",
+              "dataType" : {
+                "type" : "Double"
+              }
+            }, {
+              "name" : "avg_cost_by_employment_type",
+              "dataType" : {
+                "type" : "Double"
+              }
+            }, {
+              "name" : "composite_risk_score",
+              "dataType" : {
+                "type" : "Integer"
+              }
+            }, {
+              "name" : "injury_keyword_count",
+              "dataType" : {
+                "type" : "Integer"
+              }
+            }, {
+              "name" : "body_part_count",
+              "dataType" : {
+                "type" : "Integer"
+              }
+            } ]
+          }
+        }
+      }, {
+        "type" : "Schema",
+        "name" : "callum_westpac",
+        "children" : [ ]
+      }, {
+        "type" : "Schema",
+        "name" : "default",
+        "children" : [ ]
+      }, {
+        "type" : "Schema",
+        "name" : "default_callum",
+        "children" : [ ]
+      }, {
+        "type" : "Schema",
+        "name" : "edl",
+        "children" : [ ]
+      }, {
+        "type" : "Schema",
+        "name" : "edw_views",
+        "children" : [ ]
+      }, {
+        "type" : "Schema",
+        "name" : "efs",
+        "children" : [ ]
+      }, {
+        "type" : "Schema",
+        "name" : "efs2_staging",
+        "children" : [ ]
+      }, {
+        "type" : "Schema",
+        "name" : "efs_demo",
+        "children" : [ ]
+      }, {
+        "type" : "Schema",
+        "name" : "efs_demo_callum",
+        "children" : [ ]
+      }, {
+        "type" : "Schema",
+        "name" : "efs_demo_l0bronze",
+        "children" : [ ]
+      }, {
+        "type" : "Schema",
+        "name" : "efs_demo_l1silver",
+        "children" : [ ]
+      }, {
+        "type" : "Schema",
+        "name" : "financial_residential_mortgages",
+        "children" : [ ]
+      }, {
+        "type" : "Schema",
+        "name" : "fincrimes",
+        "children" : [ ]
+      }, {
+        "type" : "Schema",
+        "name" : "gold",
+        "children" : [ ]
+      }, {
+        "type" : "Schema",
+        "name" : "information_schema",
+        "children" : [ ]
+      }, {
+        "type" : "Schema",
+        "name" : "john_edwards",
+        "children" : [ ]
+      }, {
+        "type" : "Schema",
+        "name" : "prophecy",
+        "children" : [ ]
+      }, {
+        "type" : "Schema",
+        "name" : "race",
+        "children" : [ ]
+      }, {
+        "type" : "Schema",
+        "name" : "raceprttyp",
+        "children" : [ ]
+      }, {
+        "type" : "Schema",
+        "name" : "raw",
+        "children" : [ ]
+      }, {
+        "type" : "Schema",
+        "name" : "sgdw_views",
+        "children" : [ ]
+      }, {
+        "type" : "Schema",
+        "name" : "silver",
+        "children" : [ ]
+      }, {
+        "type" : "Schema",
+        "name" : "test",
+        "children" : [ ]
+      } ]
+    }, {
+      "type" : "Catalog",
+      "name" : "zurich_pov",
+      "children" : [ ]
+    } ]
+  },
+  "dependenciesContainer" : {
+    "dependencies" : { },
+    "prophecyProjectDependencies" : {
+      "https://github.com/prophecy-io/prophecy-basics" : "16",
+      "https://github.com/prophecy-io/prophecy-spatial" : "31553"
+    },
+    "dependenciesMetadata" : {
+      "https://github.com/prophecy-io/prophecy-basics" : {
+        "autoUpgrade" : true
+      },
+      "https://github.com/prophecy-io/prophecy-spatial" : {
+        "autoUpgrade" : true
+      }
+    }
+  },
+  "entitiesToSync" : [ ],
+  "frontEndLanguage" : "sql",
+  "binaryFiles" : [ {
+    "filePath" : "attachment/prophecy-semantic-model-skill.zip",
+    "size" : 27529,
+    "url" : "/api/editor/v1/attachment/MTIwL2NhbGx1bV9kZXYvYXR0YWNobWVudC9wcm9waGVjeS1zZW1hbnRpYy1tb2RlbC1za2lsbC56aXA",
+    "codec" : "none",
+    "contentType" : "application/zip",
+    "encoding" : "raw",
+    "sha256" : "a2102f40d1ffa35777d69c8625676484c7452dc9b8f32f446df6b7440b41efc1"
+  } ]
+}

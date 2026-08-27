@@ -1,0 +1,66 @@
+{
+  "id" : "order_items_pipeline",
+  "metainfo" : {
+    "label" : "order_items_pipeline",
+    "autoLayout" : false,
+    "version" : 1,
+    "configuration" : {
+      "schema" : {
+        "type" : "record",
+        "fields" : [ ]
+      }
+    },
+    "isTranspiledPipeline" : false,
+    "processesVsModelFiles" : {
+      "stg_supplies_mar##dkrL7fq6" : "models/order_items_pipeline/order_items_pipeline__order_items_mart.sql",
+      "stg_order_items_##uWO4cjb2" : "models/order_items_pipeline/order_items_pipeline__order_items_mart.sql",
+      "stg_products_mar##M1XUPtjZ" : "models/order_items_pipeline/order_items_pipeline__order_items_mart.sql",
+      "oi_joined##DPp1jDxU" : "models/order_items_pipeline/order_items_pipeline__order_items_mart.sql",
+      "stg_orders_mart##yZ5NEdKg" : "models/order_items_pipeline/order_items_pipeline__order_items_mart.sql",
+      "final##c3CMeyMM" : "models/order_items_pipeline/order_items_pipeline__order_items_mart.sql",
+      "oi_order_supplie##iZlmvO0S" : "models/order_items_pipeline/order_items_pipeline__order_items_mart.sql"
+    }
+  },
+  "processes" : {
+    "final##c3CMeyMM" : {
+      "id" : "final##c3CMeyMM",
+      "component" : "Model",
+      "metadata" : {
+        "label" : "order_items_pipeline__order_items_mart",
+        "phase" : 0
+      },
+      "properties" : {
+        "modelName" : "order_items_pipeline__order_items_mart"
+      },
+      "visualMetaInfo" : {
+        "lastNodeProcessIds" : [ "final##c3CMeyMM" ],
+        "skipIfZeroRows" : false,
+        "visualProcessIds" : [ "final##c3CMeyMM", "oi_joined##DPp1jDxU", "stg_order_items_##uWO4cjb2", "stg_orders_mart##yZ5NEdKg", "stg_products_mar##M1XUPtjZ", "oi_order_supplie##iZlmvO0S", "stg_supplies_mar##dkrL7fq6" ],
+        "type" : "table",
+        "isTemporaryTable" : false
+      },
+      "ports" : {
+        "inputs" : [ {
+          "id" : "FlnUPG2N",
+          "slug" : "in_0"
+        }, {
+          "id" : "CqkJG5HN",
+          "slug" : "in_1"
+        }, {
+          "id" : "IEO6d5eK",
+          "slug" : "in_2"
+        }, {
+          "id" : "qpgcdijV",
+          "slug" : "in_3"
+        } ],
+        "outputs" : [ {
+          "id" : "sxc8hGEj",
+          "slug" : "out"
+        } ],
+        "isCustomOutputSchema" : false
+      }
+    }
+  },
+  "connections" : [ ],
+  "component" : "Pipeline"
+}

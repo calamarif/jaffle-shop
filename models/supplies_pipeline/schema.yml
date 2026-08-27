@@ -1,0 +1,6 @@
+---
+version: 2
+models:
+- name: "supplies_pipeline__supplies_mart_1"
+  tags:
+  - "prophecy_temp"

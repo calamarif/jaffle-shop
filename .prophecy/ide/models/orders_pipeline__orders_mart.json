@@ -1,0 +1,624 @@
+{
+  "id" : "orders_pipeline__orders_mart",
+  "metainfo" : {
+    "label" : "orders_pipeline__orders_mart",
+    "autoLayout" : true,
+    "staleState" : "none",
+    "sourceSuggestions" : {
+      "sources" : [ ]
+    },
+    "graphConfig" : {
+      "entityConfig" : {
+        "alias" : "\"orders_mart_pipeline\"",
+        "materialized" : "table",
+        "database" : "\"callum\"",
+        "schema" : "\"demo\"",
+        "type" : "ModelConfig"
+      }
+    },
+    "version" : 3
+  },
+  "processes" : {
+    "final##h6ip8PWZ" : {
+      "id" : "final##h6ip8PWZ",
+      "component" : "TargetModel",
+      "metadata" : {
+        "label" : "orders_mart",
+        "phase" : 0
+      },
+      "properties" : {
+        "customQueryDisabled" : true,
+        "customQuery" : false,
+        "incrementalEditorDisabled" : true,
+        "query" : "\nSELECT *\n\nFROM ord_customer_order_count\n\n",
+        "isModel" : true,
+        "incrementalKey" : false,
+        "incremental" : {
+          "expression" : "true"
+        }
+      },
+      "ports" : {
+        "inputs" : [ {
+          "id" : "ITGup1ox",
+          "slug" : "ord_customer_order_count"
+        } ],
+        "outputs" : [ {
+          "id" : "qBu9tKZh",
+          "slug" : "out"
+        } ],
+        "isCustomOutputSchema" : false,
+        "autoUpdateOnRun" : false
+      }
+    },
+    "ord_customer_ord##DCcxT69b" : {
+      "id" : "ord_customer_ord##DCcxT69b",
+      "component" : "WindowFunction",
+      "metadata" : {
+        "label" : "ord_customer_order_count",
+        "x" : 1080,
+        "y" : 280,
+        "phase" : 0
+      },
+      "properties" : {
+        "expressions" : [ {
+          "expression" : {
+            "expression" : "ROW_NUMBER()"
+          },
+          "alias" : "customer_order_number",
+          "_row_id" : "84172831"
+        } ],
+        "activeTab" : "partitionTab",
+        "columnsSelector" : [ ],
+        "partitionExpressions" : [ {
+          "expression" : {
+            "expression" : "customer_id"
+          },
+          "_row_id" : "707435145"
+        } ],
+        "ordersBy" : [ {
+          "expression" : {
+            "expression" : {
+              "expression" : "ordered_at"
+            },
+            "_row_id" : "2080566439"
+          },
+          "sortType" : "asc"
+        } ]
+      },
+      "ports" : {
+        "inputs" : [ {
+          "id" : "gbNFyNjm",
+          "slug" : "ord_compute_booleans"
+        } ],
+        "outputs" : [ {
+          "id" : "qISbj6L8",
+          "slug" : "out"
+        } ],
+        "isCustomOutputSchema" : false,
+        "autoUpdateOnRun" : false
+      }
+    },
+    "ord_compute_bool##l9a1jR19" : {
+      "id" : "ord_compute_bool##l9a1jR19",
+      "component" : "Join",
+      "metadata" : {
+        "label" : "ord_compute_booleans",
+        "x" : 880,
+        "y" : 280,
+        "phase" : 0
+      },
+      "properties" : {
+        "conditions" : [ {
+          "alias" : "ord_order_items_summary",
+          "expression" : {
+            "expression" : "stg_orders_mart.order_id = ord_order_items_summary.order_id"
+          },
+          "joinType" : "LEFT"
+        } ],
+        "expressions" : [ {
+          "expression" : {
+            "expression" : "stg_orders_mart.order_id"
+          },
+          "_row_id" : "275466989"
+        }, {
+          "expression" : {
+            "expression" : "stg_orders_mart.location_id"
+          },
+          "_row_id" : "620520737"
+        }, {
+          "expression" : {
+            "expression" : "stg_orders_mart.customer_id"
+          },
+          "_row_id" : "1148877011"
+        }, {
+          "expression" : {
+            "expression" : "stg_orders_mart.subtotal_cents"
+          },
+          "_row_id" : "1608558643"
+        }, {
+          "expression" : {
+            "expression" : "stg_orders_mart.tax_paid_cents"
+          },
+          "_row_id" : "1211929874"
+        }, {
+          "expression" : {
+            "expression" : "stg_orders_mart.order_total_cents"
+          },
+          "_row_id" : "740408682"
+        }, {
+          "expression" : {
+            "expression" : "stg_orders_mart.subtotal"
+          },
+          "_row_id" : "513423815"
+        }, {
+          "expression" : {
+            "expression" : "stg_orders_mart.tax_paid"
+          },
+          "_row_id" : "761367836"
+        }, {
+          "expression" : {
+            "expression" : "stg_orders_mart.order_total"
+          },
+          "_row_id" : "2015824832"
+        }, {
+          "expression" : {
+            "expression" : "stg_orders_mart.ordered_at"
+          },
+          "_row_id" : "141905177"
+        }, {
+          "expression" : {
+            "expression" : "ord_order_items_summary.order_cost"
+          },
+          "_row_id" : "1947255808"
+        }, {
+          "expression" : {
+            "expression" : "ord_order_items_summary.order_items_subtotal"
+          },
+          "_row_id" : "940723607"
+        }, {
+          "expression" : {
+            "expression" : "ord_order_items_summary.count_food_items"
+          },
+          "_row_id" : "1446927956"
+        }, {
+          "expression" : {
+            "expression" : "ord_order_items_summary.count_drink_items"
+          },
+          "_row_id" : "652434594"
+        }, {
+          "expression" : {
+            "expression" : "ord_order_items_summary.count_order_items"
+          },
+          "_row_id" : "1972123461"
+        }, {
+          "expression" : {
+            "expression" : "ord_order_items_summary.count_food_items > 0"
+          },
+          "alias" : "is_food_order",
+          "_row_id" : "245844424"
+        }, {
+          "expression" : {
+            "expression" : "ord_order_items_summary.count_drink_items > 0"
+          },
+          "alias" : "is_drink_order",
+          "_row_id" : "66155731"
+        } ],
+        "activeTab" : "conditions",
+        "columnsSelector" : [ ],
+        "headAlias" : "stg_orders_mart"
+      },
+      "ports" : {
+        "inputs" : [ {
+          "id" : "YklG140n",
+          "slug" : "stg_orders_mart"
+        }, {
+          "id" : "YdSLPIrL",
+          "slug" : "ord_order_items_summary"
+        } ],
+        "outputs" : [ {
+          "id" : "EyUBSR7T",
+          "slug" : "out"
+        } ],
+        "isCustomOutputSchema" : false,
+        "autoUpdateOnRun" : false
+      }
+    },
+    "stg_products_mar##pJnbQbZb" : {
+      "id" : "stg_products_mar##pJnbQbZb",
+      "component" : "Source",
+      "metadata" : {
+        "label" : "stg_products_mart",
+        "x" : 280,
+        "y" : 380,
+        "phase" : 0
+      },
+      "properties" : {
+        "table" : {
+          "name" : "stg_products_mart",
+          "sourceType" : "Table",
+          "sourceName" : "callum_demo"
+        }
+      },
+      "ports" : {
+        "inputs" : [ ],
+        "outputs" : [ {
+          "id" : "vb6qIU7b",
+          "slug" : "out"
+        } ],
+        "isCustomOutputSchema" : false,
+        "autoUpdateOnRun" : false
+      }
+    },
+    "ord_order_items_##y9Hc8ZNB" : {
+      "id" : "ord_order_items_##y9Hc8ZNB",
+      "component" : "Join",
+      "metadata" : {
+        "label" : "ord_order_items_joined",
+        "x" : 480,
+        "y" : 380,
+        "phase" : 0
+      },
+      "properties" : {
+        "conditions" : [ {
+          "alias" : "stg_orders_mart",
+          "expression" : {
+            "expression" : "stg_order_items_mart.order_id = stg_orders_mart.order_id"
+          },
+          "joinType" : "LEFT"
+        }, {
+          "alias" : "stg_products_mart",
+          "expression" : {
+            "expression" : "stg_order_items_mart.product_id = stg_products_mart.product_id"
+          },
+          "joinType" : "LEFT"
+        }, {
+          "alias" : "ord_order_supplies_summary",
+          "expression" : {
+            "expression" : "stg_order_items_mart.product_id = ord_order_supplies_summary.product_id"
+          },
+          "joinType" : "LEFT"
+        } ],
+        "expressions" : [ {
+          "expression" : {
+            "expression" : "stg_order_items_mart.order_item_id"
+          },
+          "_row_id" : "1089469895"
+        }, {
+          "expression" : {
+            "expression" : "stg_order_items_mart.order_id"
+          },
+          "_row_id" : "239963587"
+        }, {
+          "expression" : {
+            "expression" : "stg_order_items_mart.product_id"
+          },
+          "_row_id" : "476977424"
+        }, {
+          "expression" : {
+            "expression" : "stg_orders_mart.ordered_at"
+          },
+          "_row_id" : "1169299237"
+        }, {
+          "expression" : {
+            "expression" : "stg_products_mart.product_name"
+          },
+          "_row_id" : "1344445078"
+        }, {
+          "expression" : {
+            "expression" : "stg_products_mart.product_price"
+          },
+          "_row_id" : "1202411248"
+        }, {
+          "expression" : {
+            "expression" : "stg_products_mart.is_food_item"
+          },
+          "_row_id" : "1887483535"
+        }, {
+          "expression" : {
+            "expression" : "stg_products_mart.is_drink_item"
+          },
+          "_row_id" : "1741923105"
+        }, {
+          "expression" : {
+            "expression" : "ord_order_supplies_summary.supply_cost"
+          },
+          "_row_id" : "1000600995"
+        } ],
+        "activeTab" : "conditions",
+        "columnsSelector" : [ ],
+        "headAlias" : "stg_order_items_mart"
+      },
+      "ports" : {
+        "inputs" : [ {
+          "id" : "coe1rhkL",
+          "slug" : "stg_order_items_mart"
+        }, {
+          "id" : "VjcKIEVw",
+          "slug" : "stg_orders_mart"
+        }, {
+          "id" : "zvhoVWkd",
+          "slug" : "stg_products_mart"
+        }, {
+          "id" : "OZJV9Sl9",
+          "slug" : "ord_order_supplies_summary"
+        } ],
+        "outputs" : [ {
+          "id" : "Q2XLoLUg",
+          "slug" : "out"
+        } ],
+        "isCustomOutputSchema" : false,
+        "autoUpdateOnRun" : false
+      }
+    },
+    "stg_supplies_mar##nC0o90nC" : {
+      "id" : "stg_supplies_mar##nC0o90nC",
+      "component" : "Source",
+      "metadata" : {
+        "label" : "stg_supplies_mart",
+        "x" : 20,
+        "y" : 600,
+        "phase" : 0
+      },
+      "properties" : {
+        "table" : {
+          "name" : "stg_supplies_mart",
+          "sourceType" : "Table",
+          "sourceName" : "callum_demo"
+        }
+      },
+      "ports" : {
+        "inputs" : [ ],
+        "outputs" : [ {
+          "id" : "cTcqbaUR",
+          "slug" : "out"
+        } ],
+        "isCustomOutputSchema" : false,
+        "autoUpdateOnRun" : false
+      }
+    },
+    "stg_order_items_##GDOwmigA" : {
+      "id" : "stg_order_items_##GDOwmigA",
+      "component" : "Source",
+      "metadata" : {
+        "label" : "stg_order_items_mart",
+        "x" : 280,
+        "y" : 160,
+        "phase" : 0
+      },
+      "properties" : {
+        "table" : {
+          "name" : "stg_order_items_mart",
+          "sourceType" : "Table",
+          "sourceName" : "callum_demo"
+        }
+      },
+      "ports" : {
+        "inputs" : [ ],
+        "outputs" : [ {
+          "id" : "WKfQvf2G",
+          "slug" : "out"
+        } ],
+        "isCustomOutputSchema" : false,
+        "autoUpdateOnRun" : false
+      }
+    },
+    "ord_order_suppli##OWBShDgA" : {
+      "id" : "ord_order_suppli##OWBShDgA",
+      "component" : "Aggregate",
+      "metadata" : {
+        "label" : "ord_order_supplies_summary",
+        "x" : 220,
+        "y" : 600,
+        "phase" : 0
+      },
+      "properties" : {
+        "aggregate" : [ {
+          "expression" : {
+            "expression" : "product_id"
+          },
+          "_row_id" : "628486804"
+        }, {
+          "expression" : {
+            "expression" : "SUM(supply_cost)"
+          },
+          "alias" : "supply_cost",
+          "_row_id" : "1332911332"
+        } ],
+        "allowSelection" : true,
+        "condition" : {
+          "expression" : ""
+        },
+        "activeTab" : "aggregate",
+        "columnsSelector" : [ ],
+        "groupBy" : [ {
+          "expression" : {
+            "expression" : "product_id"
+          },
+          "_row_id" : "235980470"
+        } ]
+      },
+      "ports" : {
+        "inputs" : [ {
+          "id" : "nlEMrJvB",
+          "slug" : "stg_supplies_mart"
+        } ],
+        "outputs" : [ {
+          "id" : "OQwD6ZcZ",
+          "slug" : "out"
+        } ],
+        "isCustomOutputSchema" : false,
+        "autoUpdateOnRun" : false
+      }
+    },
+    "stg_orders_mart##nXOaBQnv" : {
+      "id" : "stg_orders_mart##nXOaBQnv",
+      "component" : "Source",
+      "metadata" : {
+        "label" : "stg_orders_mart",
+        "x" : 280,
+        "y" : 20,
+        "phase" : 0
+      },
+      "properties" : {
+        "table" : {
+          "name" : "stg_orders_mart",
+          "sourceType" : "Table",
+          "sourceName" : "callum_demo"
+        }
+      },
+      "ports" : {
+        "inputs" : [ ],
+        "outputs" : [ {
+          "id" : "kvzKOS1Z",
+          "slug" : "out"
+        } ],
+        "isCustomOutputSchema" : false,
+        "autoUpdateOnRun" : false
+      }
+    },
+    "ord_order_items_##JTiDNYqU" : {
+      "id" : "ord_order_items_##JTiDNYqU",
+      "component" : "Aggregate",
+      "metadata" : {
+        "label" : "ord_order_items_summary",
+        "x" : 680,
+        "y" : 380,
+        "phase" : 0
+      },
+      "properties" : {
+        "aggregate" : [ {
+          "expression" : {
+            "expression" : "order_id"
+          },
+          "_row_id" : "1322609536"
+        }, {
+          "expression" : {
+            "expression" : "SUM(supply_cost)"
+          },
+          "alias" : "order_cost",
+          "_row_id" : "2029634619"
+        }, {
+          "expression" : {
+            "expression" : "SUM(product_price)"
+          },
+          "alias" : "order_items_subtotal",
+          "_row_id" : "1360143297"
+        }, {
+          "expression" : {
+            "expression" : "COUNT(order_item_id)"
+          },
+          "alias" : "count_order_items",
+          "_row_id" : "22380581"
+        }, {
+          "expression" : {
+            "expression" : "SUM(CASE\n  WHEN is_food_item\n    THEN 1\n  ELSE 0\nEND)"
+          },
+          "alias" : "count_food_items",
+          "_row_id" : "1415040064"
+        }, {
+          "expression" : {
+            "expression" : "SUM(CASE\n  WHEN is_drink_item\n    THEN 1\n  ELSE 0\nEND)"
+          },
+          "alias" : "count_drink_items",
+          "_row_id" : "1921026491"
+        } ],
+        "allowSelection" : true,
+        "condition" : {
+          "expression" : ""
+        },
+        "activeTab" : "aggregate",
+        "columnsSelector" : [ ],
+        "groupBy" : [ {
+          "expression" : {
+            "expression" : "order_id"
+          },
+          "_row_id" : "748031925"
+        } ]
+      },
+      "ports" : {
+        "inputs" : [ {
+          "id" : "KFck9R7F",
+          "slug" : "ord_order_items_joined"
+        } ],
+        "outputs" : [ {
+          "id" : "cHVAm2fR",
+          "slug" : "out"
+        } ],
+        "isCustomOutputSchema" : false,
+        "autoUpdateOnRun" : false
+      }
+    }
+  },
+  "connections" : [ {
+    "id" : "n1AfJtmN",
+    "source" : "ord_customer_ord##DCcxT69b",
+    "sourcePort" : "qISbj6L8",
+    "target" : "final##h6ip8PWZ",
+    "targetPort" : "ITGup1ox",
+    "isWireless" : false
+  }, {
+    "id" : "VRAu74PB",
+    "source" : "ord_compute_bool##l9a1jR19",
+    "sourcePort" : "EyUBSR7T",
+    "target" : "ord_customer_ord##DCcxT69b",
+    "targetPort" : "gbNFyNjm",
+    "isWireless" : false
+  }, {
+    "id" : "E0qLqtKo",
+    "source" : "stg_orders_mart##nXOaBQnv",
+    "sourcePort" : "kvzKOS1Z",
+    "target" : "ord_compute_bool##l9a1jR19",
+    "targetPort" : "YklG140n",
+    "isWireless" : false
+  }, {
+    "id" : "ZSvu1r7S",
+    "source" : "ord_order_items_##JTiDNYqU",
+    "sourcePort" : "cHVAm2fR",
+    "target" : "ord_compute_bool##l9a1jR19",
+    "targetPort" : "YdSLPIrL",
+    "isWireless" : false
+  }, {
+    "id" : "MPqUQPRF",
+    "source" : "ord_order_items_##y9Hc8ZNB",
+    "sourcePort" : "Q2XLoLUg",
+    "target" : "ord_order_items_##JTiDNYqU",
+    "targetPort" : "KFck9R7F",
+    "isWireless" : false
+  }, {
+    "id" : "L2fxnnVy",
+    "source" : "stg_order_items_##GDOwmigA",
+    "sourcePort" : "WKfQvf2G",
+    "target" : "ord_order_items_##y9Hc8ZNB",
+    "targetPort" : "coe1rhkL",
+    "isWireless" : false
+  }, {
+    "id" : "i0U6dPvM",
+    "source" : "stg_orders_mart##nXOaBQnv",
+    "sourcePort" : "kvzKOS1Z",
+    "target" : "ord_order_items_##y9Hc8ZNB",
+    "targetPort" : "VjcKIEVw",
+    "isWireless" : false
+  }, {
+    "id" : "HlsVszod",
+    "source" : "stg_products_mar##pJnbQbZb",
+    "sourcePort" : "vb6qIU7b",
+    "target" : "ord_order_items_##y9Hc8ZNB",
+    "targetPort" : "zvhoVWkd",
+    "isWireless" : false
+  }, {
+    "id" : "S4qjdIE8",
+    "source" : "ord_order_suppli##OWBShDgA",
+    "sourcePort" : "OQwD6ZcZ",
+    "target" : "ord_order_items_##y9Hc8ZNB",
+    "targetPort" : "OZJV9Sl9",
+    "isWireless" : false
+  }, {
+    "id" : "ksHtDivs",
+    "source" : "stg_supplies_mar##nC0o90nC",
+    "sourcePort" : "cTcqbaUR",
+    "target" : "ord_order_suppli##OWBShDgA",
+    "targetPort" : "nlEMrJvB",
+    "isWireless" : false
+  } ],
+  "component" : "Model"
+}

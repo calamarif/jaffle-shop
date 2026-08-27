@@ -1,0 +1,144 @@
+{
+  "id" : "stg_order_items_pipeline",
+  "metainfo" : {
+    "label" : "stg_order_items_pipeline",
+    "autoLayout" : false,
+    "version" : 1,
+    "configuration" : {
+      "schema" : {
+        "type" : "record",
+        "fields" : [ ]
+      }
+    },
+    "isTranspiledPipeline" : false,
+    "processesVsModelFiles" : {
+      "renamed##bM7H1Mdn" : "models/stg_order_items_pipeline/stg_order_items_pipeline__stg_order_items_mart.sql",
+      "final##XEt9AaQb" : "models/stg_order_items_pipeline/stg_order_items_pipeline__stg_order_items_mart.sql",
+      "4mD0NmdIhn" : "models/stg_order_items_pipeline/stg_order_items_pipeline__stg_order_items_mart.sql"
+    }
+  },
+  "processes" : {
+    "4mD0NmdIhn" : {
+      "id" : "4mD0NmdIhn",
+      "component" : "Dataset",
+      "metadata" : {
+        "label" : "raw_items_seed",
+        "x" : 20,
+        "y" : 20,
+        "phase" : 0
+      },
+      "properties" : {
+        "table" : {
+          "name" : "raw_items",
+          "sourceType" : "Seed"
+        }
+      },
+      "ports" : {
+        "inputs" : [ ],
+        "outputs" : [ {
+          "id" : "GAXXHfDFMN",
+          "slug" : "out0"
+        } ],
+        "isCustomOutputSchema" : false
+      }
+    },
+    "renamed##bM7H1Mdn" : {
+      "id" : "renamed##bM7H1Mdn",
+      "component" : "Reformat",
+      "metadata" : {
+        "label" : "renamed",
+        "x" : 220,
+        "y" : 20,
+        "phase" : 0
+      },
+      "properties" : {
+        "columnsSelector" : [ ],
+        "expressions" : [ {
+          "expression" : {
+            "expression" : "id"
+          },
+          "alias" : "order_item_id",
+          "_row_id" : "242204944"
+        }, {
+          "expression" : {
+            "expression" : "order_id"
+          },
+          "_row_id" : "1084968172"
+        }, {
+          "expression" : {
+            "expression" : "sku"
+          },
+          "alias" : "product_id",
+          "_row_id" : "1927599062"
+        } ]
+      },
+      "ports" : {
+        "inputs" : [ {
+          "id" : "lWrqd4mh",
+          "slug" : "raw_items_seed"
+        } ],
+        "outputs" : [ {
+          "id" : "Qx73Doyw",
+          "slug" : "out"
+        } ],
+        "isCustomOutputSchema" : false
+      }
+    },
+    "final##XEt9AaQb" : {
+      "id" : "final##XEt9AaQb",
+      "component" : "Dataset",
+      "metadata" : {
+        "label" : "stg_order_items_mart",
+        "x" : 420,
+        "y" : 20,
+        "phase" : 0
+      },
+      "properties" : {
+        "table" : {
+          "name" : "stg_order_items_mart",
+          "sourceType" : "Table",
+          "sourceName" : "callum_demo",
+          "alias" : ""
+        },
+        "materialization" : { },
+        "writeOptions" : {
+          "entityConfig" : {
+            "database" : "\"callum\"",
+            "alias" : "\"stg_order_items_mart\"",
+            "schema" : "\"demo\"",
+            "type" : "ModelConfig",
+            "materialized" : "table"
+          },
+          "writeMode" : "overwrite"
+        }
+      },
+      "ports" : {
+        "inputs" : [ {
+          "id" : "WPYCRnjl",
+          "slug" : "renamed"
+        } ],
+        "outputs" : [ {
+          "id" : "DLcqT6F3",
+          "slug" : "out"
+        } ],
+        "isCustomOutputSchema" : false
+      },
+      "index" : 2
+    }
+  },
+  "connections" : [ {
+    "id" : "wZrOdwVX",
+    "source" : "renamed##bM7H1Mdn",
+    "sourcePort" : "Qx73Doyw",
+    "target" : "final##XEt9AaQb",
+    "targetPort" : "WPYCRnjl",
+    "isWireless" : false
+  }, {
+    "id" : "GAXXHfDFMN_to_Gbp2oOuUlB##bzFLNZ4g",
+    "source" : "4mD0NmdIhn",
+    "sourcePort" : "GAXXHfDFMN",
+    "target" : "renamed##bM7H1Mdn",
+    "targetPort" : "lWrqd4mh"
+  } ],
+  "component" : "Pipeline"
+}

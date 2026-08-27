@@ -1,0 +1,83 @@
+{
+  "id" : "stg_products_pipeline",
+  "metainfo" : {
+    "label" : "stg_products_pipeline",
+    "autoLayout" : false,
+    "version" : 1,
+    "configuration" : {
+      "schema" : {
+        "type" : "record",
+        "fields" : [ ]
+      }
+    },
+    "isTranspiledPipeline" : false,
+    "processesVsModelFiles" : {
+      "TgpCJsNliH" : "models/stg_products_pipeline/stg_products_pipeline__stg_products_mart.sql",
+      "final##aw2AHmtR" : "models/stg_products_pipeline/stg_products_pipeline__stg_products_mart.sql",
+      "renamed##h88cQgQI" : "models/stg_products_pipeline/stg_products_pipeline__stg_products_mart.sql"
+    }
+  },
+  "processes" : {
+    "TgpCJsNliH" : {
+      "id" : "TgpCJsNliH",
+      "component" : "Dataset",
+      "metadata" : {
+        "label" : "raw_products_seed",
+        "x" : 20,
+        "y" : 20,
+        "phase" : 0
+      },
+      "properties" : {
+        "table" : {
+          "name" : "raw_products",
+          "sourceType" : "Seed"
+        }
+      },
+      "ports" : {
+        "inputs" : [ ],
+        "outputs" : [ {
+          "id" : "TL6zs5YyGK",
+          "slug" : "out0"
+        } ],
+        "isCustomOutputSchema" : false
+      }
+    },
+    "final##aw2AHmtR" : {
+      "id" : "final##aw2AHmtR",
+      "component" : "Model",
+      "metadata" : {
+        "label" : "stg_products_pipeline__stg_products_mart",
+        "phase" : 0
+      },
+      "properties" : {
+        "modelName" : "stg_products_pipeline__stg_products_mart"
+      },
+      "visualMetaInfo" : {
+        "lastNodeProcessIds" : [ "final##aw2AHmtR" ],
+        "skipIfZeroRows" : false,
+        "visualProcessIds" : [ "final##aw2AHmtR", "renamed##h88cQgQI", "TgpCJsNliH" ],
+        "type" : "table",
+        "isTemporaryTable" : false
+      },
+      "ports" : {
+        "inputs" : [ {
+          "id" : "BPQz4aSu",
+          "slug" : "in_0"
+        } ],
+        "outputs" : [ {
+          "id" : "M1ORyygi",
+          "slug" : "out"
+        } ],
+        "isCustomOutputSchema" : false
+      }
+    }
+  },
+  "connections" : [ {
+    "id" : "TL6zs5YyGK_to_tFZjcQoT39##klOU8wS6",
+    "source" : "TgpCJsNliH",
+    "sourcePort" : "TL6zs5YyGK",
+    "target" : "final##aw2AHmtR",
+    "targetPort" : "BPQz4aSu"
+  } ],
+  "component" : "Pipeline"
+}

@@ -1,0 +1,12 @@
+{
+  "schema" : {
+    "type" : "record",
+    "fields" : [ {
+      "name" : "dbt_date:time_zone",
+      "kind" : {
+        "type" : "sql_expression",
+        "value" : "America/Los_Angeles"
+      }
+    } ]
+  }
+}

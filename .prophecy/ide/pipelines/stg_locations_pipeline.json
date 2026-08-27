@@ -1,0 +1,150 @@
+{
+  "id" : "stg_locations_pipeline",
+  "metainfo" : {
+    "label" : "stg_locations_pipeline",
+    "autoLayout" : false,
+    "version" : 1,
+    "configuration" : {
+      "schema" : {
+        "type" : "record",
+        "fields" : [ ]
+      }
+    },
+    "isTranspiledPipeline" : false,
+    "processesVsModelFiles" : {
+      "Bc0UXCSNsN" : "models/stg_locations_pipeline/stg_locations_pipeline__stg_locations_mart.sql",
+      "final##hGP4MoRp" : "models/stg_locations_pipeline/stg_locations_pipeline__stg_locations_mart.sql",
+      "renamed##wYMTP9Vi" : "models/stg_locations_pipeline/stg_locations_pipeline__stg_locations_mart.sql"
+    }
+  },
+  "processes" : {
+    "Bc0UXCSNsN" : {
+      "id" : "Bc0UXCSNsN",
+      "component" : "Dataset",
+      "metadata" : {
+        "label" : "raw_stores_seed",
+        "x" : 20,
+        "y" : 20,
+        "phase" : 0
+      },
+      "properties" : {
+        "table" : {
+          "name" : "raw_stores",
+          "sourceType" : "Seed"
+        }
+      },
+      "ports" : {
+        "inputs" : [ ],
+        "outputs" : [ {
+          "id" : "21aw20BRsw",
+          "slug" : "out0"
+        } ],
+        "isCustomOutputSchema" : false
+      }
+    },
+    "renamed##wYMTP9Vi" : {
+      "id" : "renamed##wYMTP9Vi",
+      "component" : "Reformat",
+      "metadata" : {
+        "label" : "renamed",
+        "x" : 220,
+        "y" : 20,
+        "phase" : 0
+      },
+      "properties" : {
+        "columnsSelector" : [ ],
+        "expressions" : [ {
+          "expression" : {
+            "expression" : "id"
+          },
+          "alias" : "location_id",
+          "_row_id" : "73720914"
+        }, {
+          "expression" : {
+            "expression" : "name"
+          },
+          "alias" : "location_name",
+          "_row_id" : "303228475"
+        }, {
+          "expression" : {
+            "expression" : "tax_rate"
+          },
+          "_row_id" : "1740250800"
+        }, {
+          "expression" : {
+            "expression" : "{{ dbt.date_trunc('day', 'opened_at') }}"
+          },
+          "alias" : "opened_date",
+          "_row_id" : "1526447642"
+        } ]
+      },
+      "ports" : {
+        "inputs" : [ {
+          "id" : "BTdUh8WS",
+          "slug" : "raw_stores_seed"
+        } ],
+        "outputs" : [ {
+          "id" : "kYCDFGLa",
+          "slug" : "out"
+        } ],
+        "isCustomOutputSchema" : false
+      }
+    },
+    "final##hGP4MoRp" : {
+      "id" : "final##hGP4MoRp",
+      "component" : "Dataset",
+      "metadata" : {
+        "label" : "stg_locations_mart",
+        "x" : 420,
+        "y" : 20,
+        "phase" : 0
+      },
+      "properties" : {
+        "table" : {
+          "name" : "stg_locations_mart",
+          "sourceType" : "Table",
+          "sourceName" : "callum_demo",
+          "alias" : ""
+        },
+        "materialization" : { },
+        "writeOptions" : {
+          "entityConfig" : {
+            "database" : "\"callum\"",
+            "alias" : "\"stg_locations_mart\"",
+            "schema" : "\"demo\"",
+            "type" : "ModelConfig",
+            "materialized" : "table"
+          },
+          "writeMode" : "overwrite"
+        }
+      },
+      "ports" : {
+        "inputs" : [ {
+          "id" : "T8yCVbqV",
+          "slug" : "renamed"
+        } ],
+        "outputs" : [ {
+          "id" : "c8YErCxV",
+          "slug" : "out"
+        } ],
+        "isCustomOutputSchema" : false
+      },
+      "index" : 2
+    }
+  },
+  "connections" : [ {
+    "id" : "DWpuno4u",
+    "source" : "renamed##wYMTP9Vi",
+    "sourcePort" : "kYCDFGLa",
+    "target" : "final##hGP4MoRp",
+    "targetPort" : "T8yCVbqV",
+    "isWireless" : false
+  }, {
+    "id" : "21aw20BRsw_to_kuEQQiwzOJ##QsHKieUW",
+    "source" : "Bc0UXCSNsN",
+    "sourcePort" : "21aw20BRsw",
+    "target" : "renamed##wYMTP9Vi",
+    "targetPort" : "BTdUh8WS"
+  } ],
+  "component" : "Pipeline"
+}

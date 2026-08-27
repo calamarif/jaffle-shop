@@ -1,0 +1,148 @@
+{
+  "id" : "locations_pipeline",
+  "metainfo" : {
+    "label" : "locations_pipeline",
+    "autoLayout" : false,
+    "version" : 1,
+    "configuration" : {
+      "schema" : {
+        "type" : "record",
+        "fields" : [ ]
+      }
+    },
+    "isTranspiledPipeline" : false,
+    "processesVsModelFiles" : {
+      "stg_locations_ma##MGfGtG4J" : "models/locations_pipeline/locations_pipeline__locations_mart_1.sql",
+      "final##Ml1NjL9O" : "models/locations_pipeline/locations_pipeline__locations_mart_1.sql",
+      "locations_mart##C5ZaTmkk" : "models/locations_pipeline/locations_pipeline__locations_mart_1.sql"
+    }
+  },
+  "processes" : {
+    "locations_mart##C5ZaTmkk" : {
+      "id" : "locations_mart##C5ZaTmkk",
+      "component" : "Reformat",
+      "metadata" : {
+        "label" : "locations_mart",
+        "x" : 220,
+        "y" : 20,
+        "phase" : 0
+      },
+      "properties" : {
+        "columnsSelector" : [ ],
+        "expressions" : [ {
+          "expression" : {
+            "expression" : "location_id"
+          },
+          "_row_id" : "723163501"
+        }, {
+          "expression" : {
+            "expression" : "location_name"
+          },
+          "_row_id" : "1449973209"
+        }, {
+          "expression" : {
+            "expression" : "tax_rate"
+          },
+          "_row_id" : "1026852924"
+        }, {
+          "expression" : {
+            "expression" : "opened_date"
+          },
+          "_row_id" : "601889452"
+        } ]
+      },
+      "ports" : {
+        "inputs" : [ {
+          "id" : "FCUg9pjQ",
+          "slug" : "stg_locations_mart"
+        } ],
+        "outputs" : [ {
+          "id" : "XBR7Z9Q4",
+          "slug" : "out"
+        } ],
+        "isCustomOutputSchema" : false
+      }
+    },
+    "stg_locations_ma##MGfGtG4J" : {
+      "id" : "stg_locations_ma##MGfGtG4J",
+      "component" : "Dataset",
+      "metadata" : {
+        "label" : "stg_locations_mart",
+        "phase" : 0
+      },
+      "properties" : {
+        "table" : {
+          "name" : "stg_locations_mart",
+          "sourceType" : "Table",
+          "sourceName" : "callum_demo"
+        }
+      },
+      "ports" : {
+        "inputs" : [ ],
+        "outputs" : [ {
+          "id" : "MwHH4RZK",
+          "slug" : "out"
+        } ],
+        "isCustomOutputSchema" : false
+      },
+      "index" : 0
+    },
+    "final##Ml1NjL9O" : {
+      "id" : "final##Ml1NjL9O",
+      "component" : "Dataset",
+      "metadata" : {
+        "label" : "locations_mart_1",
+        "x" : 420,
+        "y" : 20,
+        "phase" : 0
+      },
+      "properties" : {
+        "table" : {
+          "name" : "locations_mart",
+          "sourceType" : "Table",
+          "sourceName" : "callum_demo",
+          "alias" : ""
+        },
+        "materialization" : { },
+        "writeOptions" : {
+          "entityConfig" : {
+            "database" : "\"callum\"",
+            "alias" : "\"locations_mart\"",
+            "schema" : "\"demo\"",
+            "type" : "ModelConfig",
+            "materialized" : "table"
+          },
+          "writeMode" : "overwrite"
+        }
+      },
+      "ports" : {
+        "inputs" : [ {
+          "id" : "mRDiYKtX",
+          "slug" : "locations_mart"
+        } ],
+        "outputs" : [ {
+          "id" : "INYeH7px",
+          "slug" : "out"
+        } ],
+        "isCustomOutputSchema" : false
+      },
+      "index" : 2
+    }
+  },
+  "connections" : [ {
+    "id" : "g6xDkiXH",
+    "source" : "stg_locations_ma##MGfGtG4J",
+    "sourcePort" : "MwHH4RZK",
+    "target" : "locations_mart##C5ZaTmkk",
+    "targetPort" : "FCUg9pjQ",
+    "isWireless" : false
+  }, {
+    "id" : "kXudWLPC",
+    "source" : "locations_mart##C5ZaTmkk",
+    "sourcePort" : "XBR7Z9Q4",
+    "target" : "final##Ml1NjL9O",
+    "targetPort" : "mRDiYKtX",
+    "isWireless" : false
+  } ],
+  "component" : "Pipeline"
+}

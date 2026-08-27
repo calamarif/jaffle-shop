@@ -1,0 +1,163 @@
+{
+  "id" : "stg_supplies_pipeline",
+  "metainfo" : {
+    "label" : "stg_supplies_pipeline",
+    "autoLayout" : false,
+    "version" : 1,
+    "configuration" : {
+      "schema" : {
+        "type" : "record",
+        "fields" : [ ]
+      }
+    },
+    "isTranspiledPipeline" : false,
+    "processesVsModelFiles" : {
+      "final##v6x0gfC1" : "models/stg_supplies_pipeline/stg_supplies_pipeline__stg_supplies_mart.sql",
+      "QEpl3sykR7" : "models/stg_supplies_pipeline/stg_supplies_pipeline__stg_supplies_mart.sql",
+      "renamed##bTUzie7Q" : "models/stg_supplies_pipeline/stg_supplies_pipeline__stg_supplies_mart.sql"
+    }
+  },
+  "processes" : {
+    "QEpl3sykR7" : {
+      "id" : "QEpl3sykR7",
+      "component" : "Dataset",
+      "metadata" : {
+        "label" : "raw_supplies_seed",
+        "x" : 20,
+        "y" : 20,
+        "phase" : 0
+      },
+      "properties" : {
+        "table" : {
+          "name" : "raw_supplies",
+          "sourceType" : "Seed"
+        }
+      },
+      "ports" : {
+        "inputs" : [ ],
+        "outputs" : [ {
+          "id" : "9v5esv4e4C",
+          "slug" : "out0"
+        } ],
+        "isCustomOutputSchema" : false
+      }
+    },
+    "renamed##bTUzie7Q" : {
+      "id" : "renamed##bTUzie7Q",
+      "component" : "Reformat",
+      "metadata" : {
+        "label" : "renamed",
+        "x" : 220,
+        "y" : 20,
+        "phase" : 0
+      },
+      "properties" : {
+        "columnsSelector" : [ ],
+        "expressions" : [ {
+          "expression" : {
+            "expression" : "{{ dbt_utils.generate_surrogate_key(['id', 'sku']) }}"
+          },
+          "alias" : "supply_uuid",
+          "_row_id" : "1041305389"
+        }, {
+          "expression" : {
+            "expression" : "id"
+          },
+          "alias" : "supply_id",
+          "_row_id" : "133200729"
+        }, {
+          "expression" : {
+            "expression" : "sku"
+          },
+          "alias" : "product_id",
+          "_row_id" : "807583305"
+        }, {
+          "expression" : {
+            "expression" : "name"
+          },
+          "alias" : "supply_name",
+          "_row_id" : "1870514613"
+        }, {
+          "expression" : {
+            "expression" : "{{ cents_to_dollars('cost') }}"
+          },
+          "alias" : "supply_cost",
+          "_row_id" : "668079310"
+        }, {
+          "expression" : {
+            "expression" : "perishable"
+          },
+          "alias" : "is_perishable_supply",
+          "_row_id" : "767214392"
+        } ]
+      },
+      "ports" : {
+        "inputs" : [ {
+          "id" : "pLQsy6PR",
+          "slug" : "raw_supplies_seed"
+        } ],
+        "outputs" : [ {
+          "id" : "Hhm1inuo",
+          "slug" : "out"
+        } ],
+        "isCustomOutputSchema" : false
+      }
+    },
+    "final##v6x0gfC1" : {
+      "id" : "final##v6x0gfC1",
+      "component" : "Dataset",
+      "metadata" : {
+        "label" : "stg_supplies_mart",
+        "x" : 420,
+        "y" : 20,
+        "phase" : 0
+      },
+      "properties" : {
+        "table" : {
+          "name" : "stg_supplies_mart",
+          "sourceType" : "Table",
+          "sourceName" : "callum_demo",
+          "alias" : ""
+        },
+        "materialization" : { },
+        "writeOptions" : {
+          "entityConfig" : {
+            "database" : "\"callum\"",
+            "alias" : "\"stg_supplies_mart\"",
+            "schema" : "\"demo\"",
+            "type" : "ModelConfig",
+            "materialized" : "table"
+          },
+          "writeMode" : "overwrite"
+        }
+      },
+      "ports" : {
+        "inputs" : [ {
+          "id" : "XKduOguq",
+          "slug" : "renamed"
+        } ],
+        "outputs" : [ {
+          "id" : "Vu0XwRVy",
+          "slug" : "out"
+        } ],
+        "isCustomOutputSchema" : false
+      },
+      "index" : 2
+    }
+  },
+  "connections" : [ {
+    "id" : "Jr5mOSfo",
+    "source" : "renamed##bTUzie7Q",
+    "sourcePort" : "Hhm1inuo",
+    "target" : "final##v6x0gfC1",
+    "targetPort" : "XKduOguq",
+    "isWireless" : false
+  }, {
+    "id" : "9v5esv4e4C_to_QGXpN95WkS##pdZVicuk",
+    "source" : "QEpl3sykR7",
+    "sourcePort" : "9v5esv4e4C",
+    "target" : "renamed##bTUzie7Q",
+    "targetPort" : "pLQsy6PR"
+  } ],
+  "component" : "Pipeline"
+}

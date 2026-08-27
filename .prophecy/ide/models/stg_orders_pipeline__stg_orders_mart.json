@@ -1,0 +1,181 @@
+{
+  "id" : "stg_orders_pipeline__stg_orders_mart",
+  "metainfo" : {
+    "label" : "stg_orders_pipeline__stg_orders_mart",
+    "autoLayout" : true,
+    "staleState" : "none",
+    "sourceSuggestions" : {
+      "sources" : [ ]
+    },
+    "graphConfig" : {
+      "entityConfig" : {
+        "alias" : "\"stg_orders_mart\"",
+        "materialized" : "table",
+        "database" : "\"callum\"",
+        "schema" : "\"demo\"",
+        "type" : "ModelConfig"
+      }
+    },
+    "version" : 3
+  },
+  "processes" : {
+    "final##tuL6JNnA" : {
+      "id" : "final##tuL6JNnA",
+      "component" : "TargetModel",
+      "metadata" : {
+        "label" : "stg_orders_mart",
+        "phase" : 0
+      },
+      "properties" : {
+        "customQueryDisabled" : true,
+        "customQuery" : false,
+        "incrementalEditorDisabled" : true,
+        "query" : "\nSELECT *\n\nFROM renamed\n\n",
+        "isModel" : true,
+        "incrementalKey" : false,
+        "incremental" : {
+          "expression" : "true"
+        }
+      },
+      "ports" : {
+        "inputs" : [ {
+          "id" : "VnYh58Xo",
+          "slug" : "renamed"
+        } ],
+        "outputs" : [ {
+          "id" : "Bk7cDGI9",
+          "slug" : "out"
+        } ],
+        "isCustomOutputSchema" : false,
+        "autoUpdateOnRun" : false
+      }
+    },
+    "renamed##MPNYy3d5" : {
+      "id" : "renamed##MPNYy3d5",
+      "component" : "Reformat",
+      "metadata" : {
+        "label" : "renamed",
+        "x" : 220,
+        "y" : 20,
+        "phase" : 0
+      },
+      "properties" : {
+        "columnsSelector" : [ ],
+        "expressions" : [ {
+          "expression" : {
+            "expression" : "id"
+          },
+          "alias" : "order_id",
+          "_row_id" : "965062542"
+        }, {
+          "expression" : {
+            "expression" : "store_id"
+          },
+          "alias" : "location_id",
+          "_row_id" : "1562992162"
+        }, {
+          "expression" : {
+            "expression" : "customer"
+          },
+          "alias" : "customer_id",
+          "_row_id" : "1496374321"
+        }, {
+          "expression" : {
+            "expression" : "subtotal"
+          },
+          "alias" : "subtotal_cents",
+          "_row_id" : "1592824794"
+        }, {
+          "expression" : {
+            "expression" : "tax_paid"
+          },
+          "alias" : "tax_paid_cents",
+          "_row_id" : "1724069633"
+        }, {
+          "expression" : {
+            "expression" : "order_total"
+          },
+          "alias" : "order_total_cents",
+          "_row_id" : "668966025"
+        }, {
+          "expression" : {
+            "expression" : "{{ cents_to_dollars('subtotal') }}"
+          },
+          "alias" : "subtotal",
+          "_row_id" : "889103747"
+        }, {
+          "expression" : {
+            "expression" : "{{ cents_to_dollars('tax_paid') }}"
+          },
+          "alias" : "tax_paid",
+          "_row_id" : "769853971"
+        }, {
+          "expression" : {
+            "expression" : "{{ cents_to_dollars('order_total') }}"
+          },
+          "alias" : "order_total",
+          "_row_id" : "347326752"
+        }, {
+          "expression" : {
+            "expression" : "{{ dbt.date_trunc('day', 'ordered_at') }}"
+          },
+          "alias" : "ordered_at",
+          "_row_id" : "1927739512"
+        } ]
+      },
+      "ports" : {
+        "inputs" : [ {
+          "id" : "xvZxsweJ",
+          "slug" : "raw_orders_seed"
+        } ],
+        "outputs" : [ {
+          "id" : "QjRaXbbf",
+          "slug" : "out"
+        } ],
+        "isCustomOutputSchema" : false,
+        "autoUpdateOnRun" : false
+      }
+    },
+    "24kA0SCBqu" : {
+      "id" : "24kA0SCBqu",
+      "component" : "Source",
+      "metadata" : {
+        "label" : "raw_orders_seed",
+        "x" : 20,
+        "y" : 20,
+        "phase" : 0
+      },
+      "properties" : {
+        "table" : {
+          "name" : "raw_orders",
+          "sourceType" : "Seed"
+        }
+      },
+      "ports" : {
+        "inputs" : [ ],
+        "outputs" : [ {
+          "id" : "wcFKqeBlJa",
+          "slug" : "out0"
+        } ],
+        "isCustomOutputSchema" : false,
+        "autoUpdateOnRun" : false
+      }
+    }
+  },
+  "connections" : [ {
+    "id" : "u784eb5w",
+    "source" : "renamed##MPNYy3d5",
+    "sourcePort" : "QjRaXbbf",
+    "target" : "final##tuL6JNnA",
+    "targetPort" : "VnYh58Xo",
+    "isWireless" : false
+  }, {
+    "id" : "wcFKqeBlJa_to_SO8fYyNceC##CZyxm8zu",
+    "source" : "24kA0SCBqu",
+    "sourcePort" : "wcFKqeBlJa",
+    "target" : "renamed##MPNYy3d5",
+    "targetPort" : "xvZxsweJ",
+    "isWireless" : false
+  } ],
+  "component" : "Model"
+}

@@ -1,0 +1,164 @@
+{
+  "id" : "stg_products_pipeline__stg_products_mart",
+  "metainfo" : {
+    "label" : "stg_products_pipeline__stg_products_mart",
+    "autoLayout" : true,
+    "staleState" : "none",
+    "sourceSuggestions" : {
+      "sources" : [ ]
+    },
+    "graphConfig" : {
+      "entityConfig" : {
+        "alias" : "\"stg_products_mart\"",
+        "materialized" : "table",
+        "database" : "\"callum\"",
+        "schema" : "\"demo\"",
+        "type" : "ModelConfig"
+      }
+    },
+    "version" : 3
+  },
+  "processes" : {
+    "final##aw2AHmtR" : {
+      "id" : "final##aw2AHmtR",
+      "component" : "TargetModel",
+      "metadata" : {
+        "label" : "stg_products_mart",
+        "phase" : 0,
+        "comment" : "Loads product data from the staging table for further processing and analysis."
+      },
+      "properties" : {
+        "customQueryDisabled" : true,
+        "customQuery" : false,
+        "incrementalEditorDisabled" : true,
+        "query" : "\nSELECT *\n\nFROM renamed\n\n",
+        "isModel" : true,
+        "incrementalKey" : false,
+        "incremental" : {
+          "expression" : "true"
+        }
+      },
+      "ports" : {
+        "inputs" : [ {
+          "id" : "fg8aEtKV",
+          "slug" : "renamed"
+        } ],
+        "outputs" : [ {
+          "id" : "Jy6YZaO4",
+          "slug" : "out"
+        } ],
+        "isCustomOutputSchema" : false,
+        "autoUpdateOnRun" : false
+      }
+    },
+    "renamed##h88cQgQI" : {
+      "id" : "renamed##h88cQgQI",
+      "component" : "Reformat",
+      "metadata" : {
+        "label" : "renamed",
+        "x" : 220,
+        "y" : 20,
+        "phase" : 0
+      },
+      "properties" : {
+        "columnsSelector" : [ ],
+        "expressions" : [ {
+          "expression" : {
+            "expression" : "sku"
+          },
+          "alias" : "product_id",
+          "_row_id" : "763775120"
+        }, {
+          "expression" : {
+            "expression" : "name"
+          },
+          "alias" : "product_name",
+          "_row_id" : "558139947"
+        }, {
+          "expression" : {
+            "expression" : "type"
+          },
+          "alias" : "product_type",
+          "_row_id" : "297634179"
+        }, {
+          "expression" : {
+            "expression" : "description"
+          },
+          "alias" : "product_description",
+          "_row_id" : "1816188723"
+        }, {
+          "expression" : {
+            "expression" : "{{ cents_to_dollars('price') }}"
+          },
+          "alias" : "product_price",
+          "_row_id" : "2107057246"
+        }, {
+          "expression" : {
+            "expression" : "coalesce(\n  type = 'jaffle', \n  false)"
+          },
+          "alias" : "is_food_item",
+          "_row_id" : "1087357161"
+        }, {
+          "expression" : {
+            "expression" : "coalesce(\n  type = 'beverage', \n  false)"
+          },
+          "alias" : "is_drink_item",
+          "_row_id" : "1626035011"
+        } ]
+      },
+      "ports" : {
+        "inputs" : [ {
+          "id" : "BPQz4aSu",
+          "slug" : "raw_products_seed"
+        } ],
+        "outputs" : [ {
+          "id" : "M1ORyygi",
+          "slug" : "out"
+        } ],
+        "isCustomOutputSchema" : false,
+        "autoUpdateOnRun" : false
+      }
+    },
+    "TgpCJsNliH" : {
+      "id" : "TgpCJsNliH",
+      "component" : "Source",
+      "metadata" : {
+        "label" : "raw_products_seed",
+        "x" : 20,
+        "y" : 20,
+        "phase" : 0
+      },
+      "properties" : {
+        "table" : {
+          "name" : "raw_products",
+          "sourceType" : "Seed"
+        }
+      },
+      "ports" : {
+        "inputs" : [ ],
+        "outputs" : [ {
+          "id" : "TL6zs5YyGK",
+          "slug" : "out0"
+        } ],
+        "isCustomOutputSchema" : false,
+        "autoUpdateOnRun" : false
+      }
+    }
+  },
+  "connections" : [ {
+    "id" : "rXDFCRJs",
+    "source" : "renamed##h88cQgQI",
+    "sourcePort" : "M1ORyygi",
+    "target" : "final##aw2AHmtR",
+    "targetPort" : "fg8aEtKV",
+    "isWireless" : false
+  }, {
+    "id" : "TL6zs5YyGK_to_tFZjcQoT39##klOU8wS6",
+    "source" : "TgpCJsNliH",
+    "sourcePort" : "TL6zs5YyGK",
+    "target" : "renamed##h88cQgQI",
+    "targetPort" : "BPQz4aSu",
+    "isWireless" : false
+  } ],
+  "component" : "Model"
+}
